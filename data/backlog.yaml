@@ -178,7 +178,7 @@ items:
     category: AI 与模型
     cli: cohere
     hint: 官方 CLI，聊天与嵌入调试
-    docs: https://docs.cohere.com/docs/cohere-cli
+    docs: https://docs.cohere.com/
     status: todo
   - name: Replicate
     category: AI 与模型
@@ -245,7 +245,7 @@ items:
     category: 支付与短信
     cli: adyen
     hint: 官方 CLI，商户配置与测试
-    docs: https://docs.adyen.com/development-resources/cli/
+    docs: https://docs.adyen.com/
     status: todo
   - name: Square
     category: 支付与短信
@@ -255,7 +255,7 @@ items:
   - name: PayPal
     category: 支付与短信
     hint: 是否只有 SDK 待确认
-    docs: https://developer.paypal.com/tools/
+    docs: https://developer.paypal.com/
     status: 待核实
 
   # ---------- 内容与电商 ----------
@@ -275,13 +275,13 @@ items:
     category: 内容与电商
     cli: wix
     hint: App 开发与本地调试
-    docs: https://dev.wix.com/docs/build-apps/develop-your-app/extensions/wix-cli/about-the-wix-cli
+    docs: https://dev.wix.com/docs
     status: todo
   - name: HubSpot
     category: 内容与电商
     cli: hs
     hint: 项目管理与开发者工具
-    docs: https://developers.hubspot.com/docs/guides/tools/cli
+    docs: https://developers.hubspot.com/
     status: todo
   - name: Salesforce
     category: 内容与电商
@@ -299,7 +299,7 @@ items:
     category: 内容与电商
     cli: sanity
     hint: 内容建模、部署、数据集管理
-    docs: https://www.sanity.io/docs/sanity-cli
+    docs: https://www.sanity.io/docs
     status: todo
   - name: Algolia
     category: 内容与电商
@@ -337,13 +337,13 @@ items:
     category: 数据与监控
     cli: datadog-ci
     hint: CI 可见性、源码映射上传
-    docs: https://docs.datadoghq.com/continuous_integration/setup_tests/datadog_ci/
+    docs: https://docs.datadoghq.com/
     status: todo
   - name: PagerDuty
     category: 数据与监控
     cli: pd
     hint: 官方 Go 实现，on-call 查询
-    docs: https://github.com/PagerDuty/pd
+    docs: https://github.com/PagerDuty/
     status: todo
   - name: Snyk
     category: 数据与监控
@@ -363,7 +363,7 @@ items:
     category: 存储与文件
     cli: box
     hint: 官方 boxcli
-    docs: https://developer.box.com/guides/tooling/cli/
+    docs: https://developer.box.com/
     status: todo
   - name: Cloudinary
     category: 存储与文件
@@ -401,7 +401,7 @@ items:
     category: 硬件与 IoT
     cli: hass
     hint: 核心管理命令
-    docs: https://www.home-assistant.io/cli/
+    docs: https://www.home-assistant.io/
     status: todo
   - name: 涂鸦智能
     category: 硬件与 IoT

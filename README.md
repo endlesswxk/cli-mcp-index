@@ -101,7 +101,7 @@
 | --- | --- | --- | --- | --- |
 | Anthropic API | `ant` | 待核实 | 官方 API CLI，形态与命令名待确认 | [文档](https://docs.claude.com/en/api/overview) |
 | Anthropic Claude Code | `claude` | 待排查 | 终端编码代理，npm 全局安装 | [文档](https://docs.claude.com/en/docs/claude-code/overview) |
-| Cohere | `cohere` | 待排查 | 官方 CLI，聊天与嵌入调试 | [文档](https://docs.cohere.com/docs/cohere-cli) |
+| Cohere | `cohere` | 待排查 | 官方 CLI，聊天与嵌入调试 | [文档](https://docs.cohere.com/) |
 | Gemini CLI | `gemini` | 待排查 | Google 官方开源；Qwen Code 等一批工具基于它分支 | [文档](https://github.com/google-gemini/gemini-cli) |
 | GitHub Copilot CLI | `copilot` | 待排查 | GA 状态与安装方式待确认 | [文档](https://github.com/github/copilot-cli) |
 | Hugging Face | `hf` | 待排查 | 旧命令 huggingface-cli，新版改为 hf | [文档](https://huggingface.co/docs/huggingface_hub/guides/cli) |
@@ -116,8 +116,8 @@
 
 | 平台 | 命令 | 状态 | 说明 | 文档 |
 | --- | --- | --- | --- | --- |
-| Adyen | `adyen` | 待排查 | 官方 CLI，商户配置与测试 | [文档](https://docs.adyen.com/development-resources/cli/) |
-| PayPal | — | 待核实 | 是否只有 SDK 待确认 | [文档](https://developer.paypal.com/tools/) |
+| Adyen | `adyen` | 待排查 | 官方 CLI，商户配置与测试 | [文档](https://docs.adyen.com/) |
+| PayPal | — | 待核实 | 是否只有 SDK 待确认 | [文档](https://developer.paypal.com/) |
 | Square | — | 待核实 | 是否有正式 CLI 待确认 | [文档](https://developer.squareup.com/docs/cli) |
 | Stripe | `stripe` | 待排查 | 本地 webhook 转发、测试数据生成，开发必用 | [文档](https://docs.stripe.com/stripe-cli) |
 | Twilio | `twilio` | 待排查 | 短信/语音，支持插件扩展 | [文档](https://www.twilio.com/docs/twilio-cli/quickstart) |
@@ -126,10 +126,10 @@
 
 | 平台 | 命令 | 状态 | 说明 | 文档 |
 | --- | --- | --- | --- | --- |
-| Datadog | `datadog-ci` | 待排查 | CI 可见性、源码映射上传 | [文档](https://docs.datadoghq.com/continuous_integration/setup_tests/datadog_ci/) |
+| Datadog | `datadog-ci` | 待排查 | CI 可见性、源码映射上传 | [文档](https://docs.datadoghq.com/) |
 | Elastic Cloud | `ecctl` | 待排查 | 部署与集群运维 | [文档](https://www.elastic.co/guide/en/ecctl/current/index.html) |
 | MongoDB Atlas | `atlas` | 待排查 | 集群与用户管理 | [文档](https://www.mongodb.com/docs/atlas/cli/current/) |
-| PagerDuty | `pd` | 待排查 | 官方 Go 实现，on-call 查询 | [文档](https://github.com/PagerDuty/pd) |
+| PagerDuty | `pd` | 待排查 | 官方 Go 实现，on-call 查询 | [文档](https://github.com/PagerDuty/) |
 | PlanetScale | `pscale` | 待排查 | 分支、连接、schema 差异 | [文档](https://planetscale.com/docs/reference/planetscale-cli) |
 | Sentry | `sentry-cli` | 待排查 | 源码映射上传、release 管理 | [文档](https://docs.sentry.io/product/cli/) |
 | Snyk | `snyk` | 待排查 | 依赖漏洞扫描与修复 | [文档](https://docs.snyk.io/snyk-cli) |
@@ -141,18 +141,18 @@
 | Algolia | `algolia` | 待排查 | 索引导入与配置同步 | [文档](https://www.algolia.com/doc/tools/cli/get-started/overview/) |
 | BigCommerce | `stencil` | 待排查 | 主题开发 CLI | [文档](https://developer.bigcommerce.com/docs/storefront/stencil/cli/install) |
 | Contentful | `contentful` | 待排查 | 官方 contentful-cli，内容迁移与空间管理 | [文档](https://github.com/contentful/contentful-cli) |
-| HubSpot | `hs` | 待排查 | 项目管理与开发者工具 | [文档](https://developers.hubspot.com/docs/guides/tools/cli) |
+| HubSpot | `hs` | 待排查 | 项目管理与开发者工具 | [文档](https://developers.hubspot.com/) |
 | Salesforce | `sf` | 待排查 | 原 sfdx，二次改名后统一为 sf | [文档](https://developer.salesforce.com/docs/atlas.en-us.sfdx_cli_reference.meta/sfdx_cli_reference/) |
-| Sanity | `sanity` | 待排查 | 内容建模、部署、数据集管理 | [文档](https://www.sanity.io/docs/sanity-cli) |
+| Sanity | `sanity` | 待排查 | 内容建模、部署、数据集管理 | [文档](https://www.sanity.io/docs) |
 | Shopify | `shopify` | 待排查 | 主题开发、App 脚手架、隧道 | [文档](https://shopify.dev/docs/api/shopify-cli) |
-| Wix | `wix` | 待排查 | App 开发与本地调试 | [文档](https://dev.wix.com/docs/build-apps/develop-your-app/extensions/wix-cli/about-the-wix-cli) |
+| Wix | `wix` | 待排查 | App 开发与本地调试 | [文档](https://dev.wix.com/docs) |
 
 ### 硬件与 IoT
 
 | 平台 | 命令 | 状态 | 说明 | 文档 |
 | --- | --- | --- | --- | --- |
 | Arduino | `arduino-cli` | 待排查 | 编译上传统一入口，可脱离 IDE | [文档](https://arduino.github.io/arduino-cli/latest/) |
-| Home Assistant | `hass` | 待排查 | 核心管理命令 | [文档](https://www.home-assistant.io/cli/) |
+| Home Assistant | `hass` | 待排查 | 核心管理命令 | [文档](https://www.home-assistant.io/) |
 | Particle | `particle` | 待排查 | 设备与固件管理 | [文档](https://docs.particle.io/reference/developer-tools/cli/) |
 | SmartThings | `smartthings` | 待排查 | 边缘驱动开发与设备调试 | [文档](https://github.com/SmartThingsCommunity/smartthings-cli) |
 | 涂鸦智能 | `tycli` | 待核实 | 官方归属待核实 | [文档](https://developer.tuya.com/en/docs/iot/tycli) |
@@ -167,7 +167,7 @@
 
 | 平台 | 命令 | 状态 | 说明 | 文档 |
 | --- | --- | --- | --- | --- |
-| Box | `box` | 待排查 | 官方 boxcli | [文档](https://developer.box.com/guides/tooling/cli/) |
+| Box | `box` | 待排查 | 官方 boxcli | [文档](https://developer.box.com/) |
 | Cloudinary | `cld` | 待排查 | 图片/视频资源批量管理 | [文档](https://cloudinary.com/documentation/cloudinary_cli) |
 | Dropbox | `dbxcli` | 待排查 | 官方开源命令行客户端 | [文档](https://github.com/dropbox/dbxcli) |
 | rclone | `rclone` | 待排查 | 第三方但覆盖 70+ 网盘，归入主表时须标 community | [文档](https://rclone.org/docs/) |
@@ -182,6 +182,37 @@
 3. 用 `docs` 字段的链接取官方文档，按文档给的方式装和调用。
 
 细节和约定写在 [AGENTS.md](AGENTS.md)。
+
+## 自动检查（CI）
+
+`.github/workflows/link-check.yml` 在 push / PR / 每周一 09:00 自动跑四项检查：
+
+| 任务 | 命令 | 失败会怎样 |
+| --- | --- | --- |
+| 数据结构 | `python scripts/render_readme.py --check` | 缺字段、类别非法、id 重复 → **红灯** |
+| README 同步 | render 后 `git diff --exit-code README.md` | README 与 `data/` 不一致 → **红灯** |
+| 已核实链接体检 | `python scripts/check_links.py --only registry` | 404/5xx/连不上 → **红灯** |
+| 待排查链接体检 | `python scripts/check_links.py --only backlog --warn-only` | 只报警，不拦提交 |
+
+本地跑一遍（Windows 下先设 `PYTHONIOENCODING=utf-8`，否则中文输出乱码）：
+
+```powershell
+$env:PYTHONIOENCODING='utf-8'
+python scripts/check_links.py --only registry
+python scripts/check_links.py --only backlog --warn-only
+```
+
+判定口径 —— 不只是"能打开"，还要"内容对得上"：
+
+| 结果 | 含义 | 会让 CI 红吗 |
+| --- | --- | --- |
+| ok | 2xx，且正文或 `<title>`/meta 里出现平台名、命令名、厂商名 | 否 |
+| weak | 能打开，但内容里找不到任何关键词（可能被跳到首页） | 否（告警） |
+| shell | 能打开，但正文太短且标题也无关键词（前端渲染壳页） | 否（告警） |
+| blocked | 401/403/429，被反爬或需登录 | 否（告警） |
+| broken | 404/410/5xx、DNS 失败、超时 | **registry 红 / backlog 仅告警** |
+
+检查报告会写进 Actions 的 Job Summary，并作为 `link-check-reports` 附件上传。本地跑不加 `--json-out` 就不落盘。
 
 ## 怎么加一条
 
@@ -198,7 +229,9 @@ cli-open-registry/
 ├── docs/采集规范.md            # 字段定义、判定标准、核实流程
 ├── data/registry.yaml         # 已核实条目（唯一数据源）
 ├── data/backlog.yaml          # 待排查候选（同样带文档链接）
-└── scripts/render_readme.py   # 从数据生成 README 的统计与表格
+├── scripts/render_readme.py   # 从数据生成 README 的统计与表格
+├── scripts/check_links.py     # 链接可用性 + 内容匹配检查
+└── .github/workflows/link-check.yml   # CI：数据结构 / README 同步 / 链接体检
 ```
 
 ## 判定标准速记

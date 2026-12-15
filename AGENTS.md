@@ -38,6 +38,7 @@ rg -n "飞书|feishu|lark-cli" data/
 3. `install` 只写官方文档里明确给出的命令；没看到就写「见官方文档」。
 4. 从 backlog 搬到 registry 后，把 backlog 里的那条删掉。
 5. 跑 `python scripts/render_readme.py`，再 `git commit`，不要手改 README 的标记块内容。
+6. 提交前可跑 `python scripts/check_links.py --only registry` 自检链接；CI 也会查，404 会让构建变红。
 
 ## 不要做的事
 
