@@ -45,9 +45,9 @@ python scripts/build_view.py
 ## 统计
 
 <!-- STATS:BEGIN -->
-- 已核实条目：**13**（其中同时提供官方 MCP 的：1）
-- 其中官方 CLI：**11**｜社区实现：**1**｜待核实：**1**
-- 待排查候选：**71**（待核实线索 12，仅 API 0；附文档链接 71 条）
+- 已核实条目：**75**（其中同时提供官方 MCP 的：36）
+- 其中官方 CLI：**72**｜社区实现：**2**｜待核实：**1**
+- 待排查候选：**8**（待核实线索 4，仅 API 4；附文档链接 8 条）
 - 最后更新：2026-12-15
 <!-- STATS:END -->
 
@@ -61,14 +61,76 @@ python scripts/build_view.py
 | 钉钉 | CLI | `dws` | 办公协作 | 阿里巴巴 | 官方 | DingTalk Workspace CLI，官方开源，覆盖 13 个产品共 159 条命令，含 Raw API 直连与服务端 Token 自动管理。 | [文档](https://open.dingtalk.com/dingtalk-cli) · [仓库](https://github.com/DingTalk-Real-AI/dingtalk-workspace-cli) |
 | 飞书 / Lark | CLI | `lark-cli` | 办公协作 | 字节跳动 | 官方 | 官方开源的 Agent-Native CLI，覆盖消息、文档、多维表格、表格、日历、邮件、任务、会议等 200+ 命令。 | [文档](https://open.feishu.cn/document/mcp_open_tools/feishu-cli-let-ai-actually-do-your-work-in-feishu) · [仓库](https://github.com/larksuite/cli) |
 | Notion | CLI | `notion` | 办公协作 | Notion | 待核实 | 有报道称 Notion 2026 年推出 Developer Platform 并包含 CLI，但尚未从官方文档确认命令名与安装方式。 | [文档](https://developers.notion.com/) |
+| Asana | CLI+MCP | `asana-cli` | 研发管理 | Asana | 官方 | Asana 官方 CLI，用于从终端或脚本读写 Asana API 数据，并面向 AI Agent 场景。 | [文档](https://developers.asana.com/docs/asana-cli) · [MCP](https://developers.asana.com/docs/mcp-server) |
 | Atlassian（Jira / Confluence） | CLI | `acli` | 研发管理 | Atlassian | 官方 | Atlassian 官方 CLI，在终端里操作组织与产品，目前以 Jira 能力为主。 | [文档](https://developer.atlassian.com/cloud/acli/guides/introduction/) |
+| GitHub | CLI | `gh` | 研发管理 | GitHub | 官方 | GitHub 官方命令行工具，可在终端处理 issue、PR、workflow、release 与 API。 | [文档](https://cli.github.com/manual/) · [仓库](https://github.com/cli/cli) |
+| GitLab | CLI | `glab` | 研发管理 | GitLab | 官方 | GitLab 官方 CLI，支持 issue、MR、CI/CD、release、容器仓库等操作。 | [文档](https://docs.gitlab.com/cli/) · [仓库](https://gitlab.com/gitlab-org/cli) |
+| Google Apps Script | CLI | `clasp` | 研发管理 | Google | 官方 | 在终端开发和管理 Google Apps Script 项目的官方开源 CLI，支持本地开发、push/pull、版本与部署。 | [文档](https://developers.google.com/apps-script/guides/clasp) · [仓库](https://github.com/google/clasp) |
+| Postman | CLI | `newman` | 研发管理 | Postman | 官方 | Postman 官方命令行 collection runner，可在 CI/CD 中运行测试 Postman 集合。 | [文档](https://github.com/postmanlabs/newman) |
 | Linear | CLI | `linear` | 研发管理 | Linear | 社区 | 无官方 CLI；社区实现较活跃，如 schpet/linear-cli、linearis，均面向 AI Agent 场景输出 JSON。 | [文档](https://github.com/schpet/linear-cli) |
 | Figma（Code Connect） | CLI+MCP | `figma connect` | 建站与设计 | Figma | 官方 | 官方 Code Connect CLI，用于连接、发布、取消发布设计组件与代码组件的映射；另有官方 Dev Mode MCP server。 | [文档](https://developers.figma.com/docs/code-connect/quickstart-guide/) · [MCP](https://www.figma.com/blog/introducing-figma-mcp-server/) |
 | Webflow | CLI | `webflow` | 建站与设计 | Webflow | 官方 | 官方 CLI，管理 sites / CMS / assets / Webflow Cloud，devlink 可把设计组件导出为本地 React 代码。 | [文档](https://developers.webflow.com/cli/reference/webflow-cli) |
+| 微信小程序 | CLI | `miniprogram-ci` | 建站与设计 | 腾讯微信 | 官方 | 从微信开发者工具抽离的官方编译模块，可通过命令行或 Node 脚本上传、预览小程序代码与构建 npm。 | [文档](https://developers.weixin.qq.com/miniprogram/dev/devtools/ci.html) |
+| AWS CLI | CLI+MCP | `aws` | 云与基础设施 | Amazon Web Services | 官方 | AWS 官方命令行工具，用于在本地终端管理 AWS 服务与资源，覆盖全量 AWS 服务。 | [文档](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html) · [仓库](https://github.com/aws/aws-cli) · [MCP](https://awslabs.github.io/mcp/) |
+| Azure | CLI+MCP | `az` | 云与基础设施 | Microsoft | 官方 | Azure 官方跨平台 CLI，可在 Windows、Linux、macOS 及 Docker/Cloud Shell 中管理 Azure。 | [文档](https://learn.microsoft.com/cli/azure/install-azure-cli) · [MCP](https://learn.microsoft.com/azure/developer/azure-mcp-server/overview) |
+| Cloudflare Workers | CLI+MCP | `wrangler` | 云与基础设施 | Cloudflare | 官方 | Cloudflare 官方 CLI，用于构建、开发、测试和部署 Workers / Pages 等项目。 | [文档](https://developers.cloudflare.com/workers/wrangler/install-and-update/) · [仓库](https://github.com/cloudflare/workers-sdk/tree/main/packages/wrangler) · [MCP](https://github.com/cloudflare/mcp-server-cloudflare) |
+| Fly.io | CLI+MCP | `flyctl` | 云与基础设施 | Fly.io | 官方 | Fly.io 官方 CLI，用于创建账号、部署和管理应用、托管 Postgres 等资源。 | [文档](https://fly.io/docs/flyctl/install/) · [MCP](https://mcp.fly.io/guide.md) |
+| Google Cloud | CLI+MCP | `gcloud` | 云与基础设施 | Google | 官方 | Google Cloud 官方 CLI，用于管理 Google Cloud 资源、初始化配置及运行 gcloud 命令；另含 gsutil / bq 等子工具。 | [文档](https://cloud.google.com/sdk/docs/install) · [MCP](https://docs.cloud.google.com/mcp/overview) |
+| Neon | CLI+MCP | `neon` | 云与基础设施 | Neon | 官方 | Neon 官方终端工具，用于管理 Serverless Postgres 的项目、分支、数据库、角色与连接串。 | [文档](https://neon.com/docs/reference/neon-cli) · [仓库](https://github.com/neondatabase/neon-pkgs/tree/main/packages/cli) · [MCP](https://neon.com/docs/ai/neon-mcp-server) |
+| Netlify | CLI+MCP | `netlify` | 云与基础设施 | Netlify | 官方 | Netlify 官方 CLI，支持本地开发、本地构建、站点部署及环境变量管理。 | [文档](https://docs.netlify.com/api-and-cli-guides/cli-guides/get-started-with-cli/) · [仓库](https://github.com/netlify/cli) · [MCP](https://docs.netlify.com/build/build-with-ai/agent-setup-overview/) |
+| Railway | CLI+MCP | `railway` | 云与基础设施 | Railway | 官方 | Railway 官方 CLI，用于在命令行管理 Railway 项目、部署、服务、变量、日志及网络。 | [文档](https://docs.railway.com/guides/cli) · [仓库](https://github.com/railwayapp/cli) · [MCP](https://docs.railway.com/cli/mcp) |
+| Render | CLI+MCP | `render` | 云与基础设施 | Render | 官方 | Render 官方 CLI，用于管理 Render 服务与数据存储、触发部署、查看日志及校验 Blueprint。 | [文档](https://render.com/docs/cli) · [仓库](https://github.com/render-oss/cli) · [MCP](https://render.com/docs/mcp-server) |
+| Supabase | CLI+MCP | `supabase` | 云与基础设施 | Supabase | 官方 | Supabase 官方 CLI，用于本地运行 Supabase 栈、连接托管项目并配置 CI/CD 工作流。 | [文档](https://supabase.com/docs/guides/local-development/cli/getting-started) · [仓库](https://github.com/supabase/cli) · [MCP](https://supabase.com/docs/guides/getting-started/mcp) |
+| Turso | CLI+MCP | `turso` | 云与基础设施 | Turso | 官方 | Turso 官方 CLI，用于管理 libSQL 数据库、API Token、组织及启动数据库 shell。 | [文档](https://docs.turso.tech/cli/installation) · [仓库](https://github.com/tursodatabase/turso-cli) · [MCP](https://docs.turso.tech/integrations/mcp) |
+| UCloud | CLI | `ucloud` | 云与基础设施 | UCloud（优刻得） | 官方 | UCloud CLI 基于 ucloud-sdk-go 调用 OpenAPI，为管理 UCloud 平台资源和服务提供一致的操作接口。 | [文档](https://docs.ucloud.cn/cli/intro) · [仓库](https://github.com/ucloud/ucloud-cli) |
+| Vercel | CLI+MCP | `vercel` | 云与基础设施 | Vercel | 官方 | Vercel 官方 CLI，可在终端管理项目、部署、日志、域名、DNS、证书与环境变量。 | [文档](https://vercel.com/docs/cli) · [MCP](https://vercel.com/docs/cli/mcp) |
+| 七牛云 | CLI | `qshell` | 云与基础设施 | 七牛云 | 官方 | Qshell 基于七牛公开 API 的命令行工具，覆盖对象存储、CDN 等常用操作的便捷命令。 | [文档](https://developer.qiniu.com/kodo/1302/qshell) · [仓库](https://github.com/qiniu/qshell) |
+| 华为云 | CLI | `hcloud` | 云与基础设施 | 华为云 | 官方 | 华为云命令行工具 KooCLI，通过 hcloud 命令调用华为云 API 管理云资源。 | [文档](https://support.huaweicloud.com/qs-hcli/hcli_02_003.html) |
+| 又拍云 | CLI | `upx` | 云与基础设施 | 又拍云 | 官方 | 又拍云官方开源命令行工具，支持云存储上传、下载、增量同步、删除及 CDN 缓存刷新。 | [文档](https://github.com/upyun/upx) |
 | 火山引擎 | CLI | `ve` | 云与基础设施 | 字节跳动 | 官方 | 统一命令行入口，提供通用 OpenAPI 调用、凭证与 profile 管理、SSO/控制台登录，以及 Skill 与 MCP 能力。 | [文档](https://www.volcengine.com/docs/83927/1176799) · [仓库](https://github.com/volcengine/volcengine-cli) |
+| 百度智能云 | CLI | `bce` | 云与基础设施 | 百度智能云 | 官方 | 百度云统一命令行工具 BCE CLI，可调用百度云 API 管理 BCC、VPC、EIP、BLB 等资源。 | [文档](https://github.com/baidubce/bce-cli) |
+| 腾讯云 | CLI | `tccli` | 云与基础设施 | 腾讯云 | 官方 | TCCLI 是管理腾讯云资源的统一命令行工具，可调用云 API 完成配置、管理与自动化，支持多账户与自动补全。 | [文档](https://cloud.tencent.com/document/product/440/34011) · [仓库](https://github.com/TencentCloud/tencentcloud-cli) |
+| 阿里云 | CLI | `aliyun` | 云与基础设施 | 阿里云 | 官方 | 阿里云开源跨平台命令行工具，可在终端管理阿里云资源并编写自动化脚本，覆盖全量 OpenAPI。 | [文档](https://help.aliyun.com/zh/cli/) · [仓库](https://github.com/aliyun/aliyun-cli) |
+| Anthropic API | CLI | `ant` | AI 与模型 | Anthropic | 官方 | Anthropic 官方 Claude API 命令行工具，支持脚本化与交互式调用全部 API 资源。 | [文档](https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart) · [仓库](https://github.com/anthropics/anthropic-cli) |
+| Anthropic Claude Code | CLI+MCP | `claude` | AI 与模型 | Anthropic | 官方 | Anthropic 官方智能体编码 CLI，可读写代码库、执行命令并通过 MCP 扩展工具。 | [文档](https://code.claude.com/docs/en/overview) · [仓库](https://github.com/anthropics/claude-code) · [MCP](https://code.claude.com/docs/en/mcp#use-claude-code-as-an-mcp-server) |
 | Codex | CLI | `codex` | AI 与模型 | OpenAI | 官方 | 官方开源编码代理 CLI，在终端里读改代码、执行命令、跑可复现的自动化任务。 | [文档](https://github.com/openai/codex) |
+| Cohere | CLI | `co` | AI 与模型 | Cohere | 官方 | Cohere 官方平台 CLI（命令名 co），用于登录、管理 API Key 和运行 finetune。 | [文档](https://docs.cohere.com/reference/command) |
+| Gemini CLI | CLI | `gemini` | AI 与模型 | Google | 官方 | Google 官方开源终端 AI 编码代理，可读写代码、执行任务并接入 MCP 工具。 | [文档](https://geminicli.com/docs/get-started/installation) · [仓库](https://github.com/google-gemini/gemini-cli) |
+| GitHub Copilot CLI | CLI+MCP | `copilot` | AI 与模型 | GitHub | 官方 | GitHub 官方终端 Copilot 编码代理，支持交互/程序化使用并默认集成 GitHub MCP。 | [文档](https://docs.github.com/copilot/concepts/agents/about-copilot-cli) · [仓库](https://github.com/github/copilot-cli) · [MCP](https://github.com/github/github-mcp-server) |
+| Hugging Face | CLI+MCP | `hf` | AI 与模型 | Hugging Face | 官方 | Hugging Face 官方 Hub 命令行工具，用于登录、管理仓库、上传下载模型/数据集及 Spaces。 | [文档](https://huggingface.co/docs/huggingface_hub/guides/cli) · [仓库](https://github.com/huggingface/huggingface_hub) · [MCP](https://huggingface.co/mcp) |
 | Kimi Code | CLI | `kimi` | AI 与模型 | 月之暗面 Moonshot AI | 官方 | 官方开源终端编码代理，可读写代码、执行 shell、抓取网页，也支持 ACP 编辑器集成。 | [文档](https://github.com/MoonshotAI/kimi-code) |
+| LM Studio | CLI | `lms` | AI 与模型 | LM Studio | 官方 | LM Studio 官方随桌面应用附带的 lms 命令行工具，用于管理本地模型、服务、运行时与 LM Link。 | [文档](https://lmstudio.ai/docs/cli) · [仓库](https://github.com/lmstudio-ai/lms) |
+| Ollama | CLI | `ollama` | AI 与模型 | Ollama | 官方 | Ollama 官方本地/云端模型 CLI，可运行模型、下载管理模型并启动编码代理集成。 | [文档](https://docs.ollama.com/cli) · [仓库](https://github.com/ollama/ollama) |
 | OpenAI API | CLI | `openai` | AI 与模型 | OpenAI | 官方 | 官方 API 命令行工具，覆盖 Responses、结构化输出、图像、语音等接口调用。 | [文档](https://developers.openai.com/api/docs/libraries/openai-cli) |
+| Qwen Code | CLI | `qwen` | AI 与模型 | 阿里巴巴（Qwen） | 官方 | Qwen 官方开源终端 AI 编码代理，支持多种模型协议并扩展到桌面/Web/IM。 | [文档](https://qwenlm.github.io/qwen-code-docs/en/users/overview) · [仓库](https://github.com/QwenLM/qwen-code) |
+| Replicate | CLI+MCP | `replicate` | AI 与模型 | Replicate | 官方 | Replicate 官方命令行工具，用于运行模型预测、训练及管理模型与硬件。 | [文档](https://github.com/replicate/cli) · [MCP](https://replicate.com/docs/reference/mcp) |
+| Square | CLI+MCP | `square` | 支付与短信 | Square | 官方 | Square 官方 CLI（Beta），为开发者与 AI Agent 提供公共 Square API 的命令行访问。 | [文档](https://developer.squareup.com/docs/cli) · [仓库](https://github.com/square/cli) · [MCP](https://developer.squareup.com/docs/mcp) |
+| Stripe | CLI+MCP | `stripe` | 支付与短信 | Stripe | 官方 | Stripe 官方命令行工具，用于管理 Stripe 集成、测试 webhook、触发事件、查看 API 日志和操作 API 对象。 | [文档](https://docs.stripe.com/stripe-cli) · [仓库](https://github.com/stripe/stripe-cli) · [MCP](https://docs.stripe.com/mcp) |
+| Twilio | CLI | `twilio` | 支付与短信 | Twilio | 官方 | Twilio 官方 CLI，可在终端管理 Twilio 资源、调用 API、处理电话号码与插件。 | [文档](https://www.twilio.com/docs/twilio-cli/quickstart) · [仓库](https://github.com/twilio/twilio-cli) |
+| Datadog | CLI+MCP | `datadog-ci` | 数据与监控 | Datadog | 官方 | Datadog 官方 CI/CD 集成 CLI，用于在流水线中集成 Datadog 产品、CI 可见性与源码映射上传。 | [文档](https://github.com/DataDog/datadog-ci) · [MCP](https://docs.datadoghq.com/mcp_server/) |
+| Elastic Cloud | CLI | `ecctl` | 数据与监控 | Elastic | 官方 | Elastic 官方 CLI，用于操作 Elastic Cloud 与 Elastic Cloud Enterprise（ECE）API，进行部署与集群运维。 | [文档](https://www.elastic.co/docs/reference/ecctl) · [仓库](https://github.com/elastic/ecctl) |
+| MongoDB Atlas | CLI+MCP | `atlas` | 数据与监控 | MongoDB | 官方 | Atlas CLI 是 MongoDB 官方为 MongoDB Atlas 打造的命令行工具，可管理集群、用户与项目。 | [文档](https://www.mongodb.com/docs/atlas/cli/current/) · [仓库](https://github.com/mongodb/mongodb-atlas-cli) · [MCP](https://www.mongodb.com/docs/mcp-server/overview) |
+| PagerDuty | CLI+MCP | `pd` | 数据与监控 | PagerDuty | 官方 | PagerDuty 官方 go-pagerduty 仓库自带的 pd CLI，用于查询和管理 on-call、事件与服务。 | [文档](https://github.com/PagerDuty/go-pagerduty#cli) · [仓库](https://github.com/PagerDuty/go-pagerduty) · [MCP](https://support.pagerduty.com/main/docs/pagerduty-mcp-server) |
+| PlanetScale | CLI+MCP | `pscale` | 数据与监控 | PlanetScale | 官方 | PlanetScale 官方 CLI，用于管理数据库分支、连接、schema 差异与部署请求。 | [文档](https://planetscale.com/docs/reference/planetscale-cli) · [仓库](https://github.com/planetscale/cli) · [MCP](https://planetscale.com/docs/connect/mcp) |
+| Sentry | CLI+MCP | `sentry` | 数据与监控 | Sentry | 官方 | Sentry 官方 CLI（v4，命令名 sentry），用于源码映射上传、release 管理、调试与 MCP 启动。 | [文档](https://docs.sentry.io/product/cli/) · [仓库](https://github.com/getsentry/toolkit) · [MCP](https://cli.sentry.dev/commands/mcp/) |
+| Snyk | CLI+MCP | `snyk` | 数据与监控 | Snyk | 官方 | Snyk 官方 CLI，用于从命令行扫描和监控项目依赖漏洞并辅助修复。 | [文档](https://docs.snyk.io/developer-tools/snyk-cli/overview) · [仓库](https://github.com/snyk/cli) · [MCP](https://docs.snyk.io/developer-tools/ai-and-agent-access) |
+| Algolia | CLI+MCP | `algolia` | 内容与电商 | Algolia | 官方 | Algolia 官方 CLI，可在终端调用 Algolia API，进行索引导入与配置同步。 | [文档](https://www.algolia.com/doc/tools/cli/get-started/overview/) · [仓库](https://github.com/algolia/cli) · [MCP](https://www.algolia.com/doc/guides/model-context-protocol) |
+| BigCommerce | CLI+MCP | `stencil` | 内容与电商 | BigCommerce | 官方 | BigCommerce 官方主题开发 CLI Stencil，可在本地编辑、预览和推送店面主题。 | [文档](https://developer.bigcommerce.com/docs/storefront/stencil/cli/install) · [仓库](https://github.com/bigcommerce/stencil-cli) · [MCP](https://docs.bigcommerce.com/mcp) |
+| Contentful | CLI+MCP | `contentful` | 内容与电商 | Contentful | 官方 | Contentful 官方 CLI，可在终端管理内容空间、迁移与内容建模。 | [文档](https://www.contentful.com/developers/docs/tutorials/cli/) · [仓库](https://github.com/contentful/contentful-cli) · [MCP](https://www.contentful.com/developers/docs/tutorials/mcp/) |
+| HubSpot | CLI+MCP | `hs` | 内容与电商 | HubSpot | 官方 | HubSpot 官方 CLI，用于将本地开发环境连接到 HubSpot 并管理项目与开发者工具。 | [文档](https://developers.hubspot.com/docs/developer-tooling/local-development/hubspot-cli/install-the-cli) · [仓库](https://github.com/HubSpot/hubspot-cli) · [MCP](https://developers.hubspot.com/docs/developer-tooling/local-development/developer-mcp/setup.md) |
+| Salesforce | CLI+MCP | `sf` | 内容与电商 | Salesforce | 官方 | Salesforce 官方 CLI（原 sfdx），用于管理组织、部署元数据与开发 Salesforce 应用。 | [文档](https://github.com/salesforcecli/cli) · [MCP](https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/salesforce-mcp-server.html) |
+| Sanity | CLI+MCP | `sanity` | 内容与电商 | Sanity | 官方 | Sanity 官方 CLI，用于从终端操作 Sanity 生态，覆盖内容建模、Studio 脚手架、部署与数据集管理。 | [文档](https://www.sanity.io/docs/apis-and-sdks/cli) · [仓库](https://github.com/sanity-io/sanity) · [MCP](https://www.sanity.io/docs/ai/mcp-server) |
+| Shopify | CLI+MCP | `shopify` | 内容与电商 | Shopify | 官方 | Shopify 官方 CLI，用于生成和维护 Shopify 应用、主题及自定义店面。 | [文档](https://shopify.dev/docs/api/shopify-cli) · [仓库](https://github.com/Shopify/cli) · [MCP](https://shopify.dev/docs/apps/build/ai-toolkit) |
+| Wix | CLI+MCP | `wix` | 内容与电商 | Wix | 官方 | Wix 官方 CLI，提供全局命令用于 Wix 站点开发、本地调试与 Git 集成。 | [文档](https://dev.wix.com/docs/wix-cli/command-reference/introduction) · [MCP](https://dev.wix.com/docs/overview/ai-the-wix-platform/the-wix-mcp) |
+| Arduino | CLI | `arduino-cli` | 硬件与 IoT | Arduino SA | 官方 | Arduino 官方一体化命令行工具，提供开发板/库管理、草图编译、板卡检测与上传功能。 | [文档](https://arduino.github.io/arduino-cli/1.6/installation/) · [仓库](https://github.com/arduino/arduino-cli) |
+| Home Assistant | CLI+MCP | `ha` | 硬件与 IoT | Home Assistant / Open Home Foundation | 官方 | Home Assistant 官方 Supervisor 命令行接口，可管理 Core、应用、备份、网络、主机与系统信息。 | [文档](https://github.com/home-assistant/cli) · [MCP](https://www.home-assistant.io/integrations/mcp_server/) |
+| Particle | CLI | `particle` | 硬件与 IoT | Particle Industries | 官方 | Particle 官方命令行工具，用于与 Particle 设备及 Device Cloud 交互，管理设备、编译和烧录固件。 | [文档](https://docs.particle.io/reference/developer-tools/cli/) · [仓库](https://github.com/particle-iot/particle-cli) |
+| SmartThings | CLI | `smartthings` | 硬件与 IoT | SmartThings（Samsung） | 官方 | SmartThings 官方 CLI，用于开发 SmartApps、Edge 驱动、设备配置并调用 SmartThings REST API。 | [文档](https://developer.smartthings.com/docs/sdks/cli) · [仓库](https://github.com/SmartThingsCommunity/smartthings-cli) |
+| Twitch | CLI | `twitch` | 媒体与直播 | Twitch | 官方 | Twitch 官方开发用 CLI，支持 API 调用、EventSub 事件、模拟 API、令牌与配置管理。 | [文档](https://github.com/twitchdev/twitch-cli) |
+| Box | CLI+MCP | `box` | 存储与文件 | Box | 官方 | Box 官方 npm 命令行工具，可在终端、脚本和 AI Agent 中管理 Box 内容与自动化任务。 | [文档](https://developer.box.com/guides/cli/) · [仓库](https://github.com/box/boxcli) · [MCP](https://developer.box.com/guides/box-mcp/) |
+| Cloudinary | CLI | `cld` | 存储与文件 | Cloudinary | 官方 | Cloudinary 官方 CLI，可调用 Admin/Upload/Collections API 并在本地执行上传、同步、迁移等操作。 | [文档](https://cloudinary.com/documentation/cloudinary_cli) · [仓库](https://github.com/cloudinary/cloudinary-cli) |
+| Dropbox | CLI | `dbxcli` | 存储与文件 | Dropbox | 官方 | Dropbox 官方 GitHub 组织内的开源命令行工具，用于在终端管理文件、共享链接与团队工作流。 | [文档](https://github.com/dropbox/dbxcli) |
+| rclone | CLI | `rclone` | 存储与文件 | rclone 项目 | 社区 | 开源命令行云存储同步与管理工具，支持 Dropbox、Box、S3、Google Drive 等 70+ 远端存储。 | [文档](https://rclone.org/docs/) · [仓库](https://github.com/rclone/rclone) |
 <!-- INDEX:END -->
 
 ## 待排查（附文档链接）
@@ -76,131 +138,38 @@ python scripts/build_view.py
 只有线索、尚未核实的候选平台。**每条都带官方文档链接**，需要时直接点开核实，不用重新搜索；核实完就把该条从 `data/backlog.yaml` 搬到 `data/registry.yaml`。
 
 <!-- BACKLOG:BEGIN -->
-### 办公协作
-
-| 平台 | 命令 | 状态 | 说明 | 文档 |
-| --- | --- | --- | --- | --- |
-| Notion | `notion` | 待核实 | 有报道称 2026 年推出 Developer Platform 含 CLI，命令名待确认 | [文档](https://developers.notion.com/) |
-
 ### 研发管理
 
 | 平台 | 命令 | 状态 | 说明 | 文档 |
 | --- | --- | --- | --- | --- |
-| Asana | — | 待核实 | 目前只见 API/SDK，官方 CLI 待确认 | [文档](https://developers.asana.com/docs) |
-| GitHub | `gh` | 待排查 | PR / issue / Actions / release 全覆盖 | [文档](https://cli.github.com/manual/) |
-| GitLab | `glab` | 待排查 | MR / issue / CI | [文档](https://gitlab.com/gitlab-org/cli) |
-| Gitee | — | 待核实 | 是否已有官方 CLI 待确认 | [文档](https://gitee.com/help) |
-| Google Apps Script | `clasp` | 待排查 | 本地开发与推送 Apps Script 项目 | [文档](https://developers.google.com/apps-script/guides/clasp) |
-| Postman | `newman` | 待排查 | 集合运行器，CI 里跑接口测试 | [文档](https://github.com/postmanlabs/newman) |
-| Trello | — | 待核实 | 官方有 API，CLI 多为社区实现 | [文档](https://developer.atlassian.com/cloud/trello/) |
+| Gitee | — | 仅 API | 未见官方 CLI（2026-12-15 查帮助中心）；官方企业版文档提供 MCP Server 接入，可另立 MCP 条目 | [文档](https://gitee.com/help) |
+| Trello | — | 仅 API | 官方开发平台以 Power-Ups、REST API、Webhooks 为主，未见官方 CLI（2026-12-15 核实） | [文档](https://developer.atlassian.com/cloud/trello/) |
 
 ### 建站与设计
 
 | 平台 | 命令 | 状态 | 说明 | 文档 |
 | --- | --- | --- | --- | --- |
-| 微信小程序 | `miniprogram-ci` | 待排查 | CI 上传与预览；另有微信开发者工具自带 CLI | [文档](https://developers.weixin.qq.com/miniprogram/dev/devtools/ci.html) |
-| 支付宝小程序 | — | 待核实 | 开发者工具是否提供官方 CLI 待核实 | [文档](https://opendocs.alipay.com/mini/) |
-
-### 云与基础设施
-
-| 平台 | 命令 | 状态 | 说明 | 文档 |
-| --- | --- | --- | --- | --- |
-| AWS CLI | `aws` | 待排查 | v2 单文件安装，覆盖全部 AWS 服务 | [文档](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html) |
-| Azure | `az` | 待排查 | 跨平台，含 az devops 等扩展 | [文档](https://learn.microsoft.com/cli/azure/install-azure-cli) |
-| Cloudflare Workers | `wrangler` | 待排查 | npm 全局安装，部署 Workers / Pages | [文档](https://developers.cloudflare.com/workers/wrangler/install-and-update/) |
-| Fly.io | `flyctl` | 待排查 | 常写作 fly | [文档](https://fly.io/docs/flyctl/install/) |
-| Google Cloud | `gcloud` | 待排查 | 另有 gsutil / bq 等子工具 | [文档](https://cloud.google.com/sdk/docs/install) |
-| Neon | `neonctl` | 待排查 | Serverless Postgres 管理 | [文档](https://neon.tech/docs/reference/neon-cli) |
-| Netlify | `netlify` | 待排查 | 部署与函数开发 | [文档](https://docs.netlify.com/api-and-cli-guides/cli-guides/get-started-with-cli/) |
-| Railway | `railway` | 待排查 | 部署与项目管理 | [文档](https://docs.railway.com/guides/cli) |
-| Render | — | 待排查 | 是否已有正式 CLI 待确认（曾有 beta） | [文档](https://render.com/docs/cli) |
-| Supabase | `supabase` | 待排查 | 本地开发环境 + 迁移 + 部署 | [文档](https://supabase.com/docs/guides/local-development/cli/getting-started) |
-| Turso | `turso` | 待排查 | libSQL 边缘数据库 | [文档](https://docs.turso.tech/cli/installation) |
-| UCloud | `ucloud` | 待排查 | 官方 CLI | [文档](https://docs.ucloud.cn/developer/cli) |
-| Vercel | `vercel` | 待排查 | 部署、环境变量、日志 | [文档](https://vercel.com/docs/cli) |
-| 七牛云 | `qshell` | 待排查 | 对象存储命令行工具 | [文档](https://developer.qiniu.com/kodo/1302/qshell) |
-| 华为云 | `hcloud` | 待排查 | KooCLI | [文档](https://support.huaweicloud.com/qs-hcli/hcli_02_003.html) |
-| 又拍云 | `upx` | 待排查 | 官方开源 Go 实现 | [文档](https://github.com/upyun/upx) |
-| 百度智能云 | `bce` | 待核实 | BCE CLI；文档入口需再定位到 CLI 具体页 | [文档](https://cloud.baidu.com/doc/index.html) |
-| 腾讯云 | `tccli` | 待排查 | TC-CLI，支持自动补全与多账户 | [文档](https://cloud.tencent.com/document/product/440/34009) |
-| 阿里云 | `aliyun` | 待排查 | 覆盖阿里云全量 OpenAPI | [文档](https://help.aliyun.com/zh/cli/) |
+| 支付宝小程序 | — | 待核实 | 2026-12-15 抓取官方文档页无有效正文，开发者工具是否提供官方 CLI 待核实 | [文档](https://opendocs.alipay.com/mini/) |
 
 ### AI 与模型
 
 | 平台 | 命令 | 状态 | 说明 | 文档 |
 | --- | --- | --- | --- | --- |
-| Anthropic API | `ant` | 待核实 | 官方 API CLI，形态与命令名待确认 | [文档](https://docs.claude.com/en/api/overview) |
-| Anthropic Claude Code | `claude` | 待排查 | 终端编码代理，npm 全局安装 | [文档](https://docs.claude.com/en/docs/claude-code/overview) |
-| Cohere | `cohere` | 待排查 | 官方 CLI，聊天与嵌入调试 | [文档](https://docs.cohere.com/) |
-| Gemini CLI | `gemini` | 待排查 | Google 官方开源；Qwen Code 等一批工具基于它分支 | [文档](https://github.com/google-gemini/gemini-cli) |
-| GitHub Copilot CLI | `copilot` | 待排查 | GA 状态与安装方式待确认 | [文档](https://github.com/github/copilot-cli) |
-| Hugging Face | `hf` | 待排查 | 旧命令 huggingface-cli，新版改为 hf | [文档](https://huggingface.co/docs/huggingface_hub/guides/cli) |
-| LM Studio | `lms` | 待排查 | 本地模型服务管理 | [文档](https://lmstudio.ai/docs/cli) |
-| Ollama | `ollama` | 待排查 | 本地模型 run/pull/serve | [文档](https://docs.ollama.com/cli) |
-| Qwen Code | `qwen` | 待排查 | 阿里官方开源，基于 Gemini CLI 分支改造 | [文档](https://github.com/QwenLM/qwen-code) |
-| Replicate | `replicate` | 待排查 | 模型运行与版本管理 | [文档](https://github.com/replicate/cli) |
-| Z.ai / GLM | — | 待核实 | 智谱侧有命令行相关工具，官方归属待核实 | [文档](https://docs.z.ai/) |
-| 豆包 / 方舟 | — | 待核实 | 可能已由火山引擎 ve CLI 覆盖，需确认是否有独立 CLI | [文档](https://www.volcengine.com/docs/82379) |
+| Z.ai / GLM | — | 仅 API | 无通用 API 推理 CLI；官方提供配置助手 coding-helper（npx @z_ai/coding-helper）及 Vision / Web Reader 等 MCP（2026-12-15 核实） | [文档](https://docs.z.ai/) |
+| 豆包 / 方舟 | — | 待核实 | 2026-12-15 文档页抓取失败；可能已由火山引擎 ve CLI 覆盖，是否有独立 CLI 待核实 | [文档](https://www.volcengine.com/docs/82379) |
 
 ### 支付与短信
 
 | 平台 | 命令 | 状态 | 说明 | 文档 |
 | --- | --- | --- | --- | --- |
-| Adyen | `adyen` | 待排查 | 官方 CLI，商户配置与测试 | [文档](https://docs.adyen.com/) |
-| PayPal | — | 待核实 | 是否只有 SDK 待确认 | [文档](https://developer.paypal.com/) |
-| Square | — | 待核实 | 是否有正式 CLI 待确认 | [文档](https://developer.squareup.com/docs/cli) |
-| Stripe | `stripe` | 待排查 | 本地 webhook 转发、测试数据生成，开发必用 | [文档](https://docs.stripe.com/stripe-cli) |
-| Twilio | `twilio` | 待排查 | 短信/语音，支持插件扩展 | [文档](https://www.twilio.com/docs/twilio-cli/quickstart) |
-
-### 数据与监控
-
-| 平台 | 命令 | 状态 | 说明 | 文档 |
-| --- | --- | --- | --- | --- |
-| Datadog | `datadog-ci` | 待排查 | CI 可见性、源码映射上传 | [文档](https://docs.datadoghq.com/) |
-| Elastic Cloud | `ecctl` | 待排查 | 部署与集群运维 | [文档](https://www.elastic.co/guide/en/ecctl/current/index.html) |
-| MongoDB Atlas | `atlas` | 待排查 | 集群与用户管理 | [文档](https://www.mongodb.com/docs/atlas/cli/current/) |
-| PagerDuty | `pd` | 待排查 | 官方 Go 实现，on-call 查询 | [文档](https://github.com/PagerDuty/) |
-| PlanetScale | `pscale` | 待排查 | 分支、连接、schema 差异 | [文档](https://planetscale.com/docs/reference/planetscale-cli) |
-| Sentry | `sentry-cli` | 待排查 | 源码映射上传、release 管理 | [文档](https://docs.sentry.io/product/cli/) |
-| Snyk | `snyk` | 待排查 | 依赖漏洞扫描与修复 | [文档](https://docs.snyk.io/snyk-cli) |
-
-### 内容与电商
-
-| 平台 | 命令 | 状态 | 说明 | 文档 |
-| --- | --- | --- | --- | --- |
-| Algolia | `algolia` | 待排查 | 索引导入与配置同步 | [文档](https://www.algolia.com/doc/tools/cli/get-started/overview/) |
-| BigCommerce | `stencil` | 待排查 | 主题开发 CLI | [文档](https://developer.bigcommerce.com/docs/storefront/stencil/cli/install) |
-| Contentful | `contentful` | 待排查 | 官方 contentful-cli，内容迁移与空间管理 | [文档](https://github.com/contentful/contentful-cli) |
-| HubSpot | `hs` | 待排查 | 项目管理与开发者工具 | [文档](https://developers.hubspot.com/) |
-| Salesforce | `sf` | 待排查 | 原 sfdx，二次改名后统一为 sf | [文档](https://developer.salesforce.com/docs/atlas.en-us.sfdx_cli_reference.meta/sfdx_cli_reference/) |
-| Sanity | `sanity` | 待排查 | 内容建模、部署、数据集管理 | [文档](https://www.sanity.io/docs) |
-| Shopify | `shopify` | 待排查 | 主题开发、App 脚手架、隧道 | [文档](https://shopify.dev/docs/api/shopify-cli) |
-| Wix | `wix` | 待排查 | App 开发与本地调试 | [文档](https://dev.wix.com/docs) |
+| Adyen | `adyen` | 待核实 | 2026-12-15 文档首页未见 CLI 入口，常见 CLI 文档路径与 GitHub 仓库均 404，待核实 | [文档](https://docs.adyen.com/) |
+| PayPal | — | 仅 API | 官方开发者站列出 REST API、SDK 与 Webhooks，未见官方 CLI（2026-12-15 核实） | [文档](https://developer.paypal.com/) |
 
 ### 硬件与 IoT
 
 | 平台 | 命令 | 状态 | 说明 | 文档 |
 | --- | --- | --- | --- | --- |
-| Arduino | `arduino-cli` | 待排查 | 编译上传统一入口，可脱离 IDE | [文档](https://arduino.github.io/arduino-cli/latest/) |
-| Home Assistant | `hass` | 待排查 | 核心管理命令 | [文档](https://www.home-assistant.io/) |
-| Particle | `particle` | 待排查 | 设备与固件管理 | [文档](https://docs.particle.io/reference/developer-tools/cli/) |
-| SmartThings | `smartthings` | 待排查 | 边缘驱动开发与设备调试 | [文档](https://github.com/SmartThingsCommunity/smartthings-cli) |
-| 涂鸦智能 | `tycli` | 待核实 | 官方归属待核实 | [文档](https://developer.tuya.com/en/docs/iot/tycli) |
-
-### 媒体与直播
-
-| 平台 | 命令 | 状态 | 说明 | 文档 |
-| --- | --- | --- | --- | --- |
-| Twitch | `twitch` | 待排查 | 事件订阅调试、API 调用 | [文档](https://github.com/twitchdev/twitch-cli) |
-
-### 存储与文件
-
-| 平台 | 命令 | 状态 | 说明 | 文档 |
-| --- | --- | --- | --- | --- |
-| Box | `box` | 待排查 | 官方 boxcli | [文档](https://developer.box.com/) |
-| Cloudinary | `cld` | 待排查 | 图片/视频资源批量管理 | [文档](https://cloudinary.com/documentation/cloudinary_cli) |
-| Dropbox | `dbxcli` | 待排查 | 官方开源命令行客户端 | [文档](https://github.com/dropbox/dbxcli) |
-| rclone | `rclone` | 待排查 | 第三方但覆盖 70+ 网盘，归入主表时须标 community | [文档](https://rclone.org/docs/) |
+| 涂鸦智能 | `tycli` | 待核实 | 2026-12-15 文档被重定向到首页，github.com/tuya/tycli 返回 404，官方归属与命令仍未能证实 | [文档](https://developer.tuya.com/en/docs/iot/tycli) |
 <!-- BACKLOG:END -->
 
 ## 给 AI / Agent 用

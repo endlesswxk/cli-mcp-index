@@ -77,6 +77,77 @@ entries:
     note: Linear 官方只提供 API 与 CLI 数据导入工具（Settings → Import/Export 里的 CLI importer），不是操作型 CLI。
     verified_at: 2026-12-15
 
+  - id: github
+    name: GitHub
+    vendor: GitHub
+    category: 研发管理
+    cli: gh
+    official: official
+    summary: GitHub 官方命令行工具，可在终端处理 issue、PR、workflow、release 与 API。
+    docs: https://cli.github.com/manual/
+    repo: https://github.com/cli/cli
+    install: brew install gh；Windows 用 winget install --id GitHub.cli --source winget（Linux 见官方文档）
+    auth: gh auth login 或 GITHUB_TOKEN
+    platforms: [win, mac, linux]
+    note: 企业版可用 gh auth login --hostname <hostname> 或 GH_ENTERPRISE_TOKEN。
+    verified_at: 2026-12-15
+
+  - id: gitlab
+    name: GitLab
+    vendor: GitLab
+    category: 研发管理
+    cli: glab
+    official: official
+    summary: GitLab 官方 CLI，支持 issue、MR、CI/CD、release、容器仓库等操作。
+    docs: https://docs.gitlab.com/cli/
+    repo: https://gitlab.com/gitlab-org/cli
+    install: brew install glab；其他安装方式见官方文档 / GitHub & GitLab Releases
+    auth: OAuth、personal access token 或 CI job token（glab auth）
+    note: Windows 官方说明建议通过 WSL + Homebrew，亦可直接用 Releases 二进制。
+    verified_at: 2026-12-15
+
+  - id: asana-cli
+    name: Asana
+    vendor: Asana
+    category: 研发管理
+    cli: asana-cli
+    kind: both
+    official: official
+    summary: Asana 官方 CLI，用于从终端或脚本读写 Asana API 数据，并面向 AI Agent 场景。
+    docs: https://developers.asana.com/docs/asana-cli
+    mcp: https://developers.asana.com/docs/mcp-server
+    install: npm install --global @asana-api/cli（需 Node.js 22+）
+    auth: 通过 ASANA_ACCESS_TOKEN 环境变量传入 PAT / Service Account token / OAuth access token
+    note: 官方同时提供 Asana MCP server。
+    verified_at: 2026-12-15
+
+  - id: google-apps-script
+    name: Google Apps Script
+    vendor: Google
+    category: 研发管理
+    cli: clasp
+    official: official
+    summary: 在终端开发和管理 Google Apps Script 项目的官方开源 CLI，支持本地开发、push/pull、版本与部署。
+    docs: https://developers.google.com/apps-script/guides/clasp
+    repo: https://github.com/google/clasp
+    install: npm install @google/clasp -g（需 Node.js 20+）
+    auth: clasp login（OAuth 登录 Google 账号；CI 可用 .clasprc.json）
+    note: Node.js / npm 跨平台 CLI。
+    verified_at: 2026-12-15
+
+  - id: postman-newman
+    name: Postman
+    vendor: Postman
+    category: 研发管理
+    cli: newman
+    official: official
+    summary: Postman 官方命令行 collection runner，可在 CI/CD 中运行测试 Postman 集合。
+    docs: https://github.com/postmanlabs/newman
+    repo: https://github.com/postmanlabs/newman
+    install: npm install -g newman；brew install newman
+    note: 需要 Node.js >= v16；另有官方 postman-cli（npm install -g postman-cli）。
+    verified_at: 2026-12-15
+
   # ---------- 建站与设计 ----------
   - id: webflow
     name: Webflow
@@ -99,6 +170,20 @@ entries:
     docs: https://developers.figma.com/docs/code-connect/quickstart-guide/
     mcp: https://www.figma.com/blog/introducing-figma-mcp-server/
     note: Code Connect 只覆盖设计↔代码映射链路，不是全量 Figma API CLI。
+    verified_at: 2026-12-15
+
+  - id: miniprogram-ci
+    name: 微信小程序
+    vendor: 腾讯微信
+    category: 建站与设计
+    cli: miniprogram-ci
+    official: official
+    summary: 从微信开发者工具抽离的官方编译模块，可通过命令行或 Node 脚本上传、预览小程序代码与构建 npm。
+    docs: https://developers.weixin.qq.com/miniprogram/dev/devtools/ci.html
+    install: npm install -g miniprogram-ci（脚本调用用 npm install miniprogram-ci --save）
+    auth: 微信公众平台生成代码上传密钥，并配置 IP 白名单
+    check: warn
+    note: 官方文档主要以 Node 脚本方式调用；海外 CI 访问微信文档可能受限，链接检查降级为告警。
     verified_at: 2026-12-15
 
   # ---------- AI 与模型 ----------
@@ -160,4 +245,880 @@ entries:
     summary: 有报道称 Notion 2026 年推出 Developer Platform 并包含 CLI，但尚未从官方文档确认命令名与安装方式。
     docs: https://developers.notion.com/
     note: 待核实：官方 CLI 是否已 GA、命令叫什么；目前市面上 notion-cli / ncli 均为社区实现。
+    verified_at: 2026-12-15
+
+  # ---------- 支付与短信 ----------
+  - id: stripe
+    name: Stripe
+    vendor: Stripe
+    category: 支付与短信
+    cli: stripe
+    kind: both
+    official: official
+    summary: Stripe 官方命令行工具，用于管理 Stripe 集成、测试 webhook、触发事件、查看 API 日志和操作 API 对象。
+    docs: https://docs.stripe.com/stripe-cli
+    repo: https://github.com/stripe/stripe-cli
+    mcp: https://docs.stripe.com/mcp
+    install: curl -fsSL https://cli.stripe.com/install.sh | sh（macOS/Linux）；PowerShell 用 irm https://cli.stripe.com/install.ps1 | iex；或 npm install -g @stripe/cli、winget install Stripe.StripeCLI
+    auth: stripe login（浏览器登录）或 --api-key / STRIPE_API_KEY
+    platforms: [win, mac, linux]
+    note: 官方同时提供托管 MCP server（https://mcp.stripe.com）。
+    verified_at: 2026-12-15
+
+  - id: twilio
+    name: Twilio
+    vendor: Twilio
+    category: 支付与短信
+    cli: twilio
+    official: official
+    summary: Twilio 官方 CLI，可在终端管理 Twilio 资源、调用 API、处理电话号码与插件。
+    docs: https://www.twilio.com/docs/twilio-cli/quickstart
+    repo: https://github.com/twilio/twilio-cli
+    install: brew tap twilio/brew && brew install twilio；scoop 安装见官方 quickstart；npm install -g twilio-cli
+    auth: twilio login（输入 Account SID 和 Auth Token 生成本地 profile）
+    note: npm 安装需 Node.js 20+；另提供 Linux apt 与 Docker 方式。
+    verified_at: 2026-12-15
+
+  - id: square
+    name: Square
+    vendor: Square
+    category: 支付与短信
+    cli: square
+    kind: both
+    official: official
+    summary: Square 官方 CLI（Beta），为开发者与 AI Agent 提供公共 Square API 的命令行访问。
+    docs: https://developer.squareup.com/docs/cli
+    repo: https://github.com/square/cli
+    mcp: https://developer.squareup.com/docs/mcp
+    install: npm install -g @square/cli（或 GitHub Releases 独立二进制）
+    auth: square auth login（浏览器 OAuth；不接受 access token）
+    platforms: [win, mac, linux]
+    note: Beta；官方同时提供 MCP server。
+    verified_at: 2026-12-15
+
+  # ---------- 云与基础设施 ----------
+  - id: aws-cli
+    name: AWS CLI
+    vendor: Amazon Web Services
+    category: 云与基础设施
+    cli: aws
+    kind: both
+    official: official
+    summary: AWS 官方命令行工具，用于在本地终端管理 AWS 服务与资源，覆盖全量 AWS 服务。
+    docs: https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html
+    repo: https://github.com/aws/aws-cli
+    mcp: https://awslabs.github.io/mcp/
+    install: curl -fsSL https://awscli.amazonaws.com/v2/install.sh | bash（Linux/macOS）；Windows PowerShell 用 irm https://awscli.amazonaws.com/v2/install.ps1 | iex
+    platforms: [win, mac, linux]
+    note: v2 为当前主版本；另有 AWS MCP Server（preview）与 awslabs 系列 MCP servers。
+    verified_at: 2026-12-15
+
+  - id: google-cloud
+    name: Google Cloud
+    vendor: Google
+    category: 云与基础设施
+    cli: gcloud
+    kind: both
+    official: official
+    summary: Google Cloud 官方 CLI，用于管理 Google Cloud 资源、初始化配置及运行 gcloud 命令；另含 gsutil / bq 等子工具。
+    docs: https://cloud.google.com/sdk/docs/install
+    mcp: https://docs.cloud.google.com/mcp/overview
+    install: 见官方文档（Linux/macOS 归档包安装脚本，或 apt/dnf、Windows 安装器）
+    auth: gcloud init（浏览器授权）或 gcloud auth activate-service-account（服务账号 JSON key）
+    platforms: [win, mac, linux]
+    note: 需要 Python 3.11–3.15；官方提供受治理的 Google Cloud remote MCP servers。
+    verified_at: 2026-12-15
+
+  - id: azure-cli
+    name: Azure
+    vendor: Microsoft
+    category: 云与基础设施
+    cli: az
+    kind: both
+    official: official
+    summary: Azure 官方跨平台 CLI，可在 Windows、Linux、macOS 及 Docker/Cloud Shell 中管理 Azure。
+    docs: https://learn.microsoft.com/cli/azure/install-azure-cli
+    mcp: https://learn.microsoft.com/azure/developer/azure-mcp-server/overview
+    install: 见官方文档（WinGet/MSI/PowerShell、apt/dnf/zypper、brew、Docker 等）
+    auth: az login；CI 可用服务主体（az login --service-principal）
+    platforms: [win, mac, linux]
+    note: 含 az devops 等扩展；另有官方 Azure MCP Server。
+    verified_at: 2026-12-15
+
+  - id: cloudflare-workers
+    name: Cloudflare Workers
+    vendor: Cloudflare
+    category: 云与基础设施
+    cli: wrangler
+    kind: both
+    official: official
+    summary: Cloudflare 官方 CLI，用于构建、开发、测试和部署 Workers / Pages 等项目。
+    docs: https://developers.cloudflare.com/workers/wrangler/install-and-update/
+    repo: https://github.com/cloudflare/workers-sdk/tree/main/packages/wrangler
+    mcp: https://github.com/cloudflare/mcp-server-cloudflare
+    install: npm i -D wrangler@latest（或 yarn / pnpm / bun 添加开发依赖）
+    auth: wrangler login（OAuth）或 API token
+    platforms: [win, mac, linux]
+    note: 常用 npx wrangler 调用；官方提供 Cloudflare API MCP Server 等托管 MCP。
+    verified_at: 2026-12-15
+
+  - id: vercel
+    name: Vercel
+    vendor: Vercel
+    category: 云与基础设施
+    cli: vercel
+    kind: both
+    official: official
+    summary: Vercel 官方 CLI，可在终端管理项目、部署、日志、域名、DNS、证书与环境变量。
+    docs: https://vercel.com/docs/cli
+    mcp: https://vercel.com/docs/cli/mcp
+    install: npm i -g vercel（或 pnpm i -g / yarn global add / bun add -g）
+    auth: vercel login；CI 可用 VERCEL_TOKEN 环境变量或 --token
+    note: 官方托管 MCP endpoint 为 https://mcp.vercel.com。
+    verified_at: 2026-12-15
+
+  - id: netlify
+    name: Netlify
+    vendor: Netlify
+    category: 云与基础设施
+    cli: netlify
+    kind: both
+    official: official
+    summary: Netlify 官方 CLI，支持本地开发、本地构建、站点部署及环境变量管理。
+    docs: https://docs.netlify.com/api-and-cli-guides/cli-guides/get-started-with-cli/
+    repo: https://github.com/netlify/cli
+    mcp: https://docs.netlify.com/build/build-with-ai/agent-setup-overview/
+    install: npm install -g netlify-cli（项目内可用 npm install netlify-cli --save-dev）
+    auth: netlify login（浏览器授权）或 NETLIFY_AUTH_TOKEN
+    platforms: [win, mac, linux]
+    note: 需 Node.js 18.14.0+；官方托管 MCP 地址 https://mcp.netlify.com/mcp。
+    verified_at: 2026-12-15
+
+  - id: flyio
+    name: Fly.io
+    vendor: Fly.io
+    category: 云与基础设施
+    cli: flyctl
+    kind: both
+    official: official
+    summary: Fly.io 官方 CLI，用于创建账号、部署和管理应用、托管 Postgres 等资源。
+    docs: https://fly.io/docs/flyctl/install/
+    mcp: https://mcp.fly.io/guide.md
+    install: brew install flyctl；curl -L https://fly.io/install.sh | sh（macOS/Linux）；Windows 用 iwr https://fly.io/install.ps1 -useb | iex
+    platforms: [win, mac, linux]
+    note: 安装后提供 fly / flyctl 命令；官方托管 MCP 地址 https://mcp.fly.io。
+    verified_at: 2026-12-15
+
+  - id: railway
+    name: Railway
+    vendor: Railway
+    category: 云与基础设施
+    cli: railway
+    kind: both
+    official: official
+    summary: Railway 官方 CLI，用于在命令行管理 Railway 项目、部署、服务、变量、日志及网络。
+    docs: https://docs.railway.com/guides/cli
+    repo: https://github.com/railwayapp/cli
+    mcp: https://docs.railway.com/cli/mcp
+    install: bash <(curl -fsSL railway.com/install.sh)；brew install railway；npm i -g @railway/cli；scoop install railway
+    auth: railway login（无浏览器用 --browserless）；CI 用 RAILWAY_TOKEN / RAILWAY_API_TOKEN
+    note: 官方托管 MCP 地址为 https://mcp.railway.com。
+    verified_at: 2026-12-15
+
+  - id: render
+    name: Render
+    vendor: Render
+    category: 云与基础设施
+    cli: render
+    kind: both
+    official: official
+    summary: Render 官方 CLI，用于管理 Render 服务与数据存储、触发部署、查看日志及校验 Blueprint。
+    docs: https://render.com/docs/cli
+    repo: https://github.com/render-oss/cli
+    mcp: https://render.com/docs/mcp-server
+    install: brew install render；winget install render.cli；curl -fsSL https://raw.githubusercontent.com/render-oss/cli/refs/heads/main/bin/install.sh | sh
+    auth: render login（浏览器授权）或 RENDER_API_KEY
+    note: 原线索疑为 beta；2026-12 官方文档已明确提供正式 CLI 与托管 MCP server（https://mcp.render.com/mcp）。
+    verified_at: 2026-12-15
+
+  - id: supabase
+    name: Supabase
+    vendor: Supabase
+    category: 云与基础设施
+    cli: supabase
+    kind: both
+    official: official
+    summary: Supabase 官方 CLI，用于本地运行 Supabase 栈、连接托管项目并配置 CI/CD 工作流。
+    docs: https://supabase.com/docs/guides/local-development/cli/getting-started
+    repo: https://github.com/supabase/cli
+    mcp: https://supabase.com/docs/guides/getting-started/mcp
+    install: npm install supabase --save-dev（用 npx supabase 调用）；brew install supabase/tap/supabase；scoop 见官方文档
+    note: 本地栈需 Docker 或受支持的容器运行时；官方托管 MCP 地址 https://mcp.supabase.com/mcp。
+    verified_at: 2026-12-15
+
+  - id: neon
+    name: Neon
+    vendor: Neon
+    category: 云与基础设施
+    cli: neon
+    kind: both
+    official: official
+    summary: Neon 官方终端工具，用于管理 Serverless Postgres 的项目、分支、数据库、角色与连接串。
+    docs: https://neon.com/docs/reference/neon-cli
+    repo: https://github.com/neondatabase/neon-pkgs/tree/main/packages/cli
+    mcp: https://neon.com/docs/ai/neon-mcp-server
+    install: npm i -g neon
+    auth: neon login（浏览器登录）或 NEON_API_KEY / --api-key
+    note: neonctl 为别名，主命令为 neon；官方托管 MCP 地址 https://mcp.neon.tech/mcp。
+    verified_at: 2026-12-15
+
+  - id: turso
+    name: Turso
+    vendor: Turso
+    category: 云与基础设施
+    cli: turso
+    kind: both
+    official: official
+    summary: Turso 官方 CLI，用于管理 libSQL 数据库、API Token、组织及启动数据库 shell。
+    docs: https://docs.turso.tech/cli/installation
+    repo: https://github.com/tursodatabase/turso-cli
+    mcp: https://docs.turso.tech/integrations/mcp
+    install: brew install tursodatabase/tap/turso；curl -sSfL https://get.tur.so/install.sh | bash
+    auth: turso auth login（浏览器 GitHub OAuth；远程/无头用 --headless）
+    note: Windows 需经 WSL 安装；官方托管 MCP 地址 https://mcp.turso.ai/mcp。
+    verified_at: 2026-12-15
+
+  - id: aliyun
+    name: 阿里云
+    vendor: 阿里云
+    category: 云与基础设施
+    cli: aliyun
+    official: official
+    summary: 阿里云开源跨平台命令行工具，可在终端管理阿里云资源并编写自动化脚本，覆盖全量 OpenAPI。
+    docs: https://help.aliyun.com/zh/cli/
+    repo: https://github.com/aliyun/aliyun-cli
+    install: /bin/bash -c "$(curl -fsSL https://aliyuncli.alicdn.com/install.sh)"；brew install aliyun-cli
+    auth: 配置 AccessKey / RAM 角色等访问凭证
+    check: warn
+    note: 官方文档站在国内访问正常、海外 CI 可能受限，故链接检查降级为告警；Windows 提供 ZIP/脚本安装。
+    verified_at: 2026-12-15
+
+  - id: tencentcloud
+    name: 腾讯云
+    vendor: 腾讯云
+    category: 云与基础设施
+    cli: tccli
+    official: official
+    summary: TCCLI 是管理腾讯云资源的统一命令行工具，可调用云 API 完成配置、管理与自动化，支持多账户与自动补全。
+    docs: https://cloud.tencent.com/document/product/440/34011
+    repo: https://github.com/TencentCloud/tencentcloud-cli
+    install: pip install tccli；brew tap tencentcloud/tccli && brew install tccli
+    auth: tccli configure；或 tccli auth login / tccli sso login
+    check: warn
+    note: 原线索链接指向 API 网关使用限制页，已更正为官方安装文档；海外 CI 访问腾讯云文档可能受限，链接检查降级为告警。
+    verified_at: 2026-12-15
+
+  - id: huaweicloud
+    name: 华为云
+    vendor: 华为云
+    category: 云与基础设施
+    cli: hcloud
+    official: official
+    summary: 华为云命令行工具 KooCLI，通过 hcloud 命令调用华为云 API 管理云资源。
+    docs: https://support.huaweicloud.com/qs-hcli/hcli_02_003.html
+    install: curl -sSL https://cn-north-4-hdn-koocli.obs.cn-north-4.myhuaweicloud.com/cli/latest/hcloud_install.sh -o ./hcloud_install.sh && bash ./hcloud_install.sh
+    auth: hcloud configure init（AK/SK 与 Region）或 hcloud configure sso
+    check: warn
+    note: Windows/macOS 从官方页下载对应压缩包解压使用；海外 CI 访问华为云文档可能受限，链接检查降级为告警。
+    verified_at: 2026-12-15
+
+  - id: baidu-bce
+    name: 百度智能云
+    vendor: 百度智能云
+    category: 云与基础设施
+    cli: bce
+    official: official
+    summary: 百度云统一命令行工具 BCE CLI，可调用百度云 API 管理 BCC、VPC、EIP、BLB 等资源。
+    docs: https://github.com/baidubce/bce-cli
+    repo: https://github.com/baidubce/bce-cli
+    install: 见官方仓库 README（macOS/Linux/Windows 预编译包解压后加入 PATH）
+    auth: bce configure set --access-key-id YOUR_AK --secret-access-key YOUR_SK --region bj；支持 bce auth login
+    note: 官方文档中心只给到通用入口，命令行工具安装说明以官方仓库 README 为准。
+    verified_at: 2026-12-15
+
+  - id: ucloud
+    name: UCloud
+    vendor: UCloud（优刻得）
+    category: 云与基础设施
+    cli: ucloud
+    official: official
+    summary: UCloud CLI 基于 ucloud-sdk-go 调用 OpenAPI，为管理 UCloud 平台资源和服务提供一致的操作接口。
+    docs: https://docs.ucloud.cn/cli/intro
+    repo: https://github.com/ucloud/ucloud-cli
+    install: brew install ucloud；或从 GitHub Releases 下载二进制 / 源码 make install
+    auth: ucloud init；或 ucloud config add --profile <name> --public-key xxx --private-key xxx
+    check: warn
+    note: 原 docs 链接 /developer/cli 会跳转到 404，已改用官方 /cli/intro；海外 CI 访问受限则降级告警。
+    verified_at: 2026-12-15
+
+  - id: qiniu-qshell
+    name: 七牛云
+    vendor: 七牛云
+    category: 云与基础设施
+    cli: qshell
+    official: official
+    summary: Qshell 基于七牛公开 API 的命令行工具，覆盖对象存储、CDN 等常用操作的便捷命令。
+    docs: https://developer.qiniu.com/kodo/1302/qshell
+    repo: https://github.com/qiniu/qshell
+    install: 见官方文档（下载对应平台预编译包，解压后加入 PATH 即用）
+    auth: qshell account ak sk name（七牛账号 AccessKey / SecretKey）
+    check: warn
+    note: 文档页面为前端渲染，链接检查可能判为 shell（仅告警）；海外 CI 访问七牛文档可能受限。
+    verified_at: 2026-12-15
+
+  - id: upyun-upx
+    name: 又拍云
+    vendor: 又拍云
+    category: 云与基础设施
+    cli: upx
+    official: official
+    summary: 又拍云官方开源命令行工具，支持云存储上传、下载、增量同步、删除及 CDN 缓存刷新。
+    docs: https://github.com/upyun/upx
+    repo: https://github.com/upyun/upx
+    install: go install github.com/upyun/upx/cmd/upx@master；Scoop 安装见官方 README；或下载预编译二进制
+    auth: upx login（服务名、操作员名、操作员密码）；也支持 --auth / upx auth
+    note: 官方 Go 实现，另提供 Docker 方式。
+    verified_at: 2026-12-15
+
+  # ---------- 存储与文件 ----------
+  - id: dropbox-dbxcli
+    name: Dropbox
+    vendor: Dropbox
+    category: 存储与文件
+    cli: dbxcli
+    official: official
+    summary: Dropbox 官方 GitHub 组织内的开源命令行工具，用于在终端管理文件、共享链接与团队工作流。
+    docs: https://github.com/dropbox/dbxcli
+    repo: https://github.com/dropbox/dbxcli
+    install: brew install dbxcli；winget install --exact --id Dropbox.dbxcli；go install github.com/dropbox/dbxcli/v3@latest
+    auth: dbxcli login（OAuth）或 DBXCLI_ACCESS_TOKEN
+    platforms: [win, mac, linux]
+    note: 由 Dropbox 工程师维护，但官方声明不是正式支持产品。
+    verified_at: 2026-12-15
+
+  - id: box-cli
+    name: Box
+    vendor: Box
+    category: 存储与文件
+    cli: box
+    kind: both
+    official: official
+    summary: Box 官方 npm 命令行工具，可在终端、脚本和 AI Agent 中管理 Box 内容与自动化任务。
+    docs: https://developer.box.com/guides/cli/
+    repo: https://github.com/box/boxcli
+    mcp: https://developer.box.com/guides/box-mcp/
+    install: npm install --global @box/cli（需 Node.js 22+；另有 Windows/macOS 原生安装包）
+    auth: box login（OAuth）或 box login --code（无浏览器）
+    platforms: [win, mac, linux]
+    note: 官方托管 MCP 端点 https://mcp.box.com。
+    verified_at: 2026-12-15
+
+  - id: cloudinary-cli
+    name: Cloudinary
+    vendor: Cloudinary
+    category: 存储与文件
+    cli: cld
+    official: official
+    summary: Cloudinary 官方 CLI，可调用 Admin/Upload/Collections API 并在本地执行上传、同步、迁移等操作。
+    docs: https://cloudinary.com/documentation/cloudinary_cli
+    repo: https://github.com/cloudinary/cloudinary-cli
+    install: pipx install cloudinary-cli；uv tool install cloudinary-cli；pip install cloudinary-cli
+    auth: cld login（OAuth，推荐）或 CLOUDINARY_URL 环境变量
+    note: 安装后命令为 cld（别名 cloudinary）；另有 cld agent 等 AI Agent 命令。
+    verified_at: 2026-12-15
+
+  - id: rclone
+    name: rclone
+    vendor: rclone 项目
+    category: 存储与文件
+    cli: rclone
+    official: community
+    summary: 开源命令行云存储同步与管理工具，支持 Dropbox、Box、S3、Google Drive 等 70+ 远端存储。
+    docs: https://rclone.org/docs/
+    repo: https://github.com/rclone/rclone
+    install: winget install Rclone.Rclone；brew install rclone；choco install rclone；scoop install rclone
+    auth: rclone config（按远端配置凭据，各后端认证方式不同）
+    platforms: [win, mac, linux]
+    note: 无官方网盘厂商背书，归为 community。
+    verified_at: 2026-12-15
+
+  # ---------- 硬件与 IoT ----------
+  - id: arduino-cli
+    name: Arduino
+    vendor: Arduino SA
+    category: 硬件与 IoT
+    cli: arduino-cli
+    official: official
+    summary: Arduino 官方一体化命令行工具，提供开发板/库管理、草图编译、板卡检测与上传功能。
+    docs: https://arduino.github.io/arduino-cli/1.6/installation/
+    repo: https://github.com/arduino/arduino-cli
+    install: brew install arduino-cli；curl -fsSL https://raw.githubusercontent.com/arduino/arduino-cli/master/install.sh | sh（或下载预编译包）
+    check: warn
+    note: 本地/USB 工具，无需账号；docs 原 /latest/ 会重定向到 1.6，已直接指向安装页。
+    verified_at: 2026-12-15
+
+  - id: particle
+    name: Particle
+    vendor: Particle Industries
+    category: 硬件与 IoT
+    cli: particle
+    official: official
+    summary: Particle 官方命令行工具，用于与 Particle 设备及 Device Cloud 交互，管理设备、编译和烧录固件。
+    docs: https://docs.particle.io/reference/developer-tools/cli/
+    repo: https://github.com/particle-iot/particle-cli
+    install: bash <( curl -sL https://particle.io/install-cli )（macOS/Linux）；Windows 下载并运行 ParticleCLISetup.exe
+    auth: particle login（保存访问令牌）
+    platforms: [win, mac, linux]
+    verified_at: 2026-12-15
+
+  - id: smartthings
+    name: SmartThings
+    vendor: SmartThings（Samsung）
+    category: 硬件与 IoT
+    cli: smartthings
+    official: official
+    summary: SmartThings 官方 CLI，用于开发 SmartApps、Edge 驱动、设备配置并调用 SmartThings REST API。
+    docs: https://developer.smartthings.com/docs/sdks/cli
+    repo: https://github.com/SmartThingsCommunity/smartthings-cli
+    install: brew install smartthingscommunity/smartthings/smartthings；npm install --global @smartthings/cli（需 Node 24）；Windows 用 smartthings.msi
+    auth: 浏览器登录流；或无浏览器用 --token <uuid> / 配置文件 PAT
+    platforms: [win, mac, linux]
+    verified_at: 2026-12-15
+
+  - id: home-assistant
+    name: Home Assistant
+    vendor: Home Assistant / Open Home Foundation
+    category: 硬件与 IoT
+    cli: ha
+    kind: both
+    official: official
+    summary: Home Assistant 官方 Supervisor 命令行接口，可管理 Core、应用、备份、网络、主机与系统信息。
+    docs: https://github.com/home-assistant/cli
+    repo: https://github.com/home-assistant/cli
+    mcp: https://www.home-assistant.io/integrations/mcp_server/
+    install: 见官方文档（Home Assistant OS 自带 ha 命令，无需单独安装）
+    auth: Supervisor API token（--api-token）；应用内通过 SUPERVISOR_SOCKET Unix socket 免 token
+    note: 原线索写的 hass 有误，官方 Supervisor CLI 命令为 ha；官方 MCP 集成可让 HA 作为 MCP server。
+    verified_at: 2026-12-15
+
+  # ---------- 媒体与直播 ----------
+  - id: twitch-cli
+    name: Twitch
+    vendor: Twitch
+    category: 媒体与直播
+    cli: twitch
+    official: official
+    summary: Twitch 官方开发用 CLI，支持 API 调用、EventSub 事件、模拟 API、令牌与配置管理。
+    docs: https://github.com/twitchdev/twitch-cli
+    repo: https://github.com/twitchdev/twitch-cli
+    install: brew install twitchdev/twitch/twitch-cli；winget install Twitch.TwitchCLI；Scoop 见官方 README
+    auth: twitch configure 或 twitch configure -i <client-id> -s <client-secret>
+    platforms: [win, mac, linux]
+    verified_at: 2026-12-15
+
+  # ---------- 内容与电商 ----------
+  - id: shopify
+    name: Shopify
+    vendor: Shopify
+    category: 内容与电商
+    cli: shopify
+    kind: both
+    official: official
+    summary: Shopify 官方 CLI，用于生成和维护 Shopify 应用、主题及自定义店面。
+    docs: https://shopify.dev/docs/api/shopify-cli
+    repo: https://github.com/Shopify/cli
+    mcp: https://shopify.dev/docs/apps/build/ai-toolkit
+    install: npm install -g @shopify/cli@latest；yarn global add @shopify/cli@latest；pnpm install -g @shopify/cli@latest；brew tap shopify/shopify && brew install shopify-cli
+    note: 需 Node.js 22.12+ 与 Git 2.28+；官方提供 Shop MCP（https://mcp.shop.com/）及 Shopify.dev MCP。
+    verified_at: 2026-12-15
+
+  - id: bigcommerce
+    name: BigCommerce
+    vendor: BigCommerce
+    category: 内容与电商
+    cli: stencil
+    kind: both
+    official: official
+    summary: BigCommerce 官方主题开发 CLI Stencil，可在本地编辑、预览和推送店面主题。
+    docs: https://developer.bigcommerce.com/docs/storefront/stencil/cli/install
+    repo: https://github.com/bigcommerce/stencil-cli
+    mcp: https://docs.bigcommerce.com/mcp
+    install: npm install -g @bigcommerce/stencil-cli
+    auth: stencil init 初始化店铺配置
+    note: 需 Node.js 24+ 与 Python 3+；官方另提供 BigCommerce MCP Server。
+    verified_at: 2026-12-15
+
+  - id: wix
+    name: Wix
+    vendor: Wix
+    category: 内容与电商
+    cli: wix
+    kind: both
+    official: official
+    summary: Wix 官方 CLI，提供全局命令用于 Wix 站点开发、本地调试与 Git 集成。
+    docs: https://dev.wix.com/docs/wix-cli/command-reference/introduction
+    mcp: https://dev.wix.com/docs/overview/ai-the-wix-platform/the-wix-mcp
+    install: npm install -g @wix/cli；yarn global add @wix/cli
+    auth: wix login（另有 logout / whoami / token）
+    note: 需 Node.js 24.22.1+；原 docs 链接 /docs 已返回 404，改用官方 CLI 文档页；官方提供 Wix MCP。
+    verified_at: 2026-12-15
+
+  - id: hubspot-cli
+    name: HubSpot
+    vendor: HubSpot
+    category: 内容与电商
+    cli: hs
+    kind: both
+    official: official
+    summary: HubSpot 官方 CLI，用于将本地开发环境连接到 HubSpot 并管理项目与开发者工具。
+    docs: https://developers.hubspot.com/docs/developer-tooling/local-development/hubspot-cli/install-the-cli
+    repo: https://github.com/HubSpot/hubspot-cli
+    mcp: https://developers.hubspot.com/docs/developer-tooling/local-development/developer-mcp/setup.md
+    install: npm install -g @hubspot/cli
+    auth: hs account auth（Personal Access Key）；多目录可用 hs account link
+    note: 需 Node.js 20+；官方提供本地开发 MCP 设置文档。
+    verified_at: 2026-12-15
+
+  - id: salesforce-cli
+    name: Salesforce
+    vendor: Salesforce
+    category: 内容与电商
+    cli: sf
+    kind: both
+    official: official
+    summary: Salesforce 官方 CLI（原 sfdx），用于管理组织、部署元数据与开发 Salesforce 应用。
+    docs: https://github.com/salesforcecli/cli
+    repo: https://github.com/salesforcecli/cli
+    mcp: https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/salesforce-mcp-server.html
+    install: npm install -g @salesforce/cli
+    auth: sf org login web / jwt / access-token / sfdx-url 等多种方式
+    note: 原 CLI 参考页对抓取返回 403，安装与认证以官方仓库 README 为准；官方提供 Hosted MCP Servers。
+    verified_at: 2026-12-15
+
+  - id: contentful-cli
+    name: Contentful
+    vendor: Contentful
+    category: 内容与电商
+    cli: contentful
+    kind: both
+    official: official
+    summary: Contentful 官方 CLI，可在终端管理内容空间、迁移与内容建模。
+    docs: https://www.contentful.com/developers/docs/tutorials/cli/
+    repo: https://github.com/contentful/contentful-cli
+    mcp: https://www.contentful.com/developers/docs/tutorials/mcp/
+    install: brew install contentful-cli；npm install -g contentful-cli；yarn global add contentful-cli；npx contentful-cli <cmd>
+    auth: contentful login
+    note: 独立二进制覆盖 macOS/Linux/Windows；官方远端 MCP 地址 https://mcp.contentful.com/mcp。
+    verified_at: 2026-12-15
+
+  - id: sanity
+    name: Sanity
+    vendor: Sanity
+    category: 内容与电商
+    cli: sanity
+    kind: both
+    official: official
+    summary: Sanity 官方 CLI，用于从终端操作 Sanity 生态，覆盖内容建模、Studio 脚手架、部署与数据集管理。
+    docs: https://www.sanity.io/docs/apis-and-sdks/cli
+    repo: https://github.com/sanity-io/sanity
+    mcp: https://www.sanity.io/docs/ai/mcp-server
+    install: 官方推荐不全局安装：npx sanity@latest --help（或 pnpm/yarn/bun dlx）
+    auth: sanity login（浏览器登录）
+    note: 需 Node.js 22.12+；官方托管 MCP 地址 https://mcp.sanity.io，配置命令 npx sanity@latest mcp configure。
+    verified_at: 2026-12-15
+
+  - id: algolia-cli
+    name: Algolia
+    vendor: Algolia
+    category: 内容与电商
+    cli: algolia
+    kind: both
+    official: official
+    summary: Algolia 官方 CLI，可在终端调用 Algolia API，进行索引导入与配置同步。
+    docs: https://www.algolia.com/doc/tools/cli/get-started/overview/
+    repo: https://github.com/algolia/cli
+    mcp: https://www.algolia.com/doc/guides/model-context-protocol
+    install: npx @algolia/cli --help；npm install -g @algolia/cli；brew install algolia；choco install algolia
+    auth: algolia auth login（OAuth）或 algolia auth signup
+    platforms: [win, mac, linux]
+    note: 官方同时提供四个 MCP 服务器。
+    verified_at: 2026-12-15
+
+  # ---------- 数据与监控 ----------
+  - id: mongodb-atlas-cli
+    name: MongoDB Atlas
+    vendor: MongoDB
+    category: 数据与监控
+    cli: atlas
+    kind: both
+    official: official
+    summary: Atlas CLI 是 MongoDB 官方为 MongoDB Atlas 打造的命令行工具，可管理集群、用户与项目。
+    docs: https://www.mongodb.com/docs/atlas/cli/current/
+    repo: https://github.com/mongodb/mongodb-atlas-cli
+    mcp: https://www.mongodb.com/docs/mcp-server/overview
+    install: brew install mongodb-atlas；choco install mongodb-atlas；Linux 用 apt-get install mongodb-atlas-cli；或 docker pull mongodb/atlas
+    auth: atlas auth login（浏览器一次性激活码）或 atlas setup
+    platforms: [win, mac, linux]
+    note: 另有官方 MongoDB MCP Server（本地及 Atlas Managed）。
+    verified_at: 2026-12-15
+
+  - id: planetscale
+    name: PlanetScale
+    vendor: PlanetScale
+    category: 数据与监控
+    cli: pscale
+    kind: both
+    official: official
+    summary: PlanetScale 官方 CLI，用于管理数据库分支、连接、schema 差异与部署请求。
+    docs: https://planetscale.com/docs/reference/planetscale-cli
+    repo: https://github.com/planetscale/cli
+    mcp: https://planetscale.com/docs/connect/mcp
+    install: brew install pscale；Linux 下载 .deb/.rpm；Windows 用 scoop 安装；或 bin install https://github.com/planetscale/cli
+    auth: pscale auth login（浏览器）；服务令牌用 PLANETSCALE_SERVICE_TOKEN_ID / PLANETSCALE_SERVICE_TOKEN
+    platforms: [win, mac, linux]
+    note: 官方托管 MCP 地址 https://mcp.pscale.dev/mcp/planetscale。
+    verified_at: 2026-12-15
+
+  - id: elastic-ecctl
+    name: Elastic Cloud
+    vendor: Elastic
+    category: 数据与监控
+    cli: ecctl
+    official: official
+    summary: Elastic 官方 CLI，用于操作 Elastic Cloud 与 Elastic Cloud Enterprise（ECE）API，进行部署与集群运维。
+    docs: https://www.elastic.co/docs/reference/ecctl
+    repo: https://github.com/elastic/ecctl
+    install: brew tap elastic/tap && brew install elastic/tap/ecctl；Linux 下载 .deb/.rpm；Windows 用 go install github.com/elastic/ecctl@latest
+    auth: --api-key 或 --user / --pass
+    note: 官方 MCP 文档面向 Elasticsearch/Agent Builder，不是 ecctl 专用 MCP，故本条不标 both。
+    verified_at: 2026-12-15
+
+  - id: sentry-cli
+    name: Sentry
+    vendor: Sentry
+    category: 数据与监控
+    cli: sentry
+    kind: both
+    official: official
+    summary: Sentry 官方 CLI（v4，命令名 sentry），用于源码映射上传、release 管理、调试与 MCP 启动。
+    docs: https://docs.sentry.io/product/cli/
+    repo: https://github.com/getsentry/toolkit
+    mcp: https://cli.sentry.dev/commands/mcp/
+    install: curl https://cli.sentry.dev/install -fsS | bash；PowerShell 用 irm https://cli.sentry.dev/install.ps1 | iex；brew install getsentry/tools/sentry；npm install -g sentry；pipx install sentry-cli
+    auth: sentry auth（OAuth device flow）或 sentry auth --token YOUR_SENTRY_API_TOKEN；CI 用 SENTRY_AUTH_TOKEN
+    platforms: [win, mac, linux]
+    note: 旧版 sentry-cli 已更名，当前官方主命令为 sentry（sentry-cli 兼容别名）；另有 sentry mcp 与托管 MCP https://mcp.sentry.dev。
+    verified_at: 2026-12-15
+
+  - id: datadog-ci
+    name: Datadog
+    vendor: Datadog
+    category: 数据与监控
+    cli: datadog-ci
+    kind: both
+    official: official
+    summary: Datadog 官方 CI/CD 集成 CLI，用于在流水线中集成 Datadog 产品、CI 可见性与源码映射上传。
+    docs: https://github.com/DataDog/datadog-ci
+    repo: https://github.com/DataDog/datadog-ci
+    mcp: https://docs.datadoghq.com/mcp_server/
+    install: npm install --save-dev @datadog/datadog-ci；npm install -g @datadog/datadog-ci；或 docker pull datadog/ci
+    auth: 环境变量 DD_API_KEY / DATADOG_API_KEY、DD_APP_KEY、DD_ACCESS_TOKEN
+    note: 与 docs.datadoghq.com/cli/ 里的 Pup CLI（pup）不是同一工具；需 Node.js 22.18+；官方另提供 MCP server。
+    verified_at: 2026-12-15
+
+  - id: pagerduty-cli
+    name: PagerDuty
+    vendor: PagerDuty
+    category: 数据与监控
+    cli: pd
+    kind: both
+    official: official
+    summary: PagerDuty 官方 go-pagerduty 仓库自带的 pd CLI，用于查询和管理 on-call、事件与服务。
+    docs: https://github.com/PagerDuty/go-pagerduty#cli
+    repo: https://github.com/PagerDuty/go-pagerduty
+    mcp: https://support.pagerduty.com/main/docs/pagerduty-mcp-server
+    install: go get github.com/PagerDuty/go-pagerduty@latest
+    auth: .pd.yml 中配置 authtoken 或命令行参数
+    note: 官方另提供托管 MCP Server https://mcp.pagerduty.com/mcp（自建版本已弃用）。
+    verified_at: 2026-12-15
+
+  - id: snyk-cli
+    name: Snyk
+    vendor: Snyk
+    category: 数据与监控
+    cli: snyk
+    kind: both
+    official: official
+    summary: Snyk 官方 CLI，用于从命令行扫描和监控项目依赖漏洞并辅助修复。
+    docs: https://docs.snyk.io/developer-tools/snyk-cli/overview
+    repo: https://github.com/snyk/cli
+    mcp: https://docs.snyk.io/developer-tools/ai-and-agent-access
+    install: npm install snyk -g；yarn global add snyk；brew tap snyk/tap && brew install snyk/tap/snyk；scoop install snyk；docker pull snyk/snyk
+    auth: snyk auth（OAuth 浏览器）或 snyk auth <YOUR_TOKEN>；CI 用 SNYK_TOKEN
+    note: 官方 MCP 可经 npx -y snyk@latest mcp -t stdio 启动。
+    verified_at: 2026-12-15
+
+  # ---------- AI 与模型（2026-12-15 核实补充）----------
+  - id: claude-code
+    name: Anthropic Claude Code
+    vendor: Anthropic
+    category: AI 与模型
+    cli: claude
+    kind: both
+    official: official
+    summary: Anthropic 官方智能体编码 CLI，可读写代码库、执行命令并通过 MCP 扩展工具。
+    docs: https://code.claude.com/docs/en/overview
+    repo: https://github.com/anthropics/claude-code
+    mcp: https://code.claude.com/docs/en/mcp#use-claude-code-as-an-mcp-server
+    install: curl -fsSL https://claude.ai/install.sh | bash；PowerShell 用 irm https://claude.ai/install.ps1 | iex；brew install --cask claude-code；winget install Anthropic.ClaudeCode
+    auth: 首次登录（Claude 订阅 / Console 账号）；ANTHROPIC_API_KEY 可跳过登录提示
+    platforms: [win, mac, linux]
+    note: 官方标注 npm install -g @anthropic-ai/claude-code 已弃用；claude mcp serve 可把 Claude Code 作为 stdio MCP server。
+    verified_at: 2026-12-15
+
+  - id: anthropic-api
+    name: Anthropic API
+    vendor: Anthropic
+    category: AI 与模型
+    cli: ant
+    official: official
+    summary: Anthropic 官方 Claude API 命令行工具，支持脚本化与交互式调用全部 API 资源。
+    docs: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart
+    repo: https://github.com/anthropics/anthropic-cli
+    install: brew install anthropics/tap/ant；go install github.com/anthropics/anthropic-cli/v2/cmd/ant@latest
+    auth: ant auth login（浏览器 OAuth）；亦支持 API key、Workload Identity Federation、Google Cloud 凭据
+    note: Windows 经 WSL；Linux 二进制下载命令见官方 quickstart。
+    verified_at: 2026-12-15
+
+  - id: gemini-cli
+    name: Gemini CLI
+    vendor: Google
+    category: AI 与模型
+    cli: gemini
+    official: official
+    summary: Google 官方开源终端 AI 编码代理，可读写代码、执行任务并接入 MCP 工具。
+    docs: https://geminicli.com/docs/get-started/installation
+    repo: https://github.com/google-gemini/gemini-cli
+    install: npm install -g @google/gemini-cli；brew install gemini-cli；npx @google/gemini-cli
+    auth: Google OAuth 或 GEMINI_API_KEY；Vertex AI 用 GOOGLE_API_KEY + GOOGLE_GENAI_USE_VERTEXAI=true
+    platforms: [win, mac, linux]
+    note: 需 Node.js 20+；官方文档称 2026-06 起个人免费/Google One 等用户由 Antigravity CLI（agy）承接，Gemini CLI 保留给企业 Code Assist 等；它是 MCP client，厂商未见自营 MCP server。
+    verified_at: 2026-12-15
+
+  - id: github-copilot-cli
+    name: GitHub Copilot CLI
+    vendor: GitHub
+    category: AI 与模型
+    cli: copilot
+    kind: both
+    official: official
+    summary: GitHub 官方终端 Copilot 编码代理，支持交互/程序化使用并默认集成 GitHub MCP。
+    docs: https://docs.github.com/copilot/concepts/agents/about-copilot-cli
+    repo: https://github.com/github/copilot-cli
+    mcp: https://github.com/github/github-mcp-server
+    install: curl -fsSL https://gh.io/copilot-install | bash；brew install copilot-cli；winget install GitHub.Copilot；npm install -g @github/copilot
+    auth: /login；或 GH_TOKEN / GITHUB_TOKEN（PAT 需 Copilot Requests 权限）
+    platforms: [win, mac, linux]
+    note: 需有效 Copilot 订阅；官方远程 MCP 地址 https://api.githubcopilot.com/mcp/。
+    verified_at: 2026-12-15
+
+  - id: qwen-code
+    name: Qwen Code
+    vendor: 阿里巴巴（Qwen）
+    category: AI 与模型
+    cli: qwen
+    official: official
+    summary: Qwen 官方开源终端 AI 编码代理，支持多种模型协议并扩展到桌面/Web/IM。
+    docs: https://qwenlm.github.io/qwen-code-docs/en/users/overview
+    repo: https://github.com/QwenLM/qwen-code
+    install: curl -fsSL https://qwen-code-assets.oss-cn-hangzhou.aliyuncs.com/installation/install-qwen-standalone.sh | bash（macOS/Linux）；Windows PowerShell 用 irm https://qwen-code-assets.oss-cn-hangzhou.aliyuncs.com/installation/install-qwen-standalone.ps1 | iex
+    auth: 会话内 /auth 使用 Qwen Account（Plus/Pro），或配置各模型 API key、本地 Ollama/vLLM
+    platforms: [win, mac, linux]
+    note: 另有 npm / Homebrew 安装方式见官方文档；它是 MCP client，厂商未见自营 MCP server。
+    verified_at: 2026-12-15
+
+  - id: huggingface-cli
+    name: Hugging Face
+    vendor: Hugging Face
+    category: AI 与模型
+    cli: hf
+    kind: both
+    official: official
+    summary: Hugging Face 官方 Hub 命令行工具，用于登录、管理仓库、上传下载模型/数据集及 Spaces。
+    docs: https://huggingface.co/docs/huggingface_hub/guides/cli
+    repo: https://github.com/huggingface/huggingface_hub
+    mcp: https://huggingface.co/mcp
+    install: curl -LsSf https://hf.co/cli/install.sh | bash；Windows 用 irm https://hf.co/cli/install.ps1 | iex；pip install -U huggingface_hub；brew install hf
+    auth: hf auth login 或 --token $HF_TOKEN / HF_TOKEN
+    platforms: [win, mac, linux]
+    note: 旧命令 huggingface-cli 已改为 hf；官方提供 Hugging Face MCP server。
+    verified_at: 2026-12-15
+
+  - id: cohere-cli
+    name: Cohere
+    vendor: Cohere
+    category: AI 与模型
+    cli: co
+    official: official
+    summary: Cohere 官方平台 CLI（命令名 co），用于登录、管理 API Key 和运行 finetune。
+    docs: https://docs.cohere.com/reference/command
+    install: curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/cohere-ai/co/main/install.sh | sh
+    auth: co auth login --email=EMAIL
+    note: 原线索写的命令 cohere 有误，实际命令为 co；官方文档另提供文档检索 MCP（docs.cohere.com/_mcp/server），非模型 API MCP server。
+    verified_at: 2026-12-15
+
+  - id: replicate-cli
+    name: Replicate
+    vendor: Replicate
+    category: AI 与模型
+    cli: replicate
+    kind: both
+    official: official
+    summary: Replicate 官方命令行工具，用于运行模型预测、训练及管理模型与硬件。
+    docs: https://github.com/replicate/cli
+    repo: https://github.com/replicate/cli
+    mcp: https://replicate.com/docs/reference/mcp
+    install: brew tap replicate/tap && brew install replicate；或源码构建 make && sudo make install
+    auth: 设置 REPLICATE_API_TOKEN 环境变量
+    note: 官方远程 MCP 地址 https://mcp.replicate.com，本地可 npx -y replicate-mcp。
+    verified_at: 2026-12-15
+
+  - id: ollama
+    name: Ollama
+    vendor: Ollama
+    category: AI 与模型
+    cli: ollama
+    official: official
+    summary: Ollama 官方本地/云端模型 CLI，可运行模型、下载管理模型并启动编码代理集成。
+    docs: https://docs.ollama.com/cli
+    repo: https://github.com/ollama/ollama
+    install: Linux 用 curl -fsSL https://ollama.com/install.sh | sh；macOS/Windows 见官方下载页 https://ollama.com/download
+    auth: 本地模型无需 key；云端支持 ollama signin / OLLAMA_API_KEY
+    platforms: [win, mac, linux]
+    note: 厂商未见自营 MCP server 文档。
+    verified_at: 2026-12-15
+
+  - id: lm-studio
+    name: LM Studio
+    vendor: LM Studio
+    category: AI 与模型
+    cli: lms
+    official: official
+    summary: LM Studio 官方随桌面应用附带的 lms 命令行工具，用于管理本地模型、服务、运行时与 LM Link。
+    docs: https://lmstudio.ai/docs/cli
+    repo: https://github.com/lmstudio-ai/lms
+    install: 随 LM Studio 附带，无需单独安装；首次使用前需至少运行一次 LM Studio
+    auth: lms login（Develop & Publish beta）
+    platforms: [win, mac, linux]
+    note: LM Studio 自 0.3.17 起作为 MCP Host 连接本地/远程 MCP servers，不是厂商自营 MCP server。
     verified_at: 2026-12-15
