@@ -1,7 +1,7 @@
 # 链接总表
 
 > 由 `python scripts/export_links.py` 从 `data/` 生成，请勿手改。
-> 已核实 **82** 条，待排查 **0** 条。
+> 已核实 **82** 条，待排查 **77** 条。
 
 ## 已核实
 
@@ -94,8 +94,85 @@
 
 | 平台 | 命令 | 类别 | 状态 | 文档 |
 | --- | --- | --- | --- | --- |
+| AssemblyAI | — | AI 与模型 | 待核实 | https://github.com/AssemblyAI/cli |
+| Deepgram | — | AI 与模型 | 待核实 | https://github.com/deepgram/cli |
+| ElevenLabs | — | AI 与模型 | 待核实 | https://github.com/elevenlabs/cli |
+| Groq | — | AI 与模型 | 待核实 | https://github.com/groq/compound-mcp-server |
+| MiniMax | — | AI 与模型 | 待核实 | https://github.com/MiniMax-AI/cli |
+| Mistral AI | — | AI 与模型 | 待核实 | https://github.com/mistralai/cli |
+| ModelScope | — | AI 与模型 | 待核实 | https://github.com/modelscope/FunASR/tree/main/examples/mcp_server |
+| Perplexity | — | AI 与模型 | 待核实 | https://github.com/perplexityai/perplexity-cli |
+| SiliconFlow | — | AI 与模型 | 待核实 | https://github.com/siliconflow/bizyair-cli |
+| Akamai | — | 云与基础设施 | 待核实 | https://github.com/akamai/cli |
+| Deno | — | 云与基础设施 | 待核实 | https://github.com/denoland/deploy-cli |
+| DigitalOcean | — | 云与基础设施 | 待核实 | https://github.com/digitalocean/doctl |
+| Docker | — | 云与基础设施 | 待核实 | https://github.com/docker/cli |
+| Fastly | — | 云与基础设施 | 待核实 | https://github.com/fastly/cli |
+| HashiCorp Terraform | — | 云与基础设施 | 待核实 | https://github.com/hashicorp/terraform-mcp-server |
+| Heroku | — | 云与基础设施 | 待核实 | https://github.com/heroku/cli |
+| Hetzner Cloud | — | 云与基础设施 | 待核实 | https://github.com/hetznercloud/cli |
+| IBM Cloud | — | 云与基础设施 | 待核实 | https://github.com/IBM/ibmcloud-cos-cli |
+| Linode | — | 云与基础设施 | 待核实 | https://github.com/linode/linode-cli |
+| OVHcloud | — | 云与基础设施 | 待核实 | https://github.com/ovh/ovhcloud-cli |
+| Oracle Cloud | — | 云与基础设施 | 待核实 | https://github.com/oracle/oci-cli |
+| Scaleway | — | 云与基础设施 | 待核实 | https://cli.scaleway.com/ |
+| Vultr | — | 云与基础设施 | 待核实 | https://github.com/vultr/vultr-cli |
+| Ghost | — | 内容与电商 | 待核实 | https://github.com/TryGhost/Ghost-CLI |
+| Klaviyo | — | 内容与电商 | 待核实 | https://github.com/klaviyo/klaviyo-cli |
+| Mailchimp | — | 内容与电商 | 待核实 | https://github.com/mailchimp/mailchimp-marketing-cli |
+| Shopware | — | 内容与电商 | 待核实 | https://github.com/shopware/shopware-cli |
+| WooCommerce | — | 内容与电商 | 待核实 | https://github.com/woocommerce/wc-mcp-ability |
+| eBay | — | 内容与电商 | 待核实 | https://github.com/eBay/npm-public-api-mcp |
+| Airtable | — | 办公协作 | 待核实 | https://github.com/Airtable/airtable-mcp-cli |
+| Intercom | — | 办公协作 | 待核实 | https://github.com/intercom/intercom-mcp-server |
+| Monday.com | — | 办公协作 | 待核实 | https://github.com/mondaycom/mcp |
+| Zoom | — | 办公协作 | 待核实 | https://github.com/zoom/zoom-blueprint-cli |
+| Agora | — | 媒体与直播 | 待核实 | https://github.com/AgoraIO/cli |
+| LiveKit | — | 媒体与直播 | 待核实 | https://github.com/livekit/livekit-cli |
+| Reddit | — | 媒体与直播 | 待核实 | https://github.com/reddit/suitereact-mcp |
+| Backblaze B2 | — | 存储与文件 | 待核实 | https://github.com/Backblaze/B2_Command_Line_Tool |
+| MEGA | — | 存储与文件 | 待核实 | https://github.com/meganz/MEGAcmd |
+| ownCloud | — | 存储与文件 | 待核实 | https://github.com/owncloud/ocis-mcp-server |
+| Canva | — | 建站与设计 | 待核实 | https://www.canva.dev/docs/ |
+| Miro | — | 建站与设计 | 待核实 | https://github.com/miroapp/miro-ai |
+| Retool | — | 建站与设计 | 待核实 | https://github.com/tryretool/retool-cli |
+| Sketch | — | 建站与设计 | 待核实 | https://github.com/sketch-hq/sketch-mcp-bundle |
+| WordPress.com / Automattic | — | 建站与设计 | 待核实 | https://github.com/Automattic/mcp-wordpress-remote |
+| Brevo | — | 支付与短信 | 待核实 | https://github.com/getbrevo/brevo-cli |
+| Chargebee | — | 支付与短信 | 待核实 | https://github.com/chargebee/cli |
+| Mailgun | — | 支付与短信 | 待核实 | https://github.com/mailgun/mailgun-mcp-server |
+| Paddle | — | 支付与短信 | 待核实 | https://github.com/PaddleHQ/paddle-mcp-server |
+| PayPal | — | 支付与短信 | 待核实 | https://github.com/paypal/paypal-mcp-server |
+| Plaid | — | 支付与短信 | 待核实 | https://github.com/plaid/homebrew-plaid-cli |
+| Razorpay | — | 支付与短信 | 待核实 | https://github.com/razorpay/razorpay-mcp-server |
+| Resend | — | 支付与短信 | 待核实 | https://github.com/resend/resend-mcp |
+| Vonage | — | 支付与短信 | 待核实 | https://github.com/Vonage/vonage-mcp-server-documentation |
+| Amplitude | — | 数据与监控 | 待核实 | https://github.com/amplitude/mcp-marketplace |
+| ClickHouse | — | 数据与监控 | 待核实 | https://loom.clickhouse.com/docs/ |
+| CockroachDB | — | 数据与监控 | 待核实 | https://github.com/cockroachdb/cockroachdb-mcp-server |
+| Confluent | — | 数据与监控 | 待核实 | https://github.com/confluentinc/mcp-confluent |
+| Databricks | — | 数据与监控 | 待核实 | https://github.com/databricks/cli |
+| Dynatrace | — | 数据与监控 | 待核实 | https://docs.dynatrace.com/docs/shortlink/dynatrace-mcp-server |
+| Grafana | — | 数据与监控 | 待核实 | https://github.com/grafana/mcp-grafana |
+| Honeycomb | — | 数据与监控 | 待核实 | https://github.com/honeycombio/honeycomb-mcp-in-ide-onboarding |
+| InfluxData | — | 数据与监控 | 待核实 | https://github.com/influxdata/influxdb3_mcp_server |
+| Metabase | — | 数据与监控 | 待核实 | https://www.metabase.com |
+| New Relic | — | 数据与监控 | 待核实 | https://github.com/newrelic/newrelic-cli |
+| Redis | — | 数据与监控 | 待核实 | https://github.com/redis/mcp-redis |
+| Snowflake | — | 数据与监控 | 待核实 | https://github.com/Snowflake-Labs/mcp |
+| Splunk | — | 数据与监控 | 待核实 | https://github.com/splunk/acs-cli |
+| TigerData（Timescale） | — | 数据与监控 | 待核实 | https://github.com/timescale/pg-aiguide |
+| Upstash | — | 数据与监控 | 待核实 | https://context7.com |
+| Buildkite | — | 研发管理 | 待核实 | https://github.com/buildkite/buildkite-mcp-server |
+| CircleCI | — | 研发管理 | 待核实 | https://github.com/CircleCI-Public/circleci-cli |
+| JFrog | — | 研发管理 | 待核实 | https://github.com/jfrog/jfrog-mcp-server |
+| LaunchDarkly | — | 研发管理 | 待核实 | https://github.com/launchdarkly/mcp-server |
+| SonarQube / SonarSource | — | 研发管理 | 待核实 | https://github.com/SonarSource/sonarqube-mcp-server |
+| Sourcegraph | — | 研发管理 | 待核实 | https://github.com/sourcegraph-community/mcpregistry |
+| Aqara | — | 硬件与 IoT | 待核实 | https://github.com/aqara/aqara-mcp-server |
+| Espressif | — | 硬件与 IoT | 待核实 | https://github.com/espressif/esp-rainmaker-mcp |
 
-## 纯链接清单（171 条，去重）
+## 纯链接清单（248 条，去重）
 
 ```text
 https://open.feishu.cn/document/mcp_open_tools/feishu-cli-let-ai-actually-do-your-work-in-feishu
@@ -269,4 +346,81 @@ https://github.com/google-antigravity/antigravity-cli
 https://opendoc.alipay.com/mini/02q17j?pathHash=c8856bdf
 https://github.com/volcengine/ark-cli
 https://github.com/tuya/tuya-smart-control-cli
+https://github.com/Airtable/airtable-mcp-cli
+https://github.com/intercom/intercom-mcp-server
+https://github.com/mondaycom/mcp
+https://github.com/zoom/zoom-blueprint-cli
+https://github.com/buildkite/buildkite-mcp-server
+https://github.com/CircleCI-Public/circleci-cli
+https://github.com/jfrog/jfrog-mcp-server
+https://github.com/launchdarkly/mcp-server
+https://github.com/SonarSource/sonarqube-mcp-server
+https://github.com/sourcegraph-community/mcpregistry
+https://www.canva.dev/docs/
+https://github.com/miroapp/miro-ai
+https://github.com/tryretool/retool-cli
+https://github.com/sketch-hq/sketch-mcp-bundle
+https://github.com/Automattic/mcp-wordpress-remote
+https://github.com/akamai/cli
+https://github.com/denoland/deploy-cli
+https://github.com/digitalocean/doctl
+https://github.com/docker/cli
+https://github.com/fastly/cli
+https://github.com/hashicorp/terraform-mcp-server
+https://github.com/heroku/cli
+https://github.com/hetznercloud/cli
+https://github.com/IBM/ibmcloud-cos-cli
+https://github.com/linode/linode-cli
+https://github.com/ovh/ovhcloud-cli
+https://github.com/oracle/oci-cli
+https://cli.scaleway.com/
+https://github.com/vultr/vultr-cli
+https://github.com/AssemblyAI/cli
+https://github.com/deepgram/cli
+https://github.com/elevenlabs/cli
+https://github.com/groq/compound-mcp-server
+https://github.com/MiniMax-AI/cli
+https://github.com/mistralai/cli
+https://github.com/modelscope/FunASR/tree/main/examples/mcp_server
+https://github.com/perplexityai/perplexity-cli
+https://github.com/siliconflow/bizyair-cli
+https://github.com/getbrevo/brevo-cli
+https://github.com/chargebee/cli
+https://github.com/mailgun/mailgun-mcp-server
+https://github.com/PaddleHQ/paddle-mcp-server
+https://github.com/paypal/paypal-mcp-server
+https://github.com/plaid/homebrew-plaid-cli
+https://github.com/razorpay/razorpay-mcp-server
+https://github.com/resend/resend-mcp
+https://github.com/Vonage/vonage-mcp-server-documentation
+https://github.com/amplitude/mcp-marketplace
+https://loom.clickhouse.com/docs/
+https://github.com/cockroachdb/cockroachdb-mcp-server
+https://github.com/confluentinc/mcp-confluent
+https://github.com/databricks/cli
+https://docs.dynatrace.com/docs/shortlink/dynatrace-mcp-server
+https://github.com/grafana/mcp-grafana
+https://github.com/honeycombio/honeycomb-mcp-in-ide-onboarding
+https://github.com/influxdata/influxdb3_mcp_server
+https://www.metabase.com
+https://github.com/newrelic/newrelic-cli
+https://github.com/redis/mcp-redis
+https://github.com/Snowflake-Labs/mcp
+https://github.com/splunk/acs-cli
+https://github.com/timescale/pg-aiguide
+https://context7.com
+https://github.com/TryGhost/Ghost-CLI
+https://github.com/klaviyo/klaviyo-cli
+https://github.com/mailchimp/mailchimp-marketing-cli
+https://github.com/shopware/shopware-cli
+https://github.com/woocommerce/wc-mcp-ability
+https://github.com/eBay/npm-public-api-mcp
+https://github.com/aqara/aqara-mcp-server
+https://github.com/espressif/esp-rainmaker-mcp
+https://github.com/AgoraIO/cli
+https://github.com/livekit/livekit-cli
+https://github.com/reddit/suitereact-mcp
+https://github.com/Backblaze/B2_Command_Line_Tool
+https://github.com/meganz/MEGAcmd
+https://github.com/owncloud/ocis-mcp-server
 ```

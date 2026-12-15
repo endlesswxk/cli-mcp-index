@@ -47,7 +47,7 @@ python scripts/build_view.py
 <!-- STATS:BEGIN -->
 - 已核实条目：**82**（其中同时提供官方 MCP 的：40）
 - 其中官方 CLI：**79**｜社区实现：**2**｜待核实：**1**
-- 待排查候选：**0**（待核实线索 0，仅 API 0；附文档链接 0 条）
+- 待排查候选：**77**（待核实线索 77，仅 API 0；附文档链接 77 条）
 - 最后更新：2026-12-15
 <!-- STATS:END -->
 
@@ -145,7 +145,137 @@ python scripts/build_view.py
 只有线索、尚未核实的候选平台。**每条都带官方文档链接**，需要时直接点开核实，不用重新搜索；核实完就把该条从 `data/backlog.yaml` 搬到 `data/registry.yaml`。
 
 <!-- BACKLOG:BEGIN -->
+### 办公协作
 
+| 平台 | 命令 | 状态 | 说明 | 文档 |
+| --- | --- | --- | --- | --- |
+| Airtable | — | 待核实 | 官方 GitHub 组织仓库 Airtable/airtable-mcp-cli（The official Airtable CLI.）；待核实官方入口后补全 CLI/MCP 条目 | [文档](https://github.com/Airtable/airtable-mcp-cli) |
+| Intercom | — | 待核实 | 官方 GitHub 组织仓库 intercom/intercom-mcp-server（Intercom MCP Server documentation）；待核实官方入口后补全 CLI/MCP 条目 | [文档](https://github.com/intercom/intercom-mcp-server) |
+| Monday.com | — | 待核实 | 官方 GitHub 组织仓库 mondaycom/mcp、mondaycom/monday-apps-cli（Enable AI agents to work reliably - giving them s…）；待核实官方入口后补全 CLI/MCP 条目 | [文档](https://github.com/mondaycom/mcp) |
+| Zoom | — | 待核实 | 官方 GitHub 组织仓库 zoom/zoom-blueprint-cli（Zoom Blueprint CLI is a template-driven command-l…）；待核实官方入口后补全 CLI/MCP 条目 | [文档](https://github.com/zoom/zoom-blueprint-cli) |
+
+### 研发管理
+
+| 平台 | 命令 | 状态 | 说明 | 文档 |
+| --- | --- | --- | --- | --- |
+| Buildkite | — | 待核实 | MCP Registry 官方命名空间 io.github.buildkite/buildkite-mcp-server（MCP server exposing Buildkite API data (pipelines, builds, jobs, test…）；官方 GitHub 组织仓库 buildkite/cli、buildkite/buildkite-mcp-server（A command line interface for Buildkite.）；待核实官方入口后补全 CLI/MCP 条目 | [文档](https://github.com/buildkite/buildkite-mcp-server) |
+| CircleCI | — | 待核实 | 官方 GitHub 组织仓库 CircleCI-Public/circleci-cli、CircleCI-Public/mcp-server-circleci、CircleCI-Public/circleci-mcp-cookbook、CircleCI-Public/circleci-cli-orb（Use CircleCI from the command line）；待核实官方入口后补全 CLI/MCP 条目 | [文档](https://github.com/CircleCI-Public/circleci-cli) |
+| JFrog | — | 待核实 | MCP Registry 官方命名空间 io.github.jfrog/jfrog-mcp-server（MCP Server for JFrog, providing tools for development and artifact ma…）；官方 GitHub 组织仓库 jfrog/jfrog-cli、jfrog/mcp-jfrog、jfrog/jfrog-cli-plugins-reg、jfrog/jfrog-cli-core（JFrog CLI is a client that provides a simple inte…）；待核实官方入口后补全 CLI/MCP 条目 | [文档](https://github.com/jfrog/jfrog-mcp-server) |
+| LaunchDarkly | — | 待核实 | 官方 GitHub 组织仓库 launchdarkly/mcp-server（LaunchDarkly's locally hostable Model Context Pro…）；待核实官方入口后补全 CLI/MCP 条目 | [文档](https://github.com/launchdarkly/mcp-server) |
+| SonarQube / SonarSource | — | 待核实 | MCP Registry 官方命名空间 io.github.SonarSource/sonarqube-mcp-server（Analyze code quality and security with SonarQube Server or Cloud dire…）；官方 GitHub 组织仓库 SonarSource/sonarqube-mcp-server、SonarSource/sonar-scanner-cli、SonarSource/sonarqube-cli、SonarSource/sonar-scanner-cli-docker（Official SonarQube MCP Server for code quality an…）；待核实官方入口后补全 CLI/MCP 条目 | [文档](https://github.com/SonarSource/sonarqube-mcp-server) |
+| Sourcegraph | — | 待核实 | MCP Registry 官方命名空间 io.github.sourcegraph/mcp（Sourcegraph code search, semantic search, go-to-definition, find-refe…）；官方 GitHub 组织仓库 sourcegraph/src-cli、sourcegraph/homebrew-src-cli、sourcegraph/sourcegraph-mcp-library、sourcegraph/src-cli-v2（Sourcegraph CLI）；待核实官方入口后补全 CLI/MCP 条目 | [文档](https://github.com/sourcegraph-community/mcpregistry) |
+
+### 建站与设计
+
+| 平台 | 命令 | 状态 | 说明 | 文档 |
+| --- | --- | --- | --- | --- |
+| Canva | — | 待核实 | MCP Registry 官方命名空间 com.canva.mcp/mcp（Create, search, edit, and export designs and assets from Canva.）；待核实官方入口后补全 CLI/MCP 条目 | [文档](https://www.canva.dev/docs/) |
+| Miro | — | 待核实 | MCP Registry 官方命名空间 io.github.miroapp/mcp-server（Official Miro MCP server - Supports context to code and creating diag…）；待核实官方入口后补全 CLI/MCP 条目 | [文档](https://github.com/miroapp/miro-ai) |
+| Retool | — | 待核实 | 官方 GitHub 组织仓库 tryretool/retool-cli；待核实官方入口后补全 CLI/MCP 条目 | [文档](https://github.com/tryretool/retool-cli) |
+| Sketch | — | 待核实 | 官方 GitHub 组织仓库 sketch-hq/sketch-mcp-bundle（The official Sketch MCP Server）；待核实官方入口后补全 CLI/MCP 条目 | [文档](https://github.com/sketch-hq/sketch-mcp-bundle) |
+| WordPress.com / Automattic | — | 待核实 | 官方 GitHub 组织仓库 Automattic/mcp-wordpress-remote、Automattic/WordPress-CLI-Importer、Automattic/WordPress-CLI-Exporter、Automattic/wordpress-reader-mcp；待核实官方入口后补全 CLI/MCP 条目 | [文档](https://github.com/Automattic/mcp-wordpress-remote) |
+
+### 云与基础设施
+
+| 平台 | 命令 | 状态 | 说明 | 文档 |
+| --- | --- | --- | --- | --- |
+| Akamai | — | 待核实 | 官方 GitHub 组织仓库 akamai/cli、akamai/cli-purge、akamai/cli-property-manager、akamai/cli-terraform（Manage and configure Akamai from the Command Line.）；待核实官方入口后补全 CLI/MCP 条目 | [文档](https://github.com/akamai/cli) |
+| Deno | — | 待核实 | 官方 GitHub 组织仓库 denoland/deploy-cli（CLI for deploy）；待核实官方入口后补全 CLI/MCP 条目 | [文档](https://github.com/denoland/deploy-cli) |
+| DigitalOcean | — | 待核实 | 官方 GitHub 组织仓库 digitalocean/doctl（The official command line interface for the Digit…）；待核实官方入口后补全 CLI/MCP 条目 | [文档](https://github.com/digitalocean/doctl) |
+| Docker | — | 待核实 | 官方 GitHub 组织仓库 docker/cli、docker/mcp-gateway、docker/mcp-registry、docker/scout-cli（The Docker CLI）；待核实官方入口后补全 CLI/MCP 条目 | [文档](https://github.com/docker/cli) |
+| Fastly | — | 待核实 | 官方 GitHub 组织仓库 fastly/cli、fastly/mcp、fastly/edge-mcp（Build, deploy and configure Fastly services from…）；待核实官方入口后补全 CLI/MCP 条目 | [文档](https://github.com/fastly/cli) |
+| HashiCorp Terraform | — | 待核实 | MCP Registry 官方命名空间 io.github.hashicorp/terraform-mcp-server（Generate more accurate Terraform and automate workflows for HCP Terra…）；官方 GitHub 组织仓库 hashicorp/terraform、hashicorp/terraform-mcp-server、hashicorp/vault-mcp-server、hashicorp/tfctl-cli（Terraform enables you to safely and predictably c…）；待核实官方入口后补全 CLI/MCP 条目 | [文档](https://github.com/hashicorp/terraform-mcp-server) |
+| Heroku | — | 待核实 | 官方 GitHub 组织仓库 heroku/cli、heroku/heroku-mcp-server、heroku/heroku-cli-util、heroku/heroku-buildpack-cli（Heroku CLI）；待核实官方入口后补全 CLI/MCP 条目 | [文档](https://github.com/heroku/cli) |
+| Hetzner Cloud | — | 待核实 | 官方 GitHub 组织仓库 hetznercloud/cli（A command-line interface for Hetzner Cloud）；待核实官方入口后补全 CLI/MCP 条目 | [文档](https://github.com/hetznercloud/cli) |
+| IBM Cloud | — | 待核实 | 官方 GitHub 组织仓库 IBM/ibmcloud-cos-cli、IBM/actions-ibmcloud-cli；待核实官方入口后补全 CLI/MCP 条目 | [文档](https://github.com/IBM/ibmcloud-cos-cli) |
+| Linode | — | 待核实 | 官方 GitHub 组织仓库 linode/linode-cli、linode/homebrew-cli、linode/mcp-cluster-api（The official Linode command line interface.）；待核实官方入口后补全 CLI/MCP 条目 | [文档](https://github.com/linode/linode-cli) |
+| OVHcloud | — | 待核实 | MCP Registry 官方命名空间 com.ovhcloud.eu.mcp/api（Official MCP server for managing OVHcloud infrastructures, services &…）；官方 GitHub 组织仓库 ovh/ovhcloud-cli、ovh/okms-cli、ovh/ovhdata-cli（☀ Official Command Line Interface to manage your…）；待核实官方入口后补全 CLI/MCP 条目 | [文档](https://github.com/ovh/ovhcloud-cli) |
+| Oracle Cloud | — | 待核实 | 官方 GitHub 组织仓库 oracle/oci-cli、oracle/mcp、oracle/ojet-cli、oracle/coherence-cli（Command Line Interface for Oracle Cloud Infrastru…）；待核实官方入口后补全 CLI/MCP 条目 | [文档](https://github.com/oracle/oci-cli) |
+| Scaleway | — | 待核实 | MCP Registry 官方命名空间 io.github.scaleway/scaleway-mcp（Scaleway MCP server for interacting with the Scaleway APIs）；官方 GitHub 组织仓库 scaleway/scaleway-cli（Command Line Interface for Scaleway）；待核实官方入口后补全 CLI/MCP 条目 | [文档](https://cli.scaleway.com/) |
+| Vultr | — | 待核实 | 官方 GitHub 组织仓库 vultr/vultr-cli、vultr/homebrew-vultr-cli、vultr/vultr-mcp（Official command line tool for Vultr services）；待核实官方入口后补全 CLI/MCP 条目 | [文档](https://github.com/vultr/vultr-cli) |
+
+### AI 与模型
+
+| 平台 | 命令 | 状态 | 说明 | 文档 |
+| --- | --- | --- | --- | --- |
+| AssemblyAI | — | 待核实 | 官方 GitHub 组织仓库 AssemblyAI/cli、AssemblyAI/assemblyai-mcp（AssemblyAI CLI）；待核实官方入口后补全 CLI/MCP 条目 | [文档](https://github.com/AssemblyAI/cli) |
+| Deepgram | — | 待核实 | 官方 GitHub 组织仓库 deepgram/cli、deepgram/mcp（Official Deepgram CLI — speech-to-text, text-to-s…）；待核实官方入口后补全 CLI/MCP 条目 | [文档](https://github.com/deepgram/cli) |
+| ElevenLabs | — | 待核实 | 官方 GitHub 组织仓库 elevenlabs/cli、elevenlabs/elevenlabs-agents-mcp-app（Command Line Interface to interact with ElevenLab…）；待核实官方入口后补全 CLI/MCP 条目 | [文档](https://github.com/elevenlabs/cli) |
+| Groq | — | 待核实 | 官方 GitHub 组织仓库 groq/compound-mcp-server、groq/groq-mcp-server（Groq Compound Beta MCP Server）；待核实官方入口后补全 CLI/MCP 条目 | [文档](https://github.com/groq/compound-mcp-server) |
+| MiniMax | — | 待核实 | 官方 GitHub 组织仓库 MiniMax-AI/cli、MiniMax-AI/MiniMax-MCP、MiniMax-AI/MiniMax-MCP-JS、MiniMax-AI/MiniMax-Coding-Plan-MCP（Generate text, images, video, speech, and music b…）；待核实官方入口后补全 CLI/MCP 条目 | [文档](https://github.com/MiniMax-AI/cli) |
+| Mistral AI | — | 待核实 | 官方 GitHub 组织仓库 mistralai/cli；待核实官方入口后补全 CLI/MCP 条目 | [文档](https://github.com/mistralai/cli) |
+| ModelScope | — | 待核实 | MCP Registry 官方命名空间 io.github.modelscope/funasr-mcp（Transcribe local audio with FunASR and SenseVoice using private, on-d…）；官方 GitHub 组织仓库 modelscope/mcp-central、modelscope/modelscope-mcp-server（Collection of model-centric MCP servers）；待核实官方入口后补全 CLI/MCP 条目 | [文档](https://github.com/modelscope/FunASR/tree/main/examples/mcp_server) |
+| Perplexity | — | 待核实 | MCP Registry 官方命名空间 io.github.perplexityai/mcp-server（Real-time web search, reasoning, and research through Perplexity's API）；官方 GitHub 组织仓库 perplexityai/perplexity-cli；待核实官方入口后补全 CLI/MCP 条目 | [文档](https://github.com/perplexityai/perplexity-cli) |
+| SiliconFlow | — | 待核实 | 官方 GitHub 组织仓库 siliconflow/bizyair-cli、siliconflow/siliconcloud-cli；待核实官方入口后补全 CLI/MCP 条目 | [文档](https://github.com/siliconflow/bizyair-cli) |
+
+### 支付与短信
+
+| 平台 | 命令 | 状态 | 说明 | 文档 |
+| --- | --- | --- | --- | --- |
+| Brevo | — | 待核实 | 官方 GitHub 组织仓库 getbrevo/brevo-cli（Command-line tool to create, manage, and test Bre…）；待核实官方入口后补全 CLI/MCP 条目 | [文档](https://github.com/getbrevo/brevo-cli) |
+| Chargebee | — | 待核实 | 官方 GitHub 组织仓库 chargebee/cli（A command-line tool for building with Chargebee）；待核实官方入口后补全 CLI/MCP 条目 | [文档](https://github.com/chargebee/cli) |
+| Mailgun | — | 待核实 | 官方 GitHub 组织仓库 mailgun/mailgun-mcp-server、mailgun/mailjet-mcp-server、mailgun/mailgun-cli（Implementation of Model Context Protocol server f…）；待核实官方入口后补全 CLI/MCP 条目 | [文档](https://github.com/mailgun/mailgun-mcp-server) |
+| Paddle | — | 待核实 | 官方 GitHub 组织仓库 PaddleHQ/paddle-mcp-server、PaddleHQ/paddle-cli、PaddleHQ/paddle-remote-mcp-instructions（Deprecated local MCP server for the Paddle API. U…）；待核实官方入口后补全 CLI/MCP 条目 | [文档](https://github.com/PaddleHQ/paddle-mcp-server) |
+| PayPal | — | 待核实 | MCP Registry 官方命名空间 com.paypal.mcp/mcp、io.github.paypal/paypal-mcp-server（PayPal MCP server provides access to PayPal services and operations f…）；官方 GitHub 组织仓库 paypal/paypal-mcp-server、paypal/developer-cli；待核实官方入口后补全 CLI/MCP 条目 | [文档](https://github.com/paypal/paypal-mcp-server) |
+| Plaid | — | 待核实 | 官方 GitHub 组织仓库 plaid/homebrew-plaid-cli；待核实官方入口后补全 CLI/MCP 条目 | [文档](https://github.com/plaid/homebrew-plaid-cli) |
+| Razorpay | — | 待核实 | 官方 GitHub 组织仓库 razorpay/razorpay-mcp-server、razorpay/razorpay-cli、razorpay/homebrew-razorpay-cli、razorpay/scoop-razorpay-cli（Razorpay's Official MCP Server）；待核实官方入口后补全 CLI/MCP 条目 | [文档](https://github.com/razorpay/razorpay-mcp-server) |
+| Resend | — | 待核实 | 官方 GitHub 组织仓库 resend/resend-mcp、resend/resend-cli、resend/homebrew-cli（The official MCP server to send emails and intera…）；待核实官方入口后补全 CLI/MCP 条目 | [文档](https://github.com/resend/resend-mcp) |
+| Vonage | — | 待核实 | MCP Registry 官方命名空间 io.github.Vonage/vonage-documentation-mcp（MCP server for Vonage API documentation, code snippets, tutorials, an…）；官方 GitHub 组织仓库 Vonage/vonage-cli、Vonage/cloud-runtime-cli、Vonage/vonage-cli-code-snippets、Vonage/vonage-mcp-server-documentation（Vonage CLI tool.）；待核实官方入口后补全 CLI/MCP 条目 | [文档](https://github.com/Vonage/vonage-mcp-server-documentation) |
+
+### 数据与监控
+
+| 平台 | 命令 | 状态 | 说明 | 文档 |
+| --- | --- | --- | --- | --- |
+| Amplitude | — | 待核实 | 官方 GitHub 组织仓库 amplitude/mcp-marketplace、amplitude/mcp-server-guide、amplitude/Amplitude-MCP-Analytics-Node、amplitude/Amplitude-MCP-Analytics-Python（Amplitude's MCP plugins and their related agents,…）；待核实官方入口后补全 CLI/MCP 条目 | [文档](https://github.com/amplitude/mcp-marketplace) |
+| ClickHouse | — | 待核实 | MCP Registry 官方命名空间 io.github.ClickHouse/loom、io.github.ClickHouse/mcp-clickhouse（Shared long-term memory, document search and a code index for AI agen…）；官方 GitHub 组织仓库 ClickHouse/mcp-clickhouse（Connect ClickHouse to your AI assistants.）；待核实官方入口后补全 CLI/MCP 条目 | [文档](https://loom.clickhouse.com/docs/) |
+| CockroachDB | — | 待核实 | 官方 GitHub 组织仓库 cockroachdb/cockroachdb-mcp-server（Model Context Protocol (MCP) server for Cockroach…）；待核实官方入口后补全 CLI/MCP 条目 | [文档](https://github.com/cockroachdb/cockroachdb-mcp-server) |
+| Confluent | — | 待核实 | 官方 GitHub 组织仓库 confluentinc/mcp-confluent、confluentinc/cli、confluentinc/cli-plugins、confluentinc/mcp-openapi-proxy；待核实官方入口后补全 CLI/MCP 条目 | [文档](https://github.com/confluentinc/mcp-confluent) |
+| Databricks | — | 待核实 | 官方 GitHub 组织仓库 databricks/cli、databricks/databricks-sql-cli、databricks/genie-code-cli（Databricks CLI）；待核实官方入口后补全 CLI/MCP 条目 | [文档](https://github.com/databricks/cli) |
+| Dynatrace | — | 待核实 | MCP Registry 官方命名空间 io.github.Dynatrace/dynatrace-for-ai（Connect AI assistants to Dynatrace to query observability data and an…）；官方 GitHub 组织仓库 Dynatrace/dt-app-mcp-knowledge-base（Knowledge Base for dt-app-mcp）；待核实官方入口后补全 CLI/MCP 条目 | [文档](https://docs.dynatrace.com/docs/shortlink/dynatrace-mcp-server) |
+| Grafana | — | 待核实 | 官方 GitHub 组织仓库 grafana/mcp-grafana、grafana/assistant-cli、grafana/mcp-k6、grafana/xk6-mcp（MCP server for Grafana）；待核实官方入口后补全 CLI/MCP 条目 | [文档](https://github.com/grafana/mcp-grafana) |
+| Honeycomb | — | 待核实 | 官方 GitHub 组织仓库 honeycombio/honeycomb-mcp-in-ide-onboarding；待核实官方入口后补全 CLI/MCP 条目 | [文档](https://github.com/honeycombio/honeycomb-mcp-in-ide-onboarding) |
+| InfluxData | — | 待核实 | MCP Registry 官方命名空间 io.github.influxdata/influxdb3-mcp-server（Official InfluxDB 3 MCP server: query, write and manage Core, Enterpr…）；官方 GitHub 组织仓库 influxdata/influx-cli、influxdata/influxdb3_mcp_server（CLI for managing resources in InfluxDB v2）；待核实官方入口后补全 CLI/MCP 条目 | [文档](https://github.com/influxdata/influxdb3_mcp_server) |
+| Metabase | — | 待核实 | MCP Registry 官方命名空间 io.github.metabase/mcp（Lets AI clients search, explore, query, and visualize data in a Metab…）；官方 GitHub 组织仓库 metabase/metabase-cli（`mb` is a command-line client for Metabase）；待核实官方入口后补全 CLI/MCP 条目 | [文档](https://www.metabase.com) |
+| New Relic | — | 待核实 | 官方 GitHub 组织仓库 newrelic/newrelic-cli、newrelic/newrelic-lambda-cli、newrelic/newrelic-diagnostics-cli、newrelic/mcp-server（The New Relic Command Line Interface）；待核实官方入口后补全 CLI/MCP 条目 | [文档](https://github.com/newrelic/newrelic-cli) |
+| Redis | — | 待核实 | MCP Registry 官方命名空间 io.github.redis/mcp-redis（Natural language interface designed for agentic applications to manag…）；官方 GitHub 组织仓库 redis/mcp-redis、redis/mcp-redis-cloud、redis/redis-mcp-java（The official Redis MCP Server is a natural langua…）；待核实官方入口后补全 CLI/MCP 条目 | [文档](https://github.com/redis/mcp-redis) |
+| Snowflake | — | 待核实 | MCP Registry 官方命名空间 io.github.Snowflake-Labs/mcp（MCP Server for Snowflake from Snowflake Labs）；官方 GitHub 组织仓库 snowflakedb/snowflake-cli、Snowflake-Labs/MCP-HOL-BUILD-2025、snowflakedb/snowflake-cli-templates、Snowflake-Labs/sfguide-mcp-cortex-agents（Snowflake CLI is an open-source command-line tool…）；待核实官方入口后补全 CLI/MCP 条目 | [文档](https://github.com/Snowflake-Labs/mcp) |
+| Splunk | — | 待核实 | 官方 GitHub 组织仓库 splunk/acs-cli、splunk/ai_agent_splunk_mcp_langgraph（Admin Config Service CLI）；待核实官方入口后补全 CLI/MCP 条目 | [文档](https://github.com/splunk/acs-cli) |
+| TigerData（Timescale） | — | 待核实 | MCP Registry 官方命名空间 io.github.timescale/pg-aiguide、io.github.timescale/tiger-cli、io.github.timescale/tiger-skills（Comprehensive PostgreSQL documentation and best practices, including…）；官方 GitHub 组织仓库 timescale/tiger-cli、timescale/tiger-linear-mcp-server、timescale/tiger-gh-mcp-server、timescale/tiger-memory-mcp-server（Tiger CLI is the command-line interface for Tiger…）；待核实官方入口后补全 CLI/MCP 条目 | [文档](https://github.com/timescale/pg-aiguide) |
+| Upstash | — | 待核实 | MCP Registry 官方命名空间 io.github.upstash/context7、io.github.upstash/mcp-server、io.github.upstash/redis-mcp（Up-to-date docs for AI agents）；官方 GitHub 组织仓库 upstash/mcp-server、upstash/cli、upstash/qstash-cli、upstash/react-redis-cli（Upstash Model Context Server）；待核实官方入口后补全 CLI/MCP 条目 | [文档](https://context7.com) |
+
+### 内容与电商
+
+| 平台 | 命令 | 状态 | 说明 | 文档 |
+| --- | --- | --- | --- | --- |
+| Ghost | — | 待核实 | 官方 GitHub 组织仓库 TryGhost/Ghost-CLI（CLI Tool for installing & updating Ghost）；待核实官方入口后补全 CLI/MCP 条目 | [文档](https://github.com/TryGhost/Ghost-CLI) |
+| Klaviyo | — | 待核实 | 官方 GitHub 组织仓库 klaviyo/klaviyo-cli（Klaviyo CLI — manage Klaviyo from the command line）；待核实官方入口后补全 CLI/MCP 条目 | [文档](https://github.com/klaviyo/klaviyo-cli) |
+| Mailchimp | — | 待核实 | 官方 GitHub 组织仓库 mailchimp/mailchimp-marketing-cli（Work with the Mailchimp Marketing API from your t…）；待核实官方入口后补全 CLI/MCP 条目 | [文档](https://github.com/mailchimp/mailchimp-marketing-cli) |
+| Shopware | — | 待核实 | 官方 GitHub 组织仓库 shopware/shopware-cli、shopware/sw-sync-cli、shopware/shopware-mcp-evals、shopware/shopware-mcp-feedback（CLI for Shopware Account and Shopware 6）；待核实官方入口后补全 CLI/MCP 条目 | [文档](https://github.com/shopware/shopware-cli) |
+| WooCommerce | — | 待核实 | 官方 GitHub 组织仓库 woocommerce/wc-mcp-ability（WooCommerce MCP and Ability Integration Demo Plug…）；待核实官方入口后补全 CLI/MCP 条目 | [文档](https://github.com/woocommerce/wc-mcp-ability) |
+| eBay | — | 待核实 | 官方 GitHub 组织仓库 eBay/npm-public-api-mcp；待核实官方入口后补全 CLI/MCP 条目 | [文档](https://github.com/eBay/npm-public-api-mcp) |
+
+### 硬件与 IoT
+
+| 平台 | 命令 | 状态 | 说明 | 文档 |
+| --- | --- | --- | --- | --- |
+| Aqara | — | 待核实 | 官方 GitHub 组织仓库 aqara/aqara-mcp-server（Aqara's official MCP Server）；待核实官方入口后补全 CLI/MCP 条目 | [文档](https://github.com/aqara/aqara-mcp-server) |
+| Espressif | — | 待核实 | 官方 GitHub 组织仓库 espressif/esp-rainmaker-mcp、espressif/esp-rainmaker-cli、espressif/esp-rainmaker-admin-cli（ESP RainMaker MCP server）；待核实官方入口后补全 CLI/MCP 条目 | [文档](https://github.com/espressif/esp-rainmaker-mcp) |
+
+### 媒体与直播
+
+| 平台 | 命令 | 状态 | 说明 | 文档 |
+| --- | --- | --- | --- | --- |
+| Agora | — | 待核实 | 官方 GitHub 组织仓库 AgoraIO/cli（Official Agora CLI, Click below to check out the…）；待核实官方入口后补全 CLI/MCP 条目 | [文档](https://github.com/AgoraIO/cli) |
+| LiveKit | — | 待核实 | 官方 GitHub 组织仓库 livekit/livekit-cli（Command line interface to LiveKit）；待核实官方入口后补全 CLI/MCP 条目 | [文档](https://github.com/livekit/livekit-cli) |
+| Reddit | — | 待核实 | 官方 GitHub 组织仓库 reddit/suitereact-mcp、reddit/devvit-mcp（MCP server, agent skills, and a React framework f…）；待核实官方入口后补全 CLI/MCP 条目 | [文档](https://github.com/reddit/suitereact-mcp) |
+
+### 存储与文件
+
+| 平台 | 命令 | 状态 | 说明 | 文档 |
+| --- | --- | --- | --- | --- |
+| Backblaze B2 | — | 待核实 | 官方 GitHub 组织仓库 Backblaze/B2_Command_Line_Tool（The command-line tool that gives easy access to a…）；待核实官方入口后补全 CLI/MCP 条目 | [文档](https://github.com/Backblaze/B2_Command_Line_Tool) |
+| MEGA | — | 待核实 | 官方 GitHub 组织仓库 meganz/MEGAcmd、meganz/mega-mcp（Command Line Interactive and Scriptable Applicati…）；待核实官方入口后补全 CLI/MCP 条目 | [文档](https://github.com/meganz/MEGAcmd) |
+| ownCloud | — | 待核实 | 官方 GitHub 组织仓库 owncloud/ocis-mcp-server（MCP server exposing ownCloud Infinite Scale (oCIS…）；待核实官方入口后补全 CLI/MCP 条目 | [文档](https://github.com/owncloud/ocis-mcp-server) |
 <!-- BACKLOG:END -->
 
 ## 给 AI / Agent 用

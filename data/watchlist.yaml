@@ -1,0 +1,727 @@
+# 发现用观察名单 —— 供 scripts/discover.py 扫描官方 MCP Registry 与 GitHub 官方组织
+# 只用于「找线索」，命中后写入 data/backlog.yaml（待核实），人工核实后才进 data/registry.yaml。
+# 字段：
+#   name           展示名（写入 backlog）
+#   category       类别（必须属于 scripts/render_readme.py 的 CATEGORY_ORDER）
+#   query          可选：官方 MCP Registry 搜索关键词，默认用 name
+#   domains        厂商自有域名：命中命名空间需为其反向域名（如 notion.com -> com.notion.*）
+#   github         厂商官方 GitHub 组织：命中 io.github.<org>/* 命名空间，或组织名下含 cli/mcp 的仓库
+#   repo_aliases   可选：不含 cli/mcp 字样的官方 CLI 仓库名（精确匹配，如 doctl、terraform）
+#   repo_tokens    可选：多产品大组织里限定仓库名必须含这些词，避免把无关仓库当线索
+#   docs           可选：官方文档兜底链接（Registry 条目没有 websiteUrl/repository 时用）
+
+items:
+  # ---------- 办公协作 ----------
+  - name: Airtable
+    category: 办公协作
+    query: airtable
+    domains: [airtable.com]
+    github: [Airtable]
+    docs: https://airtable.com/developers
+  - name: Monday.com
+    category: 办公协作
+    query: monday.com
+    domains: [monday.com]
+    github: [mondaycom]
+    docs: https://developer.monday.com/
+  - name: Trello
+    category: 办公协作
+    query: trello
+    domains: [trello.com]
+    github: [trello]
+    docs: https://developer.atlassian.com/cloud/trello/
+  - name: ClickUp
+    category: 办公协作
+    query: clickup
+    domains: [clickup.com]
+    github: [clickup]
+    repo_tokens: [clickup]
+    docs: https://developer.clickup.com/
+  - name: Calendly
+    category: 办公协作
+    query: calendly
+    domains: [calendly.com]
+    github: [calendly]
+    docs: https://developer.calendly.com/
+  - name: Zoom
+    category: 办公协作
+    query: zoom
+    domains: [zoom.us]
+    github: [zoom]
+    repo_tokens: [zoom]
+    docs: https://developers.zoom.us/
+  - name: Zendesk
+    category: 办公协作
+    query: zendesk
+    domains: [zendesk.com]
+    github: [zendesk]
+    docs: https://developer.zendesk.com/
+  - name: Intercom
+    category: 办公协作
+    query: intercom
+    domains: [intercom.com]
+    github: [intercom]
+    docs: https://developers.intercom.com/
+  - name: Smartsheet
+    category: 办公协作
+    query: smartsheet
+    domains: [smartsheet.com]
+    github: [smartsheet]
+    repo_tokens: [smartsheet]
+    docs: https://developers.smartsheet.com/
+
+  # ---------- 研发管理 ----------
+  - name: CircleCI
+    category: 研发管理
+    query: circleci
+    domains: [circleci.com]
+    github: [CircleCI-Public]
+    repo_tokens: [circleci]
+    docs: https://circleci.com/docs/
+  - name: Buildkite
+    category: 研发管理
+    query: buildkite
+    domains: [buildkite.com]
+    github: [buildkite]
+    docs: https://buildkite.com/docs
+  - name: JFrog
+    category: 研发管理
+    query: jfrog
+    domains: [jfrog.com]
+    github: [jfrog]
+    docs: https://jfrog.com/help/
+  - name: SonarQube / SonarSource
+    category: 研发管理
+    query: sonar
+    domains: [sonarsource.com, sonarqube.org]
+    github: [SonarSource]
+    docs: https://docs.sonarsource.com/
+  - name: LaunchDarkly
+    category: 研发管理
+    query: launchdarkly
+    domains: [launchdarkly.com]
+    github: [launchdarkly]
+    docs: https://docs.launchdarkly.com/
+  - name: Sourcegraph
+    category: 研发管理
+    query: sourcegraph
+    domains: [sourcegraph.com]
+    github: [sourcegraph]
+    docs: https://sourcegraph.com/docs
+
+  # ---------- 建站与设计 ----------
+  - name: Canva
+    category: 建站与设计
+    query: canva
+    domains: [canva.com]
+    github: [canva]
+    docs: https://www.canva.dev/docs/
+  - name: Squarespace
+    category: 建站与设计
+    query: squarespace
+    domains: [squarespace.com]
+    github: [squarespace]
+    docs: https://developers.squarespace.com/
+  - name: WordPress.com / Automattic
+    category: 建站与设计
+    query: wordpress
+    domains: [wordpress.com, automattic.com]
+    github: [Automattic]
+    repo_tokens: [wordpress]
+    docs: https://developer.wordpress.com/docs/
+  - name: Framer
+    category: 建站与设计
+    query: framer
+    domains: [framer.com]
+    github: [framer]
+    docs: https://www.framer.com/developers/
+  - name: Sketch
+    category: 建站与设计
+    query: sketch
+    domains: [sketch.com]
+    github: [sketch-hq]
+    docs: https://developer.sketch.com/
+  - name: Miro
+    category: 建站与设计
+    query: miro
+    domains: [miro.com]
+    github: [miroapp]
+    docs: https://developers.miro.com/
+  - name: Retool
+    category: 建站与设计
+    query: retool
+    domains: [retool.com]
+    github: [tryretool]
+    docs: https://docs.retool.com/
+
+  # ---------- 云与基础设施 ----------
+  - name: Docker
+    category: 云与基础设施
+    query: docker
+    domains: [docker.com]
+    github: [docker]
+    repo_aliases: [mcp-gateway]
+    docs: https://docs.docker.com/
+  - name: HashiCorp Terraform
+    category: 云与基础设施
+    query: hashicorp
+    domains: [hashicorp.com]
+    github: [hashicorp]
+    repo_aliases: [terraform]
+    docs: https://developer.hashicorp.com/terraform
+  - name: Pulumi
+    category: 云与基础设施
+    query: pulumi
+    domains: [pulumi.com]
+    github: [pulumi]
+    docs: https://www.pulumi.com/docs/
+  - name: DigitalOcean
+    category: 云与基础设施
+    query: digitalocean
+    domains: [digitalocean.com]
+    github: [digitalocean]
+    repo_aliases: [doctl]
+    docs: https://docs.digitalocean.com/reference/doctl/
+  - name: Oracle Cloud
+    category: 云与基础设施
+    query: oracle
+    domains: [oracle.com]
+    github: [oracle]
+    repo_aliases: [oci]
+    docs: https://docs.oracle.com/en-us/iaas/Content/home.htm
+  - name: IBM Cloud
+    category: 云与基础设施
+    query: ibm cloud
+    domains: [ibm.com]
+    github: [IBM]
+    repo_tokens: [ibmcloud]
+    docs: https://cloud.ibm.com/docs
+  - name: Deno
+    category: 云与基础设施
+    query: deno
+    domains: [deno.com]
+    github: [denoland]
+    docs: https://docs.deno.com/
+  - name: Heroku
+    category: 云与基础设施
+    query: heroku
+    domains: [heroku.com]
+    github: [heroku]
+    docs: https://devcenter.heroku.com/
+  - name: Fastly
+    category: 云与基础设施
+    query: fastly
+    domains: [fastly.com]
+    github: [fastly]
+    docs: https://www.fastly.com/documentation/
+  - name: Scaleway
+    category: 云与基础设施
+    query: scaleway
+    domains: [scaleway.com]
+    github: [scaleway]
+    docs: https://www.scaleway.com/en/docs/
+  - name: OVHcloud
+    category: 云与基础设施
+    query: ovhcloud
+    domains: [ovhcloud.com]
+    github: [ovh]
+    docs: https://help.ovhcloud.com/
+  - name: Hetzner Cloud
+    category: 云与基础设施
+    query: hetzner
+    domains: [hetzner.com]
+    github: [hetznercloud]
+    docs: https://docs.hetzner.cloud/
+  - name: Linode
+    category: 云与基础设施
+    query: linode
+    domains: [linode.com]
+    github: [linode]
+    docs: https://techdocs.akamai.com/linode-api/guides/get-started
+  - name: Vultr
+    category: 云与基础设施
+    query: vultr
+    domains: [vultr.com]
+    github: [vultr]
+    docs: https://docs.vultr.com/
+  - name: Akamai
+    category: 云与基础设施
+    query: akamai
+    domains: [akamai.com]
+    github: [akamai]
+    docs: https://techdocs.akamai.com/
+  - name: Replit
+    category: 云与基础设施
+    query: replit
+    domains: [replit.com]
+    github: [replit]
+    docs: https://docs.replit.com/
+
+  # ---------- AI 与模型 ----------
+  - name: Mistral AI
+    category: AI 与模型
+    query: mistral
+    domains: [mistral.ai]
+    github: [mistralai]
+    docs: https://docs.mistral.ai/
+  - name: Perplexity
+    category: AI 与模型
+    query: perplexity
+    domains: [perplexity.ai]
+    github: [perplexityai]
+    docs: https://docs.perplexity.ai/
+  - name: xAI
+    category: AI 与模型
+    query: xai
+    domains: [x.ai]
+    github: [xai-org]
+    docs: https://docs.x.ai/
+  - name: DeepSeek
+    category: AI 与模型
+    query: deepseek
+    domains: [deepseek.com]
+    github: [deepseek-ai]
+    docs: https://api-docs.deepseek.com/
+  - name: Together AI
+    category: AI 与模型
+    query: together
+    domains: [together.ai]
+    github: [togethercomputer]
+    docs: https://docs.together.ai/
+  - name: OpenRouter
+    category: AI 与模型
+    query: openrouter
+    domains: [openrouter.ai]
+    github: [OpenRouterTeam]
+    docs: https://openrouter.ai/docs
+  - name: ElevenLabs
+    category: AI 与模型
+    query: elevenlabs
+    domains: [elevenlabs.io]
+    github: [elevenlabs]
+    docs: https://elevenlabs.io/docs
+  - name: Deepgram
+    category: AI 与模型
+    query: deepgram
+    domains: [deepgram.com]
+    github: [deepgram]
+    docs: https://developers.deepgram.com/
+  - name: AssemblyAI
+    category: AI 与模型
+    query: assemblyai
+    domains: [assemblyai.com]
+    github: [AssemblyAI]
+    docs: https://www.assemblyai.com/docs
+  - name: Stability AI
+    category: AI 与模型
+    query: stability
+    domains: [stability.ai]
+    github: [Stability-AI]
+    docs: https://platform.stability.ai/docs
+  - name: Runway
+    category: AI 与模型
+    query: runway
+    domains: [runwayml.com]
+    github: [runwayml]
+    docs: https://docs.dev.runwayml.com/
+  - name: Cursor
+    category: AI 与模型
+    query: cursor
+    domains: [cursor.com]
+    github: [getcursor]
+    docs: https://cursor.com/docs
+  - name: MiniMax
+    category: AI 与模型
+    query: minimax
+    domains: [minimax.io, minimaxi.com]
+    github: [MiniMax-AI]
+    docs: https://platform.minimaxi.com/document
+  - name: SiliconFlow
+    category: AI 与模型
+    query: siliconflow
+    domains: [siliconflow.cn, siliconflow.com]
+    github: [siliconflow]
+    docs: https://docs.siliconflow.cn/
+  - name: ModelScope
+    category: AI 与模型
+    query: modelscope
+    domains: [modelscope.cn, modelscope.ai]
+    github: [modelscope]
+    docs: https://modelscope.cn/docs
+  - name: Fireworks AI
+    category: AI 与模型
+    query: fireworks
+    domains: [fireworks.ai]
+    github: [fireworks-ai]
+    docs: https://docs.fireworks.ai/
+  - name: Groq
+    category: AI 与模型
+    query: groq
+    domains: [groq.com]
+    github: [groq]
+    docs: https://console.groq.com/docs
+
+  # ---------- 支付与短信 ----------
+  - name: PayPal
+    category: 支付与短信
+    query: paypal
+    domains: [paypal.com]
+    github: [paypal]
+    docs: https://developer.paypal.com/
+  - name: Paddle
+    category: 支付与短信
+    query: paddle
+    domains: [paddle.com]
+    github: [PaddleHQ]
+    docs: https://developer.paddle.com/
+  - name: Lemon Squeezy
+    category: 支付与短信
+    query: lemon squeezy
+    domains: [lemonsqueezy.com]
+    github: [lemonsqueezy]
+    docs: https://docs.lemonsqueezy.com/
+  - name: Plaid
+    category: 支付与短信
+    query: plaid
+    domains: [plaid.com]
+    github: [plaid]
+    docs: https://plaid.com/docs/
+  - name: Klarna
+    category: 支付与短信
+    query: klarna
+    domains: [klarna.com]
+    github: [klarna]
+    docs: https://docs.klarna.com/
+  - name: Mollie
+    category: 支付与短信
+    query: mollie
+    domains: [mollie.com]
+    github: [mollie]
+    docs: https://docs.mollie.com/
+  - name: Razorpay
+    category: 支付与短信
+    query: razorpay
+    domains: [razorpay.com]
+    github: [razorpay]
+    docs: https://razorpay.com/docs/
+  - name: Chargebee
+    category: 支付与短信
+    query: chargebee
+    domains: [chargebee.com]
+    github: [chargebee]
+    docs: https://www.chargebee.com/developer/
+  - name: Resend
+    category: 支付与短信
+    query: resend
+    domains: [resend.com]
+    github: [resend]
+    docs: https://resend.com/docs
+  - name: Mailgun
+    category: 支付与短信
+    query: mailgun
+    domains: [mailgun.com]
+    github: [mailgun]
+    docs: https://documentation.mailgun.com/
+  - name: Postmark
+    category: 支付与短信
+    query: postmark
+    domains: [postmarkapp.com]
+    github: [postmarkapp]
+    docs: https://postmarkapp.com/developer
+  - name: Brevo
+    category: 支付与短信
+    query: brevo
+    domains: [brevo.com]
+    github: [getbrevo]
+    docs: https://developers.brevo.com/
+  - name: Vonage
+    category: 支付与短信
+    query: vonage
+    domains: [vonage.com]
+    github: [vonage]
+    docs: https://developer.vonage.com/
+  - name: Bird（MessageBird）
+    category: 支付与短信
+    query: messagebird
+    domains: [messagebird.com, bird.com]
+    github: [messagebird]
+    docs: https://docs.bird.com/
+
+  # ---------- 数据与监控 ----------
+  - name: Snowflake
+    category: 数据与监控
+    query: snowflake
+    domains: [snowflake.com]
+    github: [Snowflake-Labs, snowflakedb]
+    docs: https://docs.snowflake.com/
+  - name: Databricks
+    category: 数据与监控
+    query: databricks
+    domains: [databricks.com]
+    github: [databricks]
+    docs: https://docs.databricks.com/
+  - name: ClickHouse
+    category: 数据与监控
+    query: clickhouse
+    domains: [clickhouse.com]
+    github: [ClickHouse]
+    docs: https://clickhouse.com/docs
+  - name: Redis
+    category: 数据与监控
+    query: redis
+    domains: [redis.io]
+    github: [redis]
+    docs: https://redis.io/docs/
+  - name: Grafana
+    category: 数据与监控
+    query: grafana
+    domains: [grafana.com]
+    github: [grafana]
+    docs: https://grafana.com/docs/
+  - name: New Relic
+    category: 数据与监控
+    query: new relic
+    domains: [newrelic.com]
+    github: [newrelic]
+    docs: https://docs.newrelic.com/
+  - name: Splunk
+    category: 数据与监控
+    query: splunk
+    domains: [splunk.com]
+    github: [splunk]
+    docs: https://docs.splunk.com/
+  - name: Dynatrace
+    category: 数据与监控
+    query: dynatrace
+    domains: [dynatrace.com]
+    github: [dynatrace]
+    docs: https://docs.dynatrace.com/
+  - name: Honeycomb
+    category: 数据与监控
+    query: honeycomb
+    domains: [honeycomb.io]
+    github: [honeycombio]
+    docs: https://docs.honeycomb.io/
+  - name: Mixpanel
+    category: 数据与监控
+    query: mixpanel
+    domains: [mixpanel.com]
+    github: [mixpanel]
+    docs: https://developer.mixpanel.com/
+  - name: Amplitude
+    category: 数据与监控
+    query: amplitude
+    domains: [amplitude.com]
+    github: [amplitude]
+    docs: https://amplitude.com/docs/developer
+  - name: PostHog
+    category: 数据与监控
+    query: posthog
+    domains: [posthog.com]
+    github: [PostHog]
+    repo_tokens: [posthog]
+    docs: https://posthog.com/docs
+  - name: Metabase
+    category: 数据与监控
+    query: metabase
+    domains: [metabase.com]
+    github: [metabase]
+    docs: https://www.metabase.com/docs/
+  - name: Upstash
+    category: 数据与监控
+    query: upstash
+    domains: [upstash.com]
+    github: [upstash]
+    docs: https://upstash.com/docs
+  - name: CockroachDB
+    category: 数据与监控
+    query: cockroach
+    domains: [cockroachlabs.com]
+    github: [cockroachdb]
+    docs: https://www.cockroachlabs.com/docs/
+  - name: Aiven
+    category: 数据与监控
+    query: aiven
+    domains: [aiven.io]
+    github: [aiven]
+    docs: https://aiven.io/docs
+  - name: InfluxData
+    category: 数据与监控
+    query: influxdata
+    domains: [influxdata.com]
+    github: [influxdata]
+    docs: https://docs.influxdata.com/
+  - name: Confluent
+    category: 数据与监控
+    query: confluent
+    domains: [confluent.io]
+    github: [confluentinc]
+    docs: https://docs.confluent.io/
+  - name: TigerData（Timescale）
+    category: 数据与监控
+    query: timescale
+    domains: [timescale.com, tigerdata.com]
+    github: [timescale]
+    docs: https://docs.tigerdata.com/
+
+  # ---------- 内容与电商 ----------
+  - name: Ghost
+    category: 内容与电商
+    query: ghost
+    domains: [ghost.org]
+    github: [TryGhost]
+    docs: https://ghost.org/docs/
+  - name: Mailchimp
+    category: 内容与电商
+    query: mailchimp
+    domains: [mailchimp.com]
+    github: [mailchimp]
+    docs: https://mailchimp.com/developer/
+  - name: Klaviyo
+    category: 内容与电商
+    query: klaviyo
+    domains: [klaviyo.com]
+    github: [klaviyo]
+    docs: https://developers.klaviyo.com/
+  - name: Buffer
+    category: 内容与电商
+    query: buffer
+    domains: [buffer.com]
+    github: [buffer]
+    docs: https://developers.buffer.com/
+  - name: PrestaShop
+    category: 内容与电商
+    query: prestashop
+    domains: [prestashop.com]
+    github: [PrestaShop]
+    docs: https://devdocs.prestashop-project.org/
+  - name: Shopware
+    category: 内容与电商
+    query: shopware
+    domains: [shopware.com]
+    github: [shopware]
+    docs: https://developer.shopware.com/
+  - name: eBay
+    category: 内容与电商
+    query: ebay
+    domains: [ebay.com]
+    github: [ebay]
+    docs: https://developer.ebay.com/
+  - name: WooCommerce
+    category: 内容与电商
+    query: woocommerce
+    domains: [woocommerce.com]
+    github: [woocommerce]
+    repo_tokens: [woocommerce, wc]
+    docs: https://woocommerce.com/documentation/plugins/woocommerce/
+
+  # ---------- 硬件与 IoT ----------
+  - name: Espressif
+    category: 硬件与 IoT
+    query: espressif
+    domains: [espressif.com]
+    github: [espressif]
+    docs: https://docs.espressif.com/
+  - name: Tesla
+    category: 硬件与 IoT
+    query: tesla
+    domains: [tesla.com]
+    github: [tesla]
+    docs: https://developer.tesla.com/
+  - name: Nordic Semiconductor
+    category: 硬件与 IoT
+    query: nordic
+    domains: [nordicsemi.com]
+    github: [NordicSemiconductor]
+    docs: https://docs.nordicsemi.com/
+  - name: Aqara
+    category: 硬件与 IoT
+    query: aqara
+    domains: [aqara.com]
+    github: [aqara]
+    docs: https://developer.aqara.com/
+
+  # ---------- 媒体与直播 ----------
+  - name: Vimeo
+    category: 媒体与直播
+    query: vimeo
+    domains: [vimeo.com]
+    github: [vimeo]
+    docs: https://developer.vimeo.com/
+  - name: Mux
+    category: 媒体与直播
+    query: mux
+    domains: [mux.com]
+    github: [mux]
+    docs: https://www.mux.com/docs
+  - name: LiveKit
+    category: 媒体与直播
+    query: livekit
+    domains: [livekit.io]
+    github: [livekit]
+    docs: https://docs.livekit.io/
+  - name: Daily
+    category: 媒体与直播
+    query: daily.co
+    domains: [daily.co]
+    github: [daily-co]
+    docs: https://docs.daily.co/
+  - name: Spotify
+    category: 媒体与直播
+    query: spotify
+    domains: [spotify.com]
+    github: [spotify]
+    repo_tokens: [spotify]
+    docs: https://developer.spotify.com/documentation
+  - name: Reddit
+    category: 媒体与直播
+    query: reddit
+    domains: [reddit.com]
+    github: [reddit]
+    docs: https://www.reddit.com/dev/api/
+  - name: Agora
+    category: 媒体与直播
+    query: agora
+    domains: [agora.io]
+    github: [AgoraIO]
+    docs: https://docs.agora.io/
+
+  # ---------- 存储与文件 ----------
+  - name: Backblaze B2
+    category: 存储与文件
+    query: backblaze
+    domains: [backblaze.com]
+    github: [Backblaze]
+    repo_aliases: [b2_command_line_tool]
+    docs: https://www.backblaze.com/docs/cloud-storage
+  - name: Nextcloud
+    category: 存储与文件
+    query: nextcloud
+    domains: [nextcloud.com]
+    github: [nextcloud]
+    docs: https://docs.nextcloud.com/
+  - name: ownCloud
+    category: 存储与文件
+    query: owncloud
+    domains: [owncloud.com]
+    github: [owncloud]
+    docs: https://doc.owncloud.com/
+  - name: Seafile
+    category: 存储与文件
+    query: seafile
+    domains: [seafile.com]
+    github: [haiwen]
+    docs: https://help.seafile.com/
+  - name: MEGA
+    category: 存储与文件
+    query: mega
+    domains: [mega.io]
+    github: [meganz]
+    repo_aliases: [megacmd]
+    docs: https://mega.io/cmd
+  - name: Synology
+    category: 存储与文件
+    query: synology
+    domains: [synology.com]
+    github: [synology]
+    docs: https://developer.synology.com/
