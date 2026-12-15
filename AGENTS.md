@@ -8,7 +8,7 @@
 
 ## 查询顺序（按这个来，别跳步）
 
-1. `view/index.jsonl` —— **AI 首选**。一行一条，字段固定（`source` `id` `name` `vendor` `category` `cli` `kind` `official` `summary` `docs` `repo` `mcp` `install` `verified_at`），`source` 为 `backlog` 的是未核实线索。最省 token。
+1. `view/index.jsonl` —— **AI 首选**。一行一条，字段固定（`source` `id` `name` `vendor` `category` `cli` `kind` `official` `summary` `docs` `repo` `mcp` `install` `verified_at`），`source` 为 `backlog` 的是未核实线索。最省 token。远端可直接抓：`https://endlesswxk.github.io/cli-mcp-index/index.jsonl`。
 2. `data/registry.yaml` —— 需要看注释、补充信息时读原文件。
 3. `data/backlog.yaml` —— 没在 registry 里就到这找，`docs` 同样是官方文档入口。
 4. 两边都没有，才允许联网搜索；核实后按下面「写回」补进来。

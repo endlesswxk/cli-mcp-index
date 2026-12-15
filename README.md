@@ -1,5 +1,9 @@
 # CLI / MCP 开放索引
 
+[![链接与数据检查](https://github.com/endlesswxk/cli-mcp-index/actions/workflows/link-check.yml/badge.svg)](https://github.com/endlesswxk/cli-mcp-index/actions/workflows/link-check.yml)
+
+**在线视图：<https://endlesswxk.github.io/cli-mcp-index/>**（人查找 / AI 查询两种模式，直接可切）
+
 记录**哪些平台 / 应用 / 网站已经向 Agent 开放了口子**——主要是官方命令行（CLI），也收平台自己提供的 MCP 服务入口，以及它们的命令名、安装方式、覆盖范围和来源链接。
 
 ## 为什么记这个
@@ -21,8 +25,8 @@
 
 | 视图 | 打开方式 | 给谁用 |
 | --- | --- | --- |
-| **人查找** | 双击 `view/index.html` | 搜索框 + 类别/状态筛选 + 「显示待排查」开关，点链接直接看文档 |
-| **AI 查询** | 同一个页面的第二个 Tab，或直接读 `view/index.jsonl` | JSONL 一行一条、字段固定，粘给 AI 或让 AI 读文件，省 token |
+| **人查找** | 双击 `view/index.html`，或打开 <https://endlesswxk.github.io/cli-mcp-index/> | 搜索框 + 类别/状态筛选 + 「显示待排查」开关，点链接直接看文档 |
+| **AI 查询** | 同一个页面的第二个 Tab（在线版直达 `/#ai`），或直接读 `view/index.jsonl` / <https://endlesswxk.github.io/cli-mcp-index/index.jsonl> | JSONL 一行一条、字段固定，粘给 AI 或让 AI 读文件，省 token |
 
 生成物（全部由脚本产出，不要手改）：
 

@@ -20,8 +20,8 @@ jobs:
     name: 数据与 README 一致性
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - name: 安装依赖
@@ -44,8 +44,8 @@ jobs:
     name: 链接可用性与内容匹配
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - name: 安装依赖
@@ -57,7 +57,7 @@ jobs:
         run: python scripts/check_links.py --only backlog --warn-only --json-out reports/backlog-links.json
       - name: 上传检查报告
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: link-check-reports
           path: reports/
