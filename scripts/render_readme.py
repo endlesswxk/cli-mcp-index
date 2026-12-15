@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
-"""从 data/registry.yaml 与 data/backlog.yaml 生成 README.md 的统计与登记表。
+"""从 data/registry.yaml 与 data/backlog.yaml 生成 README.md 的统计、登记表、待排查表。
 
 用法：python scripts/render_readme.py [--check]
-  --check 只校验数据、不写文件（CI/提交前用）
+  --check 只校验数据、不写文件（提交前用）
 """
 from __future__ import print_function
 
@@ -19,6 +19,7 @@ README = os.path.join(ROOT, "README.md")
 
 STATS_BEGIN, STATS_END = "<!-- STATS:BEGIN -->", "<!-- STATS:END -->"
 INDEX_BEGIN, INDEX_END = "<!-- INDEX:BEGIN -->", "<!-- INDEX:END -->"
+BACKLOG_BEGIN, BACKLOG_END = "<!-- BACKLOG:BEGIN -->", "<!-- BACKLOG:END -->"
 
 # 类别顺序（与 docs/采集规范.md 的类别表一致）
 CATEGORY_ORDER = [
@@ -31,6 +32,7 @@ CATEGORY_ORDER = [
     "数据与监控",
     "内容与电商",
     "硬件与 IoT",
+    "媒体与直播",
     "存储与文件",
 ]
 
@@ -41,7 +43,14 @@ STATUS_LABEL = {
     "none": "无官方",
 }
 
-REQUIRED = ("id", "name", "vendor", "category", "cli", "official", "summary", "docs", "verified_at")
+BACKLOG_STATUS_LABEL = {
+    "todo": "待排查",
+    "待核实": "待核实",
+    "api-only": "仅 API",
+}
+
+REQUIRED_REGISTRY = ("id", "name", "vendor", "category", "cli", "official", "summary", "docs", "verified_at")
+REQUIRED_BACKLOG = ("name", "category", "hint", "docs", "status")
 
 
 def load(path):
@@ -53,22 +62,47 @@ def cell(text):
     return str(text).replace("|", "\\|").replace("\n", " ").strip()
 
 
-def validate(entries):
+def validate_registry(entries):
     problems = []
     seen = set()
     for i, e in enumerate(entries):
         label = e.get("id") or "#%d" % (i + 1)
-        for field in REQUIRED:
+        for field in REQUIRED_REGISTRY:
             if not e.get(field):
-                problems.append("%s 缺少必填字段 %s" % (label, field))
+                problems.append("registry:%s 缺少必填字段 %s" % (label, field))
         if e.get("official") not in STATUS_LABEL:
-            problems.append("%s 的 official 取值非法：%r" % (label, e.get("official")))
+            problems.append("registry:%s 的 official 取值非法：%r" % (label, e.get("official")))
         if e.get("category") not in CATEGORY_ORDER:
-            problems.append("%s 的 category 不在类别表里：%r" % (label, e.get("category")))
+            problems.append("registry:%s 的 category 不在类别表里：%r" % (label, e.get("category")))
         if e.get("id") in seen:
-            problems.append("%s 的 id 重复" % label)
+            problems.append("registry:%s 的 id 重复" % label)
         seen.add(e.get("id"))
     return problems
+
+
+def validate_backlog(items):
+    problems = []
+    for i, x in enumerate(items):
+        label = x.get("name") or "#%d" % (i + 1)
+        for field in REQUIRED_BACKLOG:
+            if not x.get(field):
+                problems.append("backlog:%s 缺少必填字段 %s" % (label, field))
+        if x.get("status") not in BACKLOG_STATUS_LABEL:
+            problems.append("backlog:%s 的 status 取值非法：%r" % (label, x.get("status")))
+        if x.get("category") not in CATEGORY_ORDER:
+            problems.append("backlog:%s 的 category 不在类别表里：%r" % (label, x.get("category")))
+        if x.get("docs") and not str(x["docs"]).startswith("http"):
+            problems.append("backlog:%s 的 docs 不是 http(s) 链接" % label)
+    return problems
+
+
+def group_by_category(rows):
+    groups = {}
+    for row in rows:
+        groups.setdefault(row["category"], []).append(row)
+    ordered = [(c, groups[c]) for c in CATEGORY_ORDER if c in groups]
+    ordered += [(c, groups[c]) for c in groups if c not in CATEGORY_ORDER]
+    return ordered
 
 
 def build_stats(entries, backlog):
@@ -77,11 +111,14 @@ def build_stats(entries, backlog):
         counts[e["official"]] = counts.get(e["official"], 0) + 1
     todo = len([x for x in backlog if x.get("status") == "todo"])
     pending = len([x for x in backlog if x.get("status") == "待核实"])
+    api_only = len([x for x in backlog if x.get("status") == "api-only"])
+    with_docs = len([x for x in backlog if x.get("docs")])
     parts = [
         "- 已核实条目：**%d**" % len(entries),
         "- 其中官方 CLI：**%d**｜社区实现：**%d**｜待核实：**%d**"
         % (counts.get("official", 0), counts.get("community", 0), counts.get("unverified", 0)),
-        "- 待排查候选：**%d**（其中待核实线索 %d）" % (todo + pending, pending),
+        "- 待排查候选：**%d**（待核实线索 %d，仅 API %d；附文档链接 %d 条）"
+        % (len(backlog), pending, api_only, with_docs),
         "- 最后更新：%s" % (max([e["verified_at"] for e in entries]) if entries else "-"),
     ]
     return "\n".join(parts)
@@ -112,6 +149,28 @@ def build_index(entries):
     return "\n".join(lines)
 
 
+def build_backlog(items):
+    out = []
+    for category, rows in group_by_category(items):
+        out.append("### %s" % category)
+        out.append("")
+        out.append("| 平台 | 命令 | 状态 | 说明 | 文档 |")
+        out.append("| --- | --- | --- | --- | --- |")
+        for x in sorted(rows, key=lambda r: r["name"]):
+            out.append(
+                "| %s | %s | %s | %s | [文档](%s) |"
+                % (
+                    cell(x["name"]),
+                    ("`%s`" % cell(x["cli"])) if x.get("cli") else "—",
+                    BACKLOG_STATUS_LABEL[x["status"]],
+                    cell(x["hint"]),
+                    x["docs"],
+                )
+            )
+        out.append("")
+    return "\n".join(out)
+
+
 def replace_block(text, begin, end, body):
     if begin not in text or end not in text:
         raise SystemExit("README 里找不到标记 %s / %s" % (begin, end))
@@ -124,7 +183,7 @@ def main():
     entries = load(REGISTRY).get("entries") or []
     backlog = load(BACKLOG).get("items") or []
 
-    problems = validate(entries)
+    problems = validate_registry(entries) + validate_backlog(backlog)
     if problems:
         for p in problems:
             print("[校验失败] " + p, file=sys.stderr)
@@ -135,6 +194,7 @@ def main():
 
     text = replace_block(text, STATS_BEGIN, STATS_END, build_stats(entries, backlog))
     text = replace_block(text, INDEX_BEGIN, INDEX_END, build_index(entries))
+    text = replace_block(text, BACKLOG_BEGIN, BACKLOG_END, build_backlog(backlog))
 
     if "--check" in sys.argv:
         print("校验通过：%d 条已核实，%d 条待排查" % (len(entries), len(backlog)))

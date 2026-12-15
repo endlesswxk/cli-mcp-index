@@ -17,7 +17,7 @@
 <!-- STATS:BEGIN -->
 - 已核实条目：**13**
 - 其中官方 CLI：**11**｜社区实现：**1**｜待核实：**1**
-- 待排查候选：**70**（其中待核实线索 8）
+- 待排查候选：**71**（待核实线索 12，仅 API 0；附文档链接 71 条）
 - 最后更新：2026-12-15
 <!-- STATS:END -->
 
@@ -41,9 +41,147 @@
 | OpenAI API | `openai` | AI 与模型 | OpenAI | 官方 | 官方 API 命令行工具，覆盖 Responses、结构化输出、图像、语音等接口调用。 | [文档](https://developers.openai.com/api/docs/libraries/openai-cli) |
 <!-- INDEX:END -->
 
-## 待排查
+## 待排查（附文档链接）
 
-尚未核实的候选平台按类别列在 [data/backlog.yaml](data/backlog.yaml)，排查完一条就搬到 `registry.yaml`。
+只有线索、尚未核实的候选平台。**每条都带官方文档链接**，需要时直接点开核实，不用重新搜索；核实完就把该条从 `data/backlog.yaml` 搬到 `data/registry.yaml`。
+
+<!-- BACKLOG:BEGIN -->
+### 办公协作
+
+| 平台 | 命令 | 状态 | 说明 | 文档 |
+| --- | --- | --- | --- | --- |
+| Notion | `notion` | 待核实 | 有报道称 2026 年推出 Developer Platform 含 CLI，命令名待确认 | [文档](https://developers.notion.com/) |
+
+### 研发管理
+
+| 平台 | 命令 | 状态 | 说明 | 文档 |
+| --- | --- | --- | --- | --- |
+| Asana | — | 待核实 | 目前只见 API/SDK，官方 CLI 待确认 | [文档](https://developers.asana.com/docs) |
+| GitHub | `gh` | 待排查 | PR / issue / Actions / release 全覆盖 | [文档](https://cli.github.com/manual/) |
+| GitLab | `glab` | 待排查 | MR / issue / CI | [文档](https://gitlab.com/gitlab-org/cli) |
+| Gitee | — | 待核实 | 是否已有官方 CLI 待确认 | [文档](https://gitee.com/help) |
+| Google Apps Script | `clasp` | 待排查 | 本地开发与推送 Apps Script 项目 | [文档](https://developers.google.com/apps-script/guides/clasp) |
+| Postman | `newman` | 待排查 | 集合运行器，CI 里跑接口测试 | [文档](https://github.com/postmanlabs/newman) |
+| Trello | — | 待核实 | 官方有 API，CLI 多为社区实现 | [文档](https://developer.atlassian.com/cloud/trello/) |
+
+### 建站与设计
+
+| 平台 | 命令 | 状态 | 说明 | 文档 |
+| --- | --- | --- | --- | --- |
+| 微信小程序 | `miniprogram-ci` | 待排查 | CI 上传与预览；另有微信开发者工具自带 CLI | [文档](https://developers.weixin.qq.com/miniprogram/dev/devtools/ci.html) |
+| 支付宝小程序 | — | 待核实 | 开发者工具是否提供官方 CLI 待核实 | [文档](https://opendocs.alipay.com/mini/) |
+
+### 云与基础设施
+
+| 平台 | 命令 | 状态 | 说明 | 文档 |
+| --- | --- | --- | --- | --- |
+| AWS CLI | `aws` | 待排查 | v2 单文件安装，覆盖全部 AWS 服务 | [文档](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html) |
+| Azure | `az` | 待排查 | 跨平台，含 az devops 等扩展 | [文档](https://learn.microsoft.com/cli/azure/install-azure-cli) |
+| Cloudflare Workers | `wrangler` | 待排查 | npm 全局安装，部署 Workers / Pages | [文档](https://developers.cloudflare.com/workers/wrangler/install-and-update/) |
+| Fly.io | `flyctl` | 待排查 | 常写作 fly | [文档](https://fly.io/docs/flyctl/install/) |
+| Google Cloud | `gcloud` | 待排查 | 另有 gsutil / bq 等子工具 | [文档](https://cloud.google.com/sdk/docs/install) |
+| Neon | `neonctl` | 待排查 | Serverless Postgres 管理 | [文档](https://neon.tech/docs/reference/neon-cli) |
+| Netlify | `netlify` | 待排查 | 部署与函数开发 | [文档](https://docs.netlify.com/api-and-cli-guides/cli-guides/get-started-with-cli/) |
+| Railway | `railway` | 待排查 | 部署与项目管理 | [文档](https://docs.railway.com/guides/cli) |
+| Render | — | 待排查 | 是否已有正式 CLI 待确认（曾有 beta） | [文档](https://render.com/docs/cli) |
+| Supabase | `supabase` | 待排查 | 本地开发环境 + 迁移 + 部署 | [文档](https://supabase.com/docs/guides/local-development/cli/getting-started) |
+| Turso | `turso` | 待排查 | libSQL 边缘数据库 | [文档](https://docs.turso.tech/cli/installation) |
+| UCloud | `ucloud` | 待排查 | 官方 CLI | [文档](https://docs.ucloud.cn/developer/cli) |
+| Vercel | `vercel` | 待排查 | 部署、环境变量、日志 | [文档](https://vercel.com/docs/cli) |
+| 七牛云 | `qshell` | 待排查 | 对象存储命令行工具 | [文档](https://developer.qiniu.com/kodo/1302/qshell) |
+| 华为云 | `hcloud` | 待排查 | KooCLI | [文档](https://support.huaweicloud.com/qs-hcli/hcli_02_003.html) |
+| 又拍云 | `upx` | 待排查 | 官方开源 Go 实现 | [文档](https://github.com/upyun/upx) |
+| 百度智能云 | `bce` | 待核实 | BCE CLI；文档入口需再定位到 CLI 具体页 | [文档](https://cloud.baidu.com/doc/index.html) |
+| 腾讯云 | `tccli` | 待排查 | TC-CLI，支持自动补全与多账户 | [文档](https://cloud.tencent.com/document/product/440/34009) |
+| 阿里云 | `aliyun` | 待排查 | 覆盖阿里云全量 OpenAPI | [文档](https://help.aliyun.com/zh/cli/) |
+
+### AI 与模型
+
+| 平台 | 命令 | 状态 | 说明 | 文档 |
+| --- | --- | --- | --- | --- |
+| Anthropic API | `ant` | 待核实 | 官方 API CLI，形态与命令名待确认 | [文档](https://docs.claude.com/en/api/overview) |
+| Anthropic Claude Code | `claude` | 待排查 | 终端编码代理，npm 全局安装 | [文档](https://docs.claude.com/en/docs/claude-code/overview) |
+| Cohere | `cohere` | 待排查 | 官方 CLI，聊天与嵌入调试 | [文档](https://docs.cohere.com/docs/cohere-cli) |
+| Gemini CLI | `gemini` | 待排查 | Google 官方开源；Qwen Code 等一批工具基于它分支 | [文档](https://github.com/google-gemini/gemini-cli) |
+| GitHub Copilot CLI | `copilot` | 待排查 | GA 状态与安装方式待确认 | [文档](https://github.com/github/copilot-cli) |
+| Hugging Face | `hf` | 待排查 | 旧命令 huggingface-cli，新版改为 hf | [文档](https://huggingface.co/docs/huggingface_hub/guides/cli) |
+| LM Studio | `lms` | 待排查 | 本地模型服务管理 | [文档](https://lmstudio.ai/docs/cli) |
+| Ollama | `ollama` | 待排查 | 本地模型 run/pull/serve | [文档](https://docs.ollama.com/cli) |
+| Qwen Code | `qwen` | 待排查 | 阿里官方开源，基于 Gemini CLI 分支改造 | [文档](https://github.com/QwenLM/qwen-code) |
+| Replicate | `replicate` | 待排查 | 模型运行与版本管理 | [文档](https://github.com/replicate/cli) |
+| Z.ai / GLM | — | 待核实 | 智谱侧有命令行相关工具，官方归属待核实 | [文档](https://docs.z.ai/) |
+| 豆包 / 方舟 | — | 待核实 | 可能已由火山引擎 ve CLI 覆盖，需确认是否有独立 CLI | [文档](https://www.volcengine.com/docs/82379) |
+
+### 支付与短信
+
+| 平台 | 命令 | 状态 | 说明 | 文档 |
+| --- | --- | --- | --- | --- |
+| Adyen | `adyen` | 待排查 | 官方 CLI，商户配置与测试 | [文档](https://docs.adyen.com/development-resources/cli/) |
+| PayPal | — | 待核实 | 是否只有 SDK 待确认 | [文档](https://developer.paypal.com/tools/) |
+| Square | — | 待核实 | 是否有正式 CLI 待确认 | [文档](https://developer.squareup.com/docs/cli) |
+| Stripe | `stripe` | 待排查 | 本地 webhook 转发、测试数据生成，开发必用 | [文档](https://docs.stripe.com/stripe-cli) |
+| Twilio | `twilio` | 待排查 | 短信/语音，支持插件扩展 | [文档](https://www.twilio.com/docs/twilio-cli/quickstart) |
+
+### 数据与监控
+
+| 平台 | 命令 | 状态 | 说明 | 文档 |
+| --- | --- | --- | --- | --- |
+| Datadog | `datadog-ci` | 待排查 | CI 可见性、源码映射上传 | [文档](https://docs.datadoghq.com/continuous_integration/setup_tests/datadog_ci/) |
+| Elastic Cloud | `ecctl` | 待排查 | 部署与集群运维 | [文档](https://www.elastic.co/guide/en/ecctl/current/index.html) |
+| MongoDB Atlas | `atlas` | 待排查 | 集群与用户管理 | [文档](https://www.mongodb.com/docs/atlas/cli/current/) |
+| PagerDuty | `pd` | 待排查 | 官方 Go 实现，on-call 查询 | [文档](https://github.com/PagerDuty/pd) |
+| PlanetScale | `pscale` | 待排查 | 分支、连接、schema 差异 | [文档](https://planetscale.com/docs/reference/planetscale-cli) |
+| Sentry | `sentry-cli` | 待排查 | 源码映射上传、release 管理 | [文档](https://docs.sentry.io/product/cli/) |
+| Snyk | `snyk` | 待排查 | 依赖漏洞扫描与修复 | [文档](https://docs.snyk.io/snyk-cli) |
+
+### 内容与电商
+
+| 平台 | 命令 | 状态 | 说明 | 文档 |
+| --- | --- | --- | --- | --- |
+| Algolia | `algolia` | 待排查 | 索引导入与配置同步 | [文档](https://www.algolia.com/doc/tools/cli/get-started/overview/) |
+| BigCommerce | `stencil` | 待排查 | 主题开发 CLI | [文档](https://developer.bigcommerce.com/docs/storefront/stencil/cli/install) |
+| Contentful | `contentful` | 待排查 | 官方 contentful-cli，内容迁移与空间管理 | [文档](https://github.com/contentful/contentful-cli) |
+| HubSpot | `hs` | 待排查 | 项目管理与开发者工具 | [文档](https://developers.hubspot.com/docs/guides/tools/cli) |
+| Salesforce | `sf` | 待排查 | 原 sfdx，二次改名后统一为 sf | [文档](https://developer.salesforce.com/docs/atlas.en-us.sfdx_cli_reference.meta/sfdx_cli_reference/) |
+| Sanity | `sanity` | 待排查 | 内容建模、部署、数据集管理 | [文档](https://www.sanity.io/docs/sanity-cli) |
+| Shopify | `shopify` | 待排查 | 主题开发、App 脚手架、隧道 | [文档](https://shopify.dev/docs/api/shopify-cli) |
+| Wix | `wix` | 待排查 | App 开发与本地调试 | [文档](https://dev.wix.com/docs/build-apps/develop-your-app/extensions/wix-cli/about-the-wix-cli) |
+
+### 硬件与 IoT
+
+| 平台 | 命令 | 状态 | 说明 | 文档 |
+| --- | --- | --- | --- | --- |
+| Arduino | `arduino-cli` | 待排查 | 编译上传统一入口，可脱离 IDE | [文档](https://arduino.github.io/arduino-cli/latest/) |
+| Home Assistant | `hass` | 待排查 | 核心管理命令 | [文档](https://www.home-assistant.io/cli/) |
+| Particle | `particle` | 待排查 | 设备与固件管理 | [文档](https://docs.particle.io/reference/developer-tools/cli/) |
+| SmartThings | `smartthings` | 待排查 | 边缘驱动开发与设备调试 | [文档](https://github.com/SmartThingsCommunity/smartthings-cli) |
+| 涂鸦智能 | `tycli` | 待核实 | 官方归属待核实 | [文档](https://developer.tuya.com/en/docs/iot/tycli) |
+
+### 媒体与直播
+
+| 平台 | 命令 | 状态 | 说明 | 文档 |
+| --- | --- | --- | --- | --- |
+| Twitch | `twitch` | 待排查 | 事件订阅调试、API 调用 | [文档](https://github.com/twitchdev/twitch-cli) |
+
+### 存储与文件
+
+| 平台 | 命令 | 状态 | 说明 | 文档 |
+| --- | --- | --- | --- | --- |
+| Box | `box` | 待排查 | 官方 boxcli | [文档](https://developer.box.com/guides/tooling/cli/) |
+| Cloudinary | `cld` | 待排查 | 图片/视频资源批量管理 | [文档](https://cloudinary.com/documentation/cloudinary_cli) |
+| Dropbox | `dbxcli` | 待排查 | 官方开源命令行客户端 | [文档](https://github.com/dropbox/dbxcli) |
+| rclone | `rclone` | 待排查 | 第三方但覆盖 70+ 网盘，归入主表时须标 community | [文档](https://rclone.org/docs/) |
+<!-- BACKLOG:END -->
+
+## 给 AI / Agent 用
+
+本仓库就是一个「CLI 索引」，Agent 需要操作某个平台时，先查这里再动手，不要盲目搜网页：
+
+1. 读 `data/registry.yaml` —— 已核实的命令名、安装方式、官方文档链接。
+2. 没找到就读 `data/backlog.yaml` —— 候选平台同样带 `docs` 链接，可直接抓取页面确认。
+3. 用 `docs` 字段的链接取官方文档，按文档给的方式装和调用。
+
+细节和约定写在 [AGENTS.md](AGENTS.md)。
 
 ## 怎么加一条
 
@@ -55,10 +193,11 @@
 
 ```
 cli-open-registry/
-├── README.md                  # 本文件（统计与登记表由脚本生成，勿手改标记块内内容）
+├── README.md                  # 本文件（统计与两张表由脚本生成，勿手改标记块内内容）
+├── AGENTS.md                  # 给 AI Agent 的取用说明
 ├── docs/采集规范.md            # 字段定义、判定标准、核实流程
 ├── data/registry.yaml         # 已核实条目（唯一数据源）
-├── data/backlog.yaml          # 待排查候选
+├── data/backlog.yaml          # 待排查候选（同样带文档链接）
 └── scripts/render_readme.py   # 从数据生成 README 的统计与表格
 ```
 
