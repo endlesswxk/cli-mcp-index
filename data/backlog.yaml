@@ -2,57 +2,13 @@
 # 排查方法见 docs/采集规范.md 的「核实清单」
 # status: todo（待排查）| 待核实（有传闻）| api-only（只有 API 无 CLI，不值得进主表）
 # docs: 官方文档入口，方便直接取用；条目本身尚未核实，用前先确认页面内容
-# 2026-12-15：本轮已核实并迁入 registry 的候选已从本文件移除；以下为剩余待确认/无 CLI 的条
+# 2026-12-15：此前 8 条已全部核实/归类并补齐，当前无待排查条目。
+# 新线索按下面的格式追加到 items 列表：
+#   - name: 平台名
+#     category: 类别
+#     cli: 命令名（可留空）
+#     hint: 一句话线索
+#     docs: https://官方文档入口
+#     status: todo
 
-items:
-  # ---------- 研发管理 ----------
-  - name: Gitee
-    category: 研发管理
-    hint: 未见官方 CLI（2026-12-15 查帮助中心）；官方企业版文档提供 MCP Server 接入，可另立 MCP 条目
-    docs: https://gitee.com/help
-    status: api-only
-  - name: Trello
-    category: 研发管理
-    hint: 官方开发平台以 Power-Ups、REST API、Webhooks 为主，未见官方 CLI（2026-12-15 核实）
-    docs: https://developer.atlassian.com/cloud/trello/
-    status: api-only
-
-  # ---------- 支付与短信 ----------
-  - name: Adyen
-    category: 支付与短信
-    cli: adyen
-    hint: 2026-12-15 文档首页未见 CLI 入口，常见 CLI 文档路径与 GitHub 仓库均 404，待核实
-    docs: https://docs.adyen.com/
-    status: 待核实
-  - name: PayPal
-    category: 支付与短信
-    hint: 官方开发者站列出 REST API、SDK 与 Webhooks，未见官方 CLI（2026-12-15 核实）
-    docs: https://developer.paypal.com/
-    status: api-only
-
-  # ---------- AI 与模型 ----------
-  - name: Z.ai / GLM
-    category: AI 与模型
-    hint: 无通用 API 推理 CLI；官方提供配置助手 coding-helper（npx @z_ai/coding-helper）及 Vision / Web Reader 等 MCP（2026-12-15 核实）
-    docs: https://docs.z.ai/
-    status: api-only
-  - name: 豆包 / 方舟
-    category: AI 与模型
-    hint: 2026-12-15 文档页抓取失败；可能已由火山引擎 ve CLI 覆盖，是否有独立 CLI 待核实
-    docs: https://www.volcengine.com/docs/82379
-    status: 待核实
-
-  # ---------- 硬件与 IoT ----------
-  - name: 涂鸦智能
-    category: 硬件与 IoT
-    cli: tycli
-    hint: 2026-12-15 文档被重定向到首页，github.com/tuya/tycli 返回 404，官方归属与命令仍未能证实
-    docs: https://developer.tuya.com/en/docs/iot/tycli
-    status: 待核实
-
-  # ---------- 建站与设计 ----------
-  - name: 支付宝小程序
-    category: 建站与设计
-    hint: 2026-12-15 抓取官方文档页无有效正文，开发者工具是否提供官方 CLI 待核实
-    docs: https://opendocs.alipay.com/mini/
-    status: 待核实
+items: []

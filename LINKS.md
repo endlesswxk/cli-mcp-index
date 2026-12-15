@@ -1,7 +1,7 @@
 # 链接总表
 
 > 由 `python scripts/export_links.py` 从 `data/` 生成，请勿手改。
-> 已核实 **75** 条，待排查 **8** 条。
+> 已核实 **82** 条，待排查 **0** 条。
 
 ## 已核实
 
@@ -9,8 +9,9 @@
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Anthropic API | CLI | `ant` | Anthropic | 官方 | https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart | https://github.com/anthropics/anthropic-cli | — |
 | Anthropic Claude Code | CLI+MCP | `claude` | Anthropic | 官方 | https://code.claude.com/docs/en/overview | https://github.com/anthropics/claude-code | https://code.claude.com/docs/en/mcp#use-claude-code-as-an-mcp-server |
+| Antigravity CLI | CLI | `agy` | Google | 官方 | https://antigravity.google/docs/cli/reference/ | https://github.com/google-antigravity/antigravity-cli | — |
 | Codex | CLI | `codex` | OpenAI | 官方 | https://github.com/openai/codex | — | — |
-| Cohere | CLI | `co` | Cohere | 官方 | https://docs.cohere.com/reference/command | — | — |
+| Cohere | CLI+MCP | `co` | Cohere | 官方 | https://docs.cohere.com/reference/command | — | https://docs.cohere.com/_mcp/server |
 | Gemini CLI | CLI | `gemini` | Google | 官方 | https://geminicli.com/docs/get-started/installation | https://github.com/google-gemini/gemini-cli | — |
 | GitHub Copilot CLI | CLI+MCP | `copilot` | GitHub | 官方 | https://docs.github.com/copilot/concepts/agents/about-copilot-cli | https://github.com/github/copilot-cli | https://github.com/github/github-mcp-server |
 | Hugging Face | CLI+MCP | `hf` | Hugging Face | 官方 | https://huggingface.co/docs/huggingface_hub/guides/cli | https://github.com/huggingface/huggingface_hub | https://huggingface.co/mcp |
@@ -20,6 +21,8 @@
 | OpenAI API | CLI | `openai` | OpenAI | 官方 | https://developers.openai.com/api/docs/libraries/openai-cli | — | — |
 | Qwen Code | CLI | `qwen` | 阿里巴巴（Qwen） | 官方 | https://qwenlm.github.io/qwen-code-docs/en/users/overview | https://github.com/QwenLM/qwen-code | — |
 | Replicate | CLI+MCP | `replicate` | Replicate | 官方 | https://github.com/replicate/cli | — | https://replicate.com/docs/reference/mcp |
+| Z.ai / GLM | CLI+MCP | `coding-helper` | Z.ai（智谱 GLM） | 官方 | https://docs.z.ai/devpack/extension/coding-tool-helper | — | https://docs.z.ai/devpack/mcp/vision-mcp-server |
+| 火山方舟（豆包） Ark CLI | CLI | `arkcli` | 字节跳动 / 火山引擎 | 官方 | https://github.com/volcengine/ark-cli | — | — |
 | AWS CLI | CLI+MCP | `aws` | Amazon Web Services | 官方 | https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html | https://github.com/aws/aws-cli | https://awslabs.github.io/mcp/ |
 | Azure | CLI+MCP | `az` | Microsoft | 官方 | https://learn.microsoft.com/cli/azure/install-azure-cli | — | https://learn.microsoft.com/azure/developer/azure-mcp-server/overview |
 | Cloudflare Workers | CLI+MCP | `wrangler` | Cloudflare | 官方 | https://developers.cloudflare.com/workers/wrangler/install-and-update/ | https://github.com/cloudflare/workers-sdk/tree/main/packages/wrangler | https://github.com/cloudflare/mcp-server-cloudflare |
@@ -61,6 +64,8 @@
 | Figma（Code Connect） | CLI+MCP | `figma connect` | Figma | 官方 | https://developers.figma.com/docs/code-connect/quickstart-guide/ | — | https://www.figma.com/blog/introducing-figma-mcp-server/ |
 | Webflow | CLI | `webflow` | Webflow | 官方 | https://developers.webflow.com/cli/reference/webflow-cli | — | — |
 | 微信小程序 | CLI | `miniprogram-ci` | 腾讯微信 | 官方 | https://developers.weixin.qq.com/miniprogram/dev/devtools/ci.html | — | — |
+| 支付宝小程序 | CLI | `minidev` | 支付宝 / 蚂蚁集团 | 官方 | https://opendoc.alipay.com/mini/02q17j?pathHash=c8856bdf | — | — |
+| Adyen | MCP | `npx @adyen/mcp` | Adyen | 官方 | https://docs.adyen.com/development-resources/mcp-server/ | https://github.com/Adyen/adyen-mcp | https://docs.adyen.com/development-resources/mcp-server/ |
 | Square | CLI+MCP | `square` | Square | 官方 | https://developer.squareup.com/docs/cli | https://github.com/square/cli | https://developer.squareup.com/docs/mcp |
 | Stripe | CLI+MCP | `stripe` | Stripe | 官方 | https://docs.stripe.com/stripe-cli | https://github.com/stripe/stripe-cli | https://docs.stripe.com/mcp |
 | Twilio | CLI | `twilio` | Twilio | 官方 | https://www.twilio.com/docs/twilio-cli/quickstart | https://github.com/twilio/twilio-cli | — |
@@ -75,6 +80,7 @@
 | Atlassian（Jira / Confluence） | CLI | `acli` | Atlassian | 官方 | https://developer.atlassian.com/cloud/acli/guides/introduction/ | — | — |
 | GitHub | CLI | `gh` | GitHub | 官方 | https://cli.github.com/manual/ | https://github.com/cli/cli | — |
 | GitLab | CLI | `glab` | GitLab | 官方 | https://docs.gitlab.com/cli/ | https://gitlab.com/gitlab-org/cli | — |
+| Gitee（企业版 MCP Server） | MCP | `mcp-gitee-ent` | Gitee | 官方 | https://help.gitee.com/enterprise/ai/mcp-server | https://gitee.com/oschina/mcp-gitee-ent | https://help.gitee.com/enterprise/ai/mcp-server |
 | Google Apps Script | CLI | `clasp` | Google | 官方 | https://developers.google.com/apps-script/guides/clasp | https://github.com/google/clasp | — |
 | Linear | CLI | `linear` | Linear | 社区 | https://github.com/schpet/linear-cli | — | — |
 | Postman | CLI | `newman` | Postman | 官方 | https://github.com/postmanlabs/newman | — | — |
@@ -82,21 +88,14 @@
 | Home Assistant | CLI+MCP | `ha` | Home Assistant / Open Home Foundation | 官方 | https://github.com/home-assistant/cli | — | https://www.home-assistant.io/integrations/mcp_server/ |
 | Particle | CLI | `particle` | Particle Industries | 官方 | https://docs.particle.io/reference/developer-tools/cli/ | https://github.com/particle-iot/particle-cli | — |
 | SmartThings | CLI | `smartthings` | SmartThings（Samsung） | 官方 | https://developer.smartthings.com/docs/sdks/cli | https://github.com/SmartThingsCommunity/smartthings-cli | — |
+| 涂鸦智能 | CLI | `tuya` | 涂鸦智能（Tuya） | 官方 | https://github.com/tuya/tuya-smart-control-cli | — | — |
 
 ## 待排查
 
 | 平台 | 命令 | 类别 | 状态 | 文档 |
 | --- | --- | --- | --- | --- |
-| Z.ai / GLM | — | AI 与模型 | 仅 API | https://docs.z.ai/ |
-| 豆包 / 方舟 | — | AI 与模型 | 待核实 | https://www.volcengine.com/docs/82379 |
-| 支付宝小程序 | — | 建站与设计 | 待核实 | https://opendocs.alipay.com/mini/ |
-| Adyen | `adyen` | 支付与短信 | 待核实 | https://docs.adyen.com/ |
-| PayPal | — | 支付与短信 | 仅 API | https://developer.paypal.com/ |
-| Gitee | — | 研发管理 | 仅 API | https://gitee.com/help |
-| Trello | — | 研发管理 | 仅 API | https://developer.atlassian.com/cloud/trello/ |
-| 涂鸦智能 | `tycli` | 硬件与 IoT | 待核实 | https://developer.tuya.com/en/docs/iot/tycli |
 
-## 纯链接清单（167 条，去重）
+## 纯链接清单（171 条，去重）
 
 ```text
 https://open.feishu.cn/document/mcp_open_tools/feishu-cli-let-ai-actually-do-your-work-in-feishu
@@ -252,18 +251,22 @@ https://huggingface.co/docs/huggingface_hub/guides/cli
 https://github.com/huggingface/huggingface_hub
 https://huggingface.co/mcp
 https://docs.cohere.com/reference/command
+https://docs.cohere.com/_mcp/server
 https://github.com/replicate/cli
 https://replicate.com/docs/reference/mcp
 https://docs.ollama.com/cli
 https://github.com/ollama/ollama
 https://lmstudio.ai/docs/cli
 https://github.com/lmstudio-ai/lms
-https://gitee.com/help
-https://developer.atlassian.com/cloud/trello/
-https://docs.adyen.com/
-https://developer.paypal.com/
-https://docs.z.ai/
-https://www.volcengine.com/docs/82379
-https://developer.tuya.com/en/docs/iot/tycli
-https://opendocs.alipay.com/mini/
+https://help.gitee.com/enterprise/ai/mcp-server
+https://gitee.com/oschina/mcp-gitee-ent
+https://docs.adyen.com/development-resources/mcp-server/
+https://github.com/Adyen/adyen-mcp
+https://docs.z.ai/devpack/extension/coding-tool-helper
+https://docs.z.ai/devpack/mcp/vision-mcp-server
+https://antigravity.google/docs/cli/reference/
+https://github.com/google-antigravity/antigravity-cli
+https://opendoc.alipay.com/mini/02q17j?pathHash=c8856bdf
+https://github.com/volcengine/ark-cli
+https://github.com/tuya/tuya-smart-control-cli
 ```

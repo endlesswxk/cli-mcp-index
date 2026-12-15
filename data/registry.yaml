@@ -1069,12 +1069,14 @@ entries:
     vendor: Cohere
     category: AI 与模型
     cli: co
+    kind: both
     official: official
     summary: Cohere 官方平台 CLI（命令名 co），用于登录、管理 API Key 和运行 finetune。
     docs: https://docs.cohere.com/reference/command
+    mcp: https://docs.cohere.com/_mcp/server
     install: curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/cohere-ai/co/main/install.sh | sh
     auth: co auth login --email=EMAIL
-    note: 原线索写的命令 cohere 有误，实际命令为 co；官方文档另提供文档检索 MCP（docs.cohere.com/_mcp/server），非模型 API MCP server。
+    note: 原线索写的命令 cohere 有误，实际命令为 co；官方 MCP 是 docs.cohere.com 的文档检索 MCP（searchDocs / askDocs 等），非模型 API MCP server。
     verified_at: 2026-12-15
 
   - id: replicate-cli
@@ -1121,4 +1123,112 @@ entries:
     auth: lms login（Develop & Publish beta）
     platforms: [win, mac, linux]
     note: LM Studio 自 0.3.17 起作为 MCP Host 连接本地/远程 MCP servers，不是厂商自营 MCP server。
+    verified_at: 2026-12-15
+
+  # ---------- 2026-12-15 补充：MCP-only / 新发现 CLI ----------
+  - id: gitee-mcp
+    name: Gitee（企业版 MCP Server）
+    vendor: Gitee
+    category: 研发管理
+    cli: mcp-gitee-ent
+    kind: mcp
+    official: official
+    summary: Gitee 企业版官方 MCP Server（mcp-gitee-ent），覆盖企业信息、任务管理、项目管理、PR 操作与代码评审等场景；未见官方 CLI。
+    docs: https://help.gitee.com/enterprise/ai/mcp-server
+    repo: https://gitee.com/oschina/mcp-gitee-ent
+    mcp: https://help.gitee.com/enterprise/ai/mcp-server
+    install: npx -y @gitee/mcp-gitee-ent@latest；或 go install gitee.com/oschina/mcp-gitee-ent@latest
+    auth: GITEE_ENT_MCP_ACCESS_TOKEN（Gitee 企业版 MCP 企业令牌）
+    check: warn
+    note: 仅面向 Gitee 企业版（原 Gitee backlog 线索由本条替代）；个人/社区版未见官方 CLI；文档站点为前端渲染，链接检查降级为告警。
+    verified_at: 2026-12-15
+
+  - id: adyen-mcp
+    name: Adyen
+    vendor: Adyen
+    category: 支付与短信
+    cli: npx @adyen/mcp
+    kind: mcp
+    official: official
+    summary: Adyen 官方 MCP server（alpha），让 LLM 通过工具调用 Checkout / Management API（支付链接、退款、终端与 webhook 管理等）；未见通用操作型 CLI。
+    docs: https://docs.adyen.com/development-resources/mcp-server/
+    repo: https://github.com/Adyen/adyen-mcp
+    mcp: https://docs.adyen.com/development-resources/mcp-server/
+    install: npx -y @adyen/mcp --env=TEST（Live 环境需追加 --livePrefix）
+    auth: ADYEN_API_KEY 环境变量；需具备对应角色权限的 web service API key
+    note: 官方标注 Alpha；本地 stdio MCP server 运行，可按需用 --tools 限定启用的工具。
+    verified_at: 2026-12-15
+
+  - id: zai-glm
+    name: Z.ai / GLM
+    vendor: Z.ai（智谱 GLM）
+    category: AI 与模型
+    cli: coding-helper
+    kind: both
+    official: official
+    summary: 智谱 GLM Coding Plan 官方配置助手 CLI（coding-helper / chelper），并官方提供 Vision / Web Reader / Web Search / Zread 等 MCP server。
+    docs: https://docs.z.ai/devpack/extension/coding-tool-helper
+    mcp: https://docs.z.ai/devpack/mcp/vision-mcp-server
+    install: npx @z_ai/coding-helper；或 npm install -g @z_ai/coding-helper（运行 coding-helper / chelper）
+    auth: GLM Coding Plan API Key；MCP 使用 Z_AI_API_KEY 与 Z_AI_MODE=ZAI
+    note: 它是编码工具配置助手，不是通用 GLM API 推理 CLI；官方另有 Vision / Web Reader / Web Search / Zread MCP（原 Z.ai backlog 线索由本条替代）。
+    verified_at: 2026-12-15
+
+  - id: antigravity-cli
+    name: Antigravity CLI
+    vendor: Google
+    category: AI 与模型
+    cli: agy
+    official: official
+    summary: Google Antigravity 的终端编码代理 CLI（命令 agy），支持多 Agent、swarm、headless -p、MCP 管理等。
+    docs: https://antigravity.google/docs/cli/reference/
+    repo: https://github.com/google-antigravity/antigravity-cli
+    install: curl -fsSL https://antigravity.google/cli/install.sh | bash；PowerShell 用 irm https://antigravity.google/cli/install.ps1 | iex
+    auth: agy login（Google OAuth 或 Google Cloud project）；也支持配置 Gemini API key
+    platforms: [win, mac, linux]
+    note: Google 官方；官方文档有从 Gemini CLI 迁移的指南；agy mcp 用于管理 MCP servers，自身不是 MCP server。
+    verified_at: 2026-12-15
+
+  - id: alipay-miniprogram-cli
+    name: 支付宝小程序
+    vendor: 支付宝 / 蚂蚁集团
+    category: 建站与设计
+    cli: minidev
+    official: official
+    summary: 支付宝小程序官方开发 CLI（minidev），支持创建项目、本地构建、真机预览/调试、上传提审及 Node.js API 调用。
+    docs: https://opendoc.alipay.com/mini/02q17j?pathHash=c8856bdf
+    install: npm i -g minidev（可用 --registry=https://registry.npmmirror.com）
+    auth: minidev login 扫码授权（生成开发工具密钥，存储于 ~/.minidev/config.json）
+    check: warn
+    note: 原 docs 入口无正文；需 Node.js 16+；文档站在国内访问为主，链接检查降级为告警。
+    verified_at: 2026-12-15
+
+  - id: volcengine-ark-cli
+    name: 火山方舟（豆包） Ark CLI
+    vendor: 字节跳动 / 火山引擎
+    category: AI 与模型
+    cli: arkcli
+    official: official
+    summary: 火山方舟平台官方命令行工具，支持模型调用、图片/视频生成、多模态理解、Endpoint 部署、精调、用量账单查询与 Coding Plan / Agent 配置。
+    docs: https://github.com/volcengine/ark-cli
+    repo: https://github.com/volcengine/ark-cli
+    install: npm install -g @volcengine/ark-cli@latest（或按官方 README 的一键安装脚本）
+    auth: arkcli auth login volc-sso（或 arkcli auth apikey / --no-browser）
+    platforms: [win, mac, linux]
+    note: 原豆包/方舟线索已核实为独立官方 CLI；命令名 arkcli，与火山引擎通用 ve CLI 是两套工具；内置 Agent Skills（arkcli +connect）。
+    verified_at: 2026-12-15
+
+  - id: tuya-smart-control-cli
+    name: 涂鸦智能
+    vendor: 涂鸦智能（Tuya）
+    category: 硬件与 IoT
+    cli: tuya
+    official: official
+    summary: 涂鸦官方开源 IoT 设备管理 CLI，基于 Enduser API，支持 3000+ 品类设备查询、控制、通知、统计数据与实时事件订阅，支持 --json 输出。
+    docs: https://github.com/tuya/tuya-smart-control-cli
+    repo: https://github.com/tuya/tuya-smart-control-cli
+    install: npm install -g tuya-smart-control-cli（或仓库 README 的 git clone 后 npm install && npm link）
+    auth: tuya init 或 TUYA_API_KEY 环境变量（API Key 分中国区 / 海外区）；用 tuya doctor 自检
+    check: warn
+    note: 原线索命令 tycli 有误，实际命令为 tuya；另有面板开发工具 tuya-panel-cli；海外访问仓库/文档可能受限，链接检查降级为告警。
     verified_at: 2026-12-15
