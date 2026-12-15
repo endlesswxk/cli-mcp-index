@@ -84,6 +84,8 @@ def validate_registry(entries):
             problems.append("registry:%s 的 kind 取值非法：%r（只能是 cli/mcp/both）" % (label, kind))
         if kind in ("mcp", "both") and not e.get("mcp"):
             problems.append("registry:%s 声明了 %s 但缺少 mcp 链接" % (label, kind))
+        if (e.get("check") or "strict") not in ("strict", "warn"):
+            problems.append("registry:%s 的 check 取值非法：%r（只能是 strict/warn）" % (label, e.get("check")))
     return problems
 
 

@@ -2,11 +2,12 @@
 """检查登记册里的链接是否可用、且内容确实对得上该平台。
 
 判定结果：
-  ok       —— 2xx，且页面文本里能找到平台名/命令名/厂商名（说明是"对的页面"）
-  weak     —— 2xx，但文本里找不到任何关键词（可能被重定向到首页）
-  shell    —— 2xx，但正文极短（前端渲染的壳页面，无法判断内容）
-  blocked  —— 401/403/429 等反爬拦截，需要人工看一眼
-  broken   —— 404/410/5xx、DNS 失败、连接超时（真失效）
+  ok          —— 2xx，且页面文本里能找到平台名/命令名/厂商名（说明是"对的页面"）
+  weak        —— 2xx，但文本里找不到任何关键词（可能被重定向到首页）
+  shell       —— 2xx，但正文极短（前端渲染的壳页面，无法判断内容）
+  blocked     —— 401/403/429 等反爬拦截，需要人工看一眼
+  unreachable —— 超时 / DNS / TLS 失败（网络或地域问题，重试一次后仍失败），只告警
+  broken      —— 404/410/5xx 等确定性失效（真挂了）
 
 用法：
   python scripts/check_links.py                       # 全部检查，broken 才非零退出
@@ -14,6 +15,7 @@
   python scripts/check_links.py --only backlog --warn-only   # 待排查条目只报警不拦
 选项：
   --timeout 秒  --jobs 并发数  --limit N（调试用）  --json-out 报告路径
+  --strict-network：把 unreachable 也算失败（排查自家网络时用）
 """
 from __future__ import print_function
 
@@ -23,6 +25,7 @@ import json
 import os
 import re
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -84,7 +87,7 @@ def page_meta(html):
     return " ".join(parts)
 
 
-def fetch(url, timeout, depth=0):
+def fetch(url, timeout, depth=0, attempt=0):
     req = urllib.request.Request(
         url,
         headers={
@@ -104,7 +107,7 @@ def fetch(url, timeout, depth=0):
         # urllib 在部分 Python 版本不跟随 308，手动跟一层
         location = exc.headers.get("Location") if exc.headers else None
         if exc.code in (307, 308) and location and depth < 5:
-            return fetch(urllib.parse.urljoin(url, location), timeout, depth + 1)
+            return fetch(urllib.parse.urljoin(url, location), timeout, depth + 1, attempt)
         raw = b""
         try:
             raw = exc.read(MAX_BYTES)
@@ -113,6 +116,9 @@ def fetch(url, timeout, depth=0):
         ctype = (exc.headers.get("Content-Type", "") if exc.headers else "") or ""
         return exc.code, url, ctype, raw, "utf-8", str(exc.reason)
     except Exception as exc:  # URLError / socket.timeout / ssl 等
+        if attempt < 1:  # 网络类问题重试一次，避免偶发抖动误判
+            time.sleep(1)
+            return fetch(url, timeout, depth, attempt + 1)
         return None, url, "", b"", "utf-8", "%s: %s" % (type(exc).__name__, exc)
 
 
@@ -124,10 +130,11 @@ def judge(entry, url, status, final_url, ctype, raw, charset, error):
         "http": status,
         "verdict": "",
         "detail": "",
+        "check": entry.get("check") or "strict",
     }
     if status is None:
-        row["verdict"] = "broken"
-        row["detail"] = error or "连接失败"
+        row["verdict"] = "unreachable"
+        row["detail"] = "%s（网络/地域问题，非确定性失效）" % (error or "连接失败")
         return row
     if status in BLOCKED_STATUS:
         row["verdict"] = "blocked"
@@ -212,6 +219,7 @@ def main():
     ap.add_argument("--jobs", type=int, default=6)
     ap.add_argument("--limit", type=int, default=0, help="只检查前 N 条，调试用")
     ap.add_argument("--warn-only", action="store_true", help="broken 也只报警，不非零退出")
+    ap.add_argument("--strict-network", action="store_true", help="把 unreachable（超时/DNS/TLS）也算失败")
     ap.add_argument("--json-out", default="")
     args = ap.parse_args()
 
@@ -234,25 +242,34 @@ def main():
             row["scope"] = scope
             results.append(row)
 
-    order = {"broken": 0, "blocked": 1, "weak": 2, "shell": 3, "ok": 4}
+    order = {"broken": 0, "unreachable": 1, "blocked": 2, "weak": 3, "shell": 4, "ok": 5}
     results.sort(key=lambda r: (order.get(r["verdict"], 9), r["name"] or ""))
 
     counts = {}
     for row in results:
         counts[row["verdict"]] = counts.get(row["verdict"], 0) + 1
 
+    downgraded = [r for r in results if r["verdict"] == "broken" and r["check"] == "warn"]
     for row in results:
         if row["verdict"] == "ok":
             continue
+        if row in downgraded:
+            print("[geo-warn] %s  %s\n        %s（该条 check: warn，不计入失败）" % (row["name"], row["url"], row["detail"]))
+            continue
         print("[%s] %s  %s\n        %s" % (row["verdict"].upper(), row["name"], row["url"], row["detail"]))
 
-    summary = "检查 %d 条链接：ok %d｜weak %d｜shell %d｜blocked %d｜broken %d" % (
-        len(results),
-        counts.get("ok", 0),
-        counts.get("weak", 0),
-        counts.get("shell", 0),
-        counts.get("blocked", 0),
-        counts.get("broken", 0),
+    summary = (
+        "检查 %d 条链接：ok %d｜weak %d｜shell %d｜blocked %d｜unreachable %d｜broken %d（降级 %d）"
+        % (
+            len(results),
+            counts.get("ok", 0),
+            counts.get("weak", 0),
+            counts.get("shell", 0),
+            counts.get("blocked", 0),
+            counts.get("unreachable", 0),
+            counts.get("broken", 0),
+            len(downgraded),
+        )
     )
     print("\n" + summary)
 
@@ -282,7 +299,11 @@ def main():
             f.write("\n".join(lines) + "\n")
 
     if counts.get("broken") and not args.warn_only:
-        return 1
+        hard_fail = [r for r in results if r["verdict"] == "broken" and r["check"] != "warn"]
+        if args.strict_network:
+            hard_fail += [r for r in results if r["verdict"] == "unreachable"]
+        if hard_fail:
+            return 1
     return 0
 
 

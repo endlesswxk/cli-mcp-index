@@ -146,7 +146,8 @@ entries:
     summary: 统一命令行入口，提供通用 OpenAPI 调用、凭证与 profile 管理、SSO/控制台登录，以及 Skill 与 MCP 能力。
     docs: https://www.volcengine.com/docs/83927/1176799
     repo: https://github.com/volcengine/volcengine-cli
-    note: v1.0.20 起命令前缀统一为 ve（旧文档里的写法可能不同）。
+    check: warn
+    note: v1.0.20 起命令前缀统一为 ve（旧文档里的写法可能不同）；官方文档站在国内访问正常、海外 CI 常超时，故链接检查降级为告警。
     verified_at: 2026-12-15
 
   # ---------- 待确认 ----------

@@ -236,7 +236,10 @@ python scripts/check_links.py --only backlog --warn-only
 | weak | 能打开，但内容里找不到任何关键词（可能被跳到首页） | 否（告警） |
 | shell | 能打开，但正文太短且标题也无关键词（前端渲染壳页） | 否（告警） |
 | blocked | 401/403/429，被反爬或需登录 | 否（告警） |
-| broken | 404/410/5xx、DNS 失败、超时 | **registry 红 / backlog 仅告警** |
+| unreachable | 超时 / DNS / TLS 失败（重试一次仍失败），多与网络地域有关 | 否（告警，`--strict-network` 可升级） |
+| broken | 404/410/5xx 等确定性失效 | **registry 红 / backlog 仅告警** |
+
+个别站点从海外 runner 访问会超时或被拦（如国内平台的文档站）。这类条目在 YAML 里加 `check: warn`，链接照旧保留、只降级成 `geo-warn` 告警，不会把 CI 拖红。
 
 检查报告会写进 Actions 的 Job Summary，并作为 `link-check-reports` 附件上传。本地跑不加 `--json-out` 就不落盘。
 
