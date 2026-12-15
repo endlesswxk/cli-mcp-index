@@ -1,0 +1,160 @@
+# 已核实条目 —— 唯一数据源
+# 字段说明见 docs/采集规范.md；改完运行 python scripts/render_readme.py 更新 README
+# official: official | community | unverified | none
+
+entries:
+  # ---------- 办公协作 ----------
+  - id: feishu
+    name: 飞书 / Lark
+    vendor: 字节跳动
+    category: 办公协作
+    cli: lark-cli
+    official: official
+    summary: 官方开源的 Agent-Native CLI，覆盖消息、文档、多维表格、表格、日历、邮件、任务、会议等 200+ 命令。
+    docs: https://open.feishu.cn/document/mcp_open_tools/feishu-cli-let-ai-actually-do-your-work-in-feishu
+    repo: https://github.com/larksuite/cli
+    install: 见官方仓库 README（npm 一键安装）
+    note: 附带 20+ Agent Skills；平台上的飞书官方插件底层即基于此 CLI；MIT 协议。
+    verified_at: 2026-12-15
+
+  - id: dingtalk
+    name: 钉钉
+    vendor: 阿里巴巴
+    category: 办公协作
+    cli: dws
+    official: official
+    summary: DingTalk Workspace CLI，官方开源，覆盖 13 个产品共 159 条命令，含 Raw API 直连与服务端 Token 自动管理。
+    docs: https://open.dingtalk.com/dingtalk-cli
+    repo: https://github.com/DingTalk-Real-AI/dingtalk-workspace-cli
+    install: npm / pnpm / Homebrew / GitHub Release 独立二进制
+    note: 分「自定义应用模式（CI/CD、ISV 集成）」与 Agent 对话安装两条路径。
+    verified_at: 2026-12-15
+
+  - id: wecom
+    name: 企业微信
+    vendor: 腾讯
+    category: 办公协作
+    cli: wecom-cli
+    official: official
+    summary: 官方开源（Rust 实现），覆盖消息、邮件、文档、待办、日程、会议、微盘、通讯录等业务能力。
+    docs: https://open.work.weixin.qq.com/help2/pc/21676
+    repo: https://github.com/WecomTeam/wecom-cli
+    install: npm install -g @wecom/cli
+    note: 自带 12 个 Skills；紧随飞书 CLI 之后开源。
+    verified_at: 2026-12-15
+
+  - id: slack
+    name: Slack
+    vendor: Salesforce
+    category: 办公协作
+    cli: slack
+    official: official
+    summary: 官方 CLI，用于创建、运行、部署 Slack App，管理 triggers 与 datastore。
+    docs: https://docs.slack.dev/tools/slack-cli/
+    note: 偏"应用开发"用途，不是日常收发消息的客户端。
+    verified_at: 2026-12-15
+
+  # ---------- 研发管理 ----------
+  - id: atlassian-acli
+    name: Atlassian（Jira / Confluence）
+    vendor: Atlassian
+    category: 研发管理
+    cli: acli
+    official: official
+    summary: Atlassian 官方 CLI，在终端里操作组织与产品，目前以 Jira 能力为主。
+    docs: https://developer.atlassian.com/cloud/acli/guides/introduction/
+    note: Confluence 相关命令尚未提供（2026-12 社区反馈）；更早的 Appfire「Confluence CLI」是第三方商业插件，不算官方。
+    verified_at: 2026-12-15
+
+  - id: linear
+    name: Linear
+    vendor: Linear
+    category: 研发管理
+    cli: linear
+    official: community
+    summary: 无官方 CLI；社区实现较活跃，如 schpet/linear-cli、linearis，均面向 AI Agent 场景输出 JSON。
+    docs: https://github.com/schpet/linear-cli
+    note: Linear 官方只提供 API 与 CLI 数据导入工具（Settings → Import/Export 里的 CLI importer），不是操作型 CLI。
+    verified_at: 2026-12-15
+
+  # ---------- 建站与设计 ----------
+  - id: webflow
+    name: Webflow
+    vendor: Webflow
+    category: 建站与设计
+    cli: webflow
+    official: official
+    summary: 官方 CLI，管理 sites / CMS / assets / Webflow Cloud，devlink 可把设计组件导出为本地 React 代码。
+    docs: https://developers.webflow.com/cli/reference/webflow-cli
+    verified_at: 2026-12-15
+
+  - id: figma-code-connect
+    name: Figma（Code Connect）
+    vendor: Figma
+    category: 建站与设计
+    cli: figma connect
+    official: official
+    summary: 官方 Code Connect CLI，用于连接、发布、取消发布设计组件与代码组件的映射。
+    docs: https://developers.figma.com/docs/code-connect/quickstart-guide/
+    note: 只覆盖 Code Connect 这条设计↔代码链路，不是全量 Figma API CLI；另有官方 Dev Mode MCP server（MCP 不是 CLI）。
+    verified_at: 2026-12-15
+
+  # ---------- AI 与模型 ----------
+  - id: openai-cli
+    name: OpenAI API
+    vendor: OpenAI
+    category: AI 与模型
+    cli: openai
+    official: official
+    summary: 官方 API 命令行工具，覆盖 Responses、结构化输出、图像、语音等接口调用。
+    docs: https://developers.openai.com/api/docs/libraries/openai-cli
+    verified_at: 2026-12-15
+
+  - id: openai-codex
+    name: Codex
+    vendor: OpenAI
+    category: AI 与模型
+    cli: codex
+    official: official
+    summary: 官方开源编码代理 CLI，在终端里读改代码、执行命令、跑可复现的自动化任务。
+    docs: https://github.com/openai/codex
+    repo: https://github.com/openai/codex
+    note: 2025-04 发布；与 API CLI（openai）是两套工具。
+    verified_at: 2026-12-15
+
+  - id: kimi-code
+    name: Kimi Code
+    vendor: 月之暗面 Moonshot AI
+    category: AI 与模型
+    cli: kimi
+    official: official
+    summary: 官方开源终端编码代理，可读写代码、执行 shell、抓取网页，也支持 ACP 编辑器集成。
+    docs: https://github.com/MoonshotAI/kimi-code
+    repo: https://github.com/MoonshotAI/kimi-code
+    note: 旧版 Python 实现 MoonshotAI/kimi-cli 已归档，由 kimi-code 取代。
+    verified_at: 2026-12-15
+
+  # ---------- 云与基础设施 ----------
+  - id: volcengine
+    name: 火山引擎
+    vendor: 字节跳动
+    category: 云与基础设施
+    cli: ve
+    official: official
+    summary: 统一命令行入口，提供通用 OpenAPI 调用、凭证与 profile 管理、SSO/控制台登录，以及 Skill 与 MCP 能力。
+    docs: https://www.volcengine.com/docs/83927/1176799
+    repo: https://github.com/volcengine/volcengine-cli
+    note: v1.0.20 起命令前缀统一为 ve（旧文档里的写法可能不同）。
+    verified_at: 2026-12-15
+
+  # ---------- 待确认 ----------
+  - id: notion
+    name: Notion
+    vendor: Notion
+    category: 办公协作
+    cli: notion
+    official: unverified
+    summary: 有报道称 Notion 2026 年推出 Developer Platform 并包含 CLI，但尚未从官方文档确认命令名与安装方式。
+    docs: https://developers.notion.com/
+    note: 待核实：官方 CLI 是否已 GA、命令叫什么；目前市面上 notion-cli / ncli 均为社区实现。
+    verified_at: 2026-12-15

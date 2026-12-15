@@ -1,0 +1,302 @@
+# 待排查候选 —— 只有线索，还没核实
+# 排查方法见 docs/采集规范.md 的「核实清单」
+# status: todo（待排查）| 待核实（有传闻）| api-only（只有 API 无 CLI，不值得进主表）
+
+items:
+  # ---------- 云与基础设施 ----------
+  - name: AWS CLI
+    category: 云与基础设施
+    hint: 官方，命令 aws；v2 单文件安装
+    status: todo
+  - name: Google Cloud
+    category: 云与基础设施
+    hint: 官方 gcloud / gsutil；另有 Gemini CLI 属 AI 类别
+    status: todo
+  - name: Azure
+    category: 云与基础设施
+    hint: 官方 az
+    status: todo
+  - name: Cloudflare Workers
+    category: 云与基础设施
+    hint: 官方 wrangler
+    status: todo
+  - name: Vercel
+    category: 云与基础设施
+    hint: 官方 vercel
+    status: todo
+  - name: Netlify
+    category: 云与基础设施
+    hint: 官方 netlify
+    status: todo
+  - name: Fly.io
+    category: 云与基础设施
+    hint: 官方 flyctl
+    status: todo
+  - name: Railway
+    category: 云与基础设施
+    hint: 官方 railway
+    status: todo
+  - name: Render
+    category: 云与基础设施
+    hint: 需确认是否已有正式 CLI（曾有 beta）
+    status: todo
+  - name: Supabase
+    category: 云与基础设施
+    hint: 官方 supabase CLI
+    status: todo
+  - name: Neon
+    category: 云与基础设施
+    hint: 官方 neonctl
+    status: todo
+  - name: Turso
+    category: 云与基础设施
+    hint: 官方 turso
+    status: todo
+  - name: 阿里云
+    category: 云与基础设施
+    hint: 官方 aliyun
+    status: todo
+  - name: 腾讯云
+    category: 云与基础设施
+    hint: 官方 tccli
+    status: todo
+  - name: 华为云
+    category: 云与基础设施
+    hint: 官方 KooCLI
+    status: todo
+  - name: 百度智能云
+    category: 云与基础设施
+    hint: 官方 bce
+    status: todo
+  - name: UCloud
+    category: 云与基础设施
+    hint: 官方 ucloud
+    status: todo
+  - name: 七牛云
+    category: 云与基础设施
+    hint: 官方 qshell
+    status: todo
+  - name: 又拍云
+    category: 云与基础设施
+    hint: 官方 upx
+    status: todo
+
+  # ---------- AI 与模型 ----------
+  - name: Anthropic Claude Code
+    category: AI 与模型
+    hint: 官方 claude，终端编码代理
+    status: todo
+  - name: Anthropic API
+    category: AI 与模型
+    hint: 官方 ant CLI，需确认当前形态
+    status: todo
+  - name: Gemini CLI
+    category: AI 与模型
+    hint: 官方 gemini（Google），开源
+    status: todo
+  - name: GitHub Copilot CLI
+    category: AI 与模型
+    hint: 官方 copilot，需确认 GA 状态
+    status: todo
+  - name: Qwen Code
+    category: AI 与模型
+    hint: 阿里官方开源（基于 Gemini CLI 分支）
+    status: todo
+  - name: Z.ai / GLM
+    category: AI 与模型
+    hint: 有 zai / glm 相关命令行，需核实官方归属
+    status: 待核实
+  - name: 豆包 / 方舟
+    category: AI 与模型
+    hint: 可能通过 ve CLI 覆盖，需确认是否有独立 CLI
+    status: 待核实
+  - name: Hugging Face
+    category: AI 与模型
+    hint: 官方 huggingface-cli，新版命令改为 hf
+    status: todo
+  - name: Cohere
+    category: AI 与模型
+    hint: 官方 cohere CLI
+    status: todo
+  - name: Replicate
+    category: AI 与模型
+    hint: 官方 replicate CLI
+    status: todo
+  - name: Ollama
+    category: AI 与模型
+    hint: 官方 ollama
+    status: todo
+  - name: LM Studio
+    category: AI 与模型
+    hint: 官方 lms
+    status: todo
+
+  # ---------- 研发管理 ----------
+  - name: GitHub
+    category: 研发管理
+    hint: 官方 gh
+    status: todo
+  - name: GitLab
+    category: 研发管理
+    hint: 官方 glab
+    status: todo
+  - name: Gitee
+    category: 研发管理
+    hint: 需确认是否有官方 CLI
+    status: 待核实
+  - name: Asana
+    category: 研发管理
+    hint: 需确认官方 CLI 形态
+    status: 待核实
+  - name: Trello
+    category: 研发管理
+    hint: 社区实现居多，官方待确认
+    status: 待核实
+
+  # ---------- 支付与短信 ----------
+  - name: Stripe
+    category: 支付与短信
+    hint: 官方 stripe
+    status: todo
+  - name: Twilio
+    category: 支付与短信
+    hint: 官方 twilio
+    status: todo
+  - name: Adyen
+    category: 支付与短信
+    hint: 官方 adyen
+    status: todo
+  - name: Square
+    category: 支付与短信
+    hint: 需确认真实性（传闻有 CLI）
+    status: todo
+  - name: PayPal
+    category: 支付与短信
+    hint: 需确认是否只有 SDK
+    status: 待核实
+
+  # ---------- 内容与电商 ----------
+  - name: Shopify
+    category: 内容与电商
+    hint: 官方 shopify
+    status: todo
+  - name: BigCommerce
+    category: 内容与电商
+    hint: 官方 stencil
+    status: todo
+  - name: Wix
+    category: 内容与电商
+    hint: 官方 wix
+    status: todo
+  - name: HubSpot
+    category: 内容与电商
+    hint: 官方 hs
+    status: todo
+  - name: Salesforce
+    category: 内容与电商
+    hint: 官方 sf（原 sfdx）
+    status: todo
+  - name: Contentful
+    category: 内容与电商
+    hint: 官方 contentful-cli
+    status: todo
+  - name: Sanity
+    category: 内容与电商
+    hint: 官方 sanity
+    status: todo
+  - name: Algolia
+    category: 内容与电商
+    hint: 官方 algolia
+    status: todo
+
+  # ---------- 数据与监控 ----------
+  - name: MongoDB Atlas
+    category: 数据与监控
+    hint: 官方 atlas
+    status: todo
+  - name: PlanetScale
+    category: 数据与监控
+    hint: 官方 pscale
+    status: todo
+  - name: Elastic Cloud
+    category: 数据与监控
+    hint: 官方 ecctl
+    status: todo
+  - name: Sentry
+    category: 数据与监控
+    hint: 官方 sentry-cli
+    status: todo
+  - name: Datadog
+    category: 数据与监控
+    hint: 官方 datadog-ci
+    status: todo
+  - name: PagerDuty
+    category: 数据与监控
+    hint: 官方 pd
+    status: todo
+  - name: Snyk
+    category: 数据与监控
+    hint: 官方 snyk
+    status: todo
+
+  # ---------- 存储与文件 ----------
+  - name: Dropbox
+    category: 存储与文件
+    hint: 官方开源的 dbxcli
+    status: todo
+  - name: Box
+    category: 存储与文件
+    hint: 官方 boxcli
+    status: todo
+  - name: rclone
+    category: 存储与文件
+    hint: 第三方但覆盖 70+ 网盘，属性需注明社区
+    status: todo
+
+  # ---------- 硬件与 IoT ----------
+  - name: Arduino
+    category: 硬件与 IoT
+    hint: 官方 arduino-cli
+    status: todo
+  - name: Particle
+    category: 硬件与 IoT
+    hint: 官方 particle
+    status: todo
+  - name: SmartThings
+    category: 硬件与 IoT
+    hint: 官方 smartthings
+    status: todo
+  - name: Home Assistant
+    category: 硬件与 IoT
+    hint: 官方 hass
+    status: todo
+  - name: 涂鸦智能
+    category: 硬件与 IoT
+    hint: 有 tycli，需核实官方归属
+    status: 待核实
+
+  # ---------- 其他 ----------
+  - name: Google Apps Script
+    category: 研发管理
+    hint: 官方 clasp
+    status: todo
+  - name: 微信小程序
+    category: 建站与设计
+    hint: 官方 miniprogram-ci（CI 上传）与开发者工具 CLI
+    status: todo
+  - name: 支付宝小程序
+    category: 建站与设计
+    hint: 开发者工具是否提供官方 CLI，需核实
+    status: 待核实
+  - name: Postman
+    category: 研发管理
+    hint: 官方 newman（集合运行器）
+    status: todo
+  - name: Twitch
+    category: 存储与文件
+    hint: 官方 twitch-cli
+    status: todo
+  - name: Cloudinary
+    category: 存储与文件
+    hint: 官方 cloudinary CLI
+    status: todo
