@@ -8,9 +8,10 @@
 
 ## 查询顺序（按这个来，别跳步）
 
-1. `data/registry.yaml` —— 已核实条目。字段：`id` `name` `vendor` `category` `cli` `kind` `official` `summary` `docs` `repo` `mcp` `install` `auth` `note` `verified_at`。
-2. `data/backlog.yaml` —— 没在 registry 里就到这找。字段：`name` `category` `cli`（可能没有）`hint` `docs` `status`。`docs` 同样是官方文档入口，可直接抓取。
-3. 两边都没有，才允许联网搜索；核实后按下面「写回」补进来。
+1. `view/index.jsonl` —— **AI 首选**。一行一条，字段固定（`source` `id` `name` `vendor` `category` `cli` `kind` `official` `summary` `docs` `repo` `mcp` `install` `verified_at`），`source` 为 `backlog` 的是未核实线索。最省 token。
+2. `data/registry.yaml` —— 需要看注释、补充信息时读原文件。
+3. `data/backlog.yaml` —— 没在 registry 里就到这找，`docs` 同样是官方文档入口。
+4. 两边都没有，才允许联网搜索；核实后按下面「写回」补进来。
 
 ## 取用方式
 

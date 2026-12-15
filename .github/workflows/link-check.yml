@@ -28,15 +28,17 @@ jobs:
         run: pip install pyyaml
       - name: 校验数据结构（必填字段/类别/id 唯一/backlog 必带文档链接）
         run: python scripts/render_readme.py --check
-      - name: README 是否与 data/ 同步
+      - name: README / LINKS / 视图 是否与 data/ 同步
         run: |
           python scripts/render_readme.py
-          if ! git diff --quiet -- README.md; then
-            echo "::error::README.md 与 data/ 不同步：请在本地运行 python scripts/render_readme.py 并提交结果"
-            git diff -- README.md
+          python scripts/export_links.py
+          python scripts/build_view.py
+          if ! git diff --quiet; then
+            echo "::error::生成物与 data/ 不同步：请在本地运行 render_readme.py / export_links.py / build_view.py 并提交"
+            git diff --stat
             exit 1
           fi
-          echo "README 与数据一致。"
+          echo "README、LINKS、view 均与数据一致。"
 
   links:
     name: 链接可用性与内容匹配

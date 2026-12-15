@@ -15,6 +15,29 @@
 - **不猜安装命令**：没从官方文档看到确切命令的，写「见官方文档」。
 - **CLI 优先**：CLI 能脚本化、能接进管道；MCP 是补充，能用 CLI 解决的场景优先记 CLI。
 
+## 两种视图（可切换）
+
+同一份数据，两副面孔，用页面顶部的 Tab 切换：
+
+| 视图 | 打开方式 | 给谁用 |
+| --- | --- | --- |
+| **人查找** | 双击 `view/index.html` | 搜索框 + 类别/状态筛选 + 「显示待排查」开关，点链接直接看文档 |
+| **AI 查询** | 同一个页面的第二个 Tab，或直接读 `view/index.jsonl` | JSONL 一行一条、字段固定，粘给 AI 或让 AI 读文件，省 token |
+
+生成物（全部由脚本产出，不要手改）：
+
+```
+view/index.html    # 单文件页面，数据内嵌，无外部依赖，可离线打开
+view/index.json    # 完整结构化数据
+view/index.jsonl   # 一行一条，AI 首选
+```
+
+改了 `data/` 之后重新生成：
+
+```powershell
+python scripts/build_view.py
+```
+
 ## 统计
 
 <!-- STATS:BEGIN -->
@@ -193,7 +216,7 @@
 | 任务 | 命令 | 失败会怎样 |
 | --- | --- | --- |
 | 数据结构 | `python scripts/render_readme.py --check` | 缺字段、类别非法、id 重复 → **红灯** |
-| README 同步 | render 后 `git diff --exit-code README.md` | README 与 `data/` 不一致 → **红灯** |
+| 生成物同步 | 跑 `render_readme.py` / `export_links.py` / `build_view.py` 后 `git diff` | README、LINKS.md、view/ 与 `data/` 不一致 → **红灯** |
 | 已核实链接体检 | `python scripts/check_links.py --only registry` | 404/5xx/连不上 → **红灯** |
 | 待排查链接体检 | `python scripts/check_links.py --only backlog --warn-only` | 只报警，不拦提交 |
 
@@ -233,10 +256,13 @@ cli-mcp-index/
 ├── docs/采集规范.md            # 字段定义、判定标准、核实流程
 ├── data/registry.yaml         # 已核实条目（唯一数据源）
 ├── data/backlog.yaml          # 待排查候选（同样带文档链接）
+├── view/index.html            # 人查找视图（单文件，可切到 AI 查询）
+├── view/index.jsonl           # AI 查询视图（一行一条）
 ├── scripts/render_readme.py   # 从数据生成 README 的统计与表格
+├── scripts/build_view.py      # 生成 view/ 下的两种视图
 ├── scripts/check_links.py     # 链接可用性 + 内容匹配检查
 ├── scripts/export_links.py    # 导出 LINKS.md
-└── .github/workflows/link-check.yml   # CI：数据结构 / README 同步 / 链接体检
+└── .github/workflows/link-check.yml   # CI：数据结构 / 同步性 / 链接体检
 ```
 
 ## 判定标准速记
