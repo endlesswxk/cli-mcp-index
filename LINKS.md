@@ -5,21 +5,21 @@
 
 ## 已核实
 
-| 平台 | 命令 | 厂商 | 状态 | 文档 | 仓库 |
-| --- | --- | --- | --- | --- | --- |
-| Codex | `codex` | OpenAI | 官方 | https://github.com/openai/codex | — |
-| Kimi Code | `kimi` | 月之暗面 Moonshot AI | 官方 | https://github.com/MoonshotAI/kimi-code | — |
-| OpenAI API | `openai` | OpenAI | 官方 | https://developers.openai.com/api/docs/libraries/openai-cli | — |
-| 火山引擎 | `ve` | 字节跳动 | 官方 | https://www.volcengine.com/docs/83927/1176799 | https://github.com/volcengine/volcengine-cli |
-| Notion | `notion` | Notion | 待核实 | https://developers.notion.com/ | — |
-| Slack | `slack` | Salesforce | 官方 | https://docs.slack.dev/tools/slack-cli/ | — |
-| 企业微信 | `wecom-cli` | 腾讯 | 官方 | https://open.work.weixin.qq.com/help2/pc/21676 | https://github.com/WecomTeam/wecom-cli |
-| 钉钉 | `dws` | 阿里巴巴 | 官方 | https://open.dingtalk.com/dingtalk-cli | https://github.com/DingTalk-Real-AI/dingtalk-workspace-cli |
-| 飞书 / Lark | `lark-cli` | 字节跳动 | 官方 | https://open.feishu.cn/document/mcp_open_tools/feishu-cli-let-ai-actually-do-your-work-in-feishu | https://github.com/larksuite/cli |
-| Figma（Code Connect） | `figma connect` | Figma | 官方 | https://developers.figma.com/docs/code-connect/quickstart-guide/ | — |
-| Webflow | `webflow` | Webflow | 官方 | https://developers.webflow.com/cli/reference/webflow-cli | — |
-| Atlassian（Jira / Confluence） | `acli` | Atlassian | 官方 | https://developer.atlassian.com/cloud/acli/guides/introduction/ | — |
-| Linear | `linear` | Linear | 社区 | https://github.com/schpet/linear-cli | — |
+| 平台 | 口子 | 命令 | 厂商 | 状态 | 文档 | 仓库 | MCP |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Codex | CLI | `codex` | OpenAI | 官方 | https://github.com/openai/codex | — | — |
+| Kimi Code | CLI | `kimi` | 月之暗面 Moonshot AI | 官方 | https://github.com/MoonshotAI/kimi-code | — | — |
+| OpenAI API | CLI | `openai` | OpenAI | 官方 | https://developers.openai.com/api/docs/libraries/openai-cli | — | — |
+| 火山引擎 | CLI | `ve` | 字节跳动 | 官方 | https://www.volcengine.com/docs/83927/1176799 | https://github.com/volcengine/volcengine-cli | — |
+| Notion | CLI | `notion` | Notion | 待核实 | https://developers.notion.com/ | — | — |
+| Slack | CLI | `slack` | Salesforce | 官方 | https://docs.slack.dev/tools/slack-cli/ | — | — |
+| 企业微信 | CLI | `wecom-cli` | 腾讯 | 官方 | https://open.work.weixin.qq.com/help2/pc/21676 | https://github.com/WecomTeam/wecom-cli | — |
+| 钉钉 | CLI | `dws` | 阿里巴巴 | 官方 | https://open.dingtalk.com/dingtalk-cli | https://github.com/DingTalk-Real-AI/dingtalk-workspace-cli | — |
+| 飞书 / Lark | CLI | `lark-cli` | 字节跳动 | 官方 | https://open.feishu.cn/document/mcp_open_tools/feishu-cli-let-ai-actually-do-your-work-in-feishu | https://github.com/larksuite/cli | — |
+| Figma（Code Connect） | CLI+MCP | `figma connect` | Figma | 官方 | https://developers.figma.com/docs/code-connect/quickstart-guide/ | — | https://www.figma.com/blog/introducing-figma-mcp-server/ |
+| Webflow | CLI | `webflow` | Webflow | 官方 | https://developers.webflow.com/cli/reference/webflow-cli | — | — |
+| Atlassian（Jira / Confluence） | CLI | `acli` | Atlassian | 官方 | https://developer.atlassian.com/cloud/acli/guides/introduction/ | — | — |
+| Linear | CLI | `linear` | Linear | 社区 | https://github.com/schpet/linear-cli | — | — |
 
 ## 待排查
 
@@ -97,7 +97,7 @@
 | SmartThings | `smartthings` | 硬件与 IoT | 待排查 | https://github.com/SmartThingsCommunity/smartthings-cli |
 | 涂鸦智能 | `tycli` | 硬件与 IoT | 待核实 | https://developer.tuya.com/en/docs/iot/tycli |
 
-## 纯链接清单（87 条，去重）
+## 纯链接清单（88 条，去重）
 
 ```text
 https://open.feishu.cn/document/mcp_open_tools/feishu-cli-let-ai-actually-do-your-work-in-feishu
@@ -111,6 +111,7 @@ https://developer.atlassian.com/cloud/acli/guides/introduction/
 https://github.com/schpet/linear-cli
 https://developers.webflow.com/cli/reference/webflow-cli
 https://developers.figma.com/docs/code-connect/quickstart-guide/
+https://www.figma.com/blog/introducing-figma-mcp-server/
 https://developers.openai.com/api/docs/libraries/openai-cli
 https://github.com/openai/codex
 https://github.com/MoonshotAI/kimi-code

@@ -52,6 +52,8 @@ BACKLOG_STATUS_LABEL = {
 REQUIRED_REGISTRY = ("id", "name", "vendor", "category", "cli", "official", "summary", "docs", "verified_at")
 REQUIRED_BACKLOG = ("name", "category", "hint", "docs", "status")
 
+KIND_LABEL = {"cli": "CLI", "mcp": "MCP", "both": "CLI+MCP"}
+
 
 def load(path):
     with io.open(path, encoding="utf-8") as f:
@@ -77,6 +79,11 @@ def validate_registry(entries):
         if e.get("id") in seen:
             problems.append("registry:%s 的 id 重复" % label)
         seen.add(e.get("id"))
+        kind = e.get("kind") or "cli"
+        if kind not in KIND_LABEL:
+            problems.append("registry:%s 的 kind 取值非法：%r（只能是 cli/mcp/both）" % (label, kind))
+        if kind in ("mcp", "both") and not e.get("mcp"):
+            problems.append("registry:%s 声明了 %s 但缺少 mcp 链接" % (label, kind))
     return problems
 
 
@@ -109,12 +116,13 @@ def build_stats(entries, backlog):
     counts = {}
     for e in entries:
         counts[e["official"]] = counts.get(e["official"], 0) + 1
+    with_mcp = len([e for e in entries if (e.get("kind") or "cli") in ("mcp", "both")])
     todo = len([x for x in backlog if x.get("status") == "todo"])
     pending = len([x for x in backlog if x.get("status") == "待核实"])
     api_only = len([x for x in backlog if x.get("status") == "api-only"])
     with_docs = len([x for x in backlog if x.get("docs")])
     parts = [
-        "- 已核实条目：**%d**" % len(entries),
+        "- 已核实条目：**%d**（其中同时提供官方 MCP 的：%d）" % (len(entries), with_mcp),
         "- 其中官方 CLI：**%d**｜社区实现：**%d**｜待核实：**%d**"
         % (counts.get("official", 0), counts.get("community", 0), counts.get("unverified", 0)),
         "- 待排查候选：**%d**（待核实线索 %d，仅 API %d；附文档链接 %d 条）"
@@ -125,7 +133,10 @@ def build_stats(entries, backlog):
 
 
 def build_index(entries):
-    lines = ["| 平台 | 命令 | 类别 | 厂商 | 状态 | 说明 | 来源 |", "| --- | --- | --- | --- | --- | --- | --- |"]
+    lines = [
+        "| 平台 | 口子 | 命令 | 类别 | 厂商 | 状态 | 说明 | 来源 |",
+        "| --- | --- | --- | --- | --- | --- | --- | --- |",
+    ]
     ordered = sorted(
         entries,
         key=lambda e: (CATEGORY_ORDER.index(e["category"]), e["official"] != "official", e["name"]),
@@ -134,10 +145,13 @@ def build_index(entries):
         source = "[文档](%s)" % e["docs"]
         if e.get("repo") and e["repo"] != e["docs"]:
             source += " · [仓库](%s)" % e["repo"]
+        if e.get("mcp"):
+            source += " · [MCP](%s)" % e["mcp"]
         lines.append(
-            "| %s | `%s` | %s | %s | %s | %s | %s |"
+            "| %s | %s | `%s` | %s | %s | %s | %s | %s |"
             % (
                 cell(e["name"]),
+                KIND_LABEL[e.get("kind") or "cli"],
                 cell(e["cli"]),
                 cell(e["category"]),
                 cell(e["vendor"]),

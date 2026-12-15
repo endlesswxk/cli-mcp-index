@@ -93,10 +93,12 @@ entries:
     vendor: Figma
     category: 建站与设计
     cli: figma connect
+    kind: both                      # CLI + 官方 MCP 两种口子
     official: official
-    summary: 官方 Code Connect CLI，用于连接、发布、取消发布设计组件与代码组件的映射。
+    summary: 官方 Code Connect CLI，用于连接、发布、取消发布设计组件与代码组件的映射；另有官方 Dev Mode MCP server。
     docs: https://developers.figma.com/docs/code-connect/quickstart-guide/
-    note: 只覆盖 Code Connect 这条设计↔代码链路，不是全量 Figma API CLI；另有官方 Dev Mode MCP server（MCP 不是 CLI）。
+    mcp: https://www.figma.com/blog/introducing-figma-mcp-server/
+    note: Code Connect 只覆盖设计↔代码映射链路，不是全量 Figma API CLI。
     verified_at: 2026-12-15
 
   # ---------- AI 与模型 ----------

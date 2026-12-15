@@ -34,7 +34,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REGISTRY = os.path.join(ROOT, "data", "registry.yaml")
 BACKLOG = os.path.join(ROOT, "data", "backlog.yaml")
 
-UA = "Mozilla/5.0 (compatible; cli-open-registry-link-check/1.0)"
+UA = "Mozilla/5.0 (compatible; cli-mcp-index-link-check/1.0)"
 MAX_BYTES = 300 * 1024
 BLOCKED_STATUS = {401, 403, 405, 406, 429, 451, 999}
 SHELL_TEXT_LIMIT = 200

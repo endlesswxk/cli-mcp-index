@@ -17,6 +17,7 @@ OUT = os.path.join(ROOT, "LINKS.md")
 
 STATUS_LABEL = {"official": "官方", "community": "社区", "unverified": "待核实", "none": "无官方"}
 BACKLOG_STATUS = {"todo": "待排查", "待核实": "待核实", "api-only": "仅 API"}
+KIND_LABEL = {"cli": "CLI", "mcp": "MCP", "both": "CLI+MCP"}
 
 
 def load(name):
@@ -40,20 +41,22 @@ def main():
         "",
         "## 已核实",
         "",
-        "| 平台 | 命令 | 厂商 | 状态 | 文档 | 仓库 |",
-        "| --- | --- | --- | --- | --- | --- |",
+        "| 平台 | 口子 | 命令 | 厂商 | 状态 | 文档 | 仓库 | MCP |",
+        "| --- | --- | --- | --- | --- | --- | --- | --- |",
     ]
     for e in sorted(entries, key=lambda x: (x["category"], x["name"])):
         repo = e.get("repo") or ""
         lines.append(
-            "| %s | `%s` | %s | %s | %s | %s |"
+            "| %s | %s | `%s` | %s | %s | %s | %s | %s |"
             % (
                 cell(e["name"]),
+                KIND_LABEL[e.get("kind") or "cli"],
                 cell(e["cli"]),
                 cell(e["vendor"]),
                 STATUS_LABEL[e["official"]],
                 e["docs"],
                 repo if repo and repo != e["docs"] else "—",
+                e.get("mcp") or "—",
             )
         )
 
@@ -75,6 +78,8 @@ def main():
         urls.append(e["docs"])
         if e.get("repo") and e["repo"] != e["docs"]:
             urls.append(e["repo"])
+        if e.get("mcp"):
+            urls.append(e["mcp"])
     for x in items:
         urls.append(x["docs"])
     uniq = []
